@@ -1,0 +1,176 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .na { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
+  .na h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+  .na h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+  .na p { margin: 0; }
+  .na-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .na-take { font-size: var(--cds-font-size-body); line-height: 1.5; max-width: 72ch; }
+  .na-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); position: relative; min-width: 0; }
+  .na-row { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .na-two { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+  .na-seg { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); }
+  .na-seg button, .na-tabs button { font: inherit; font-size: var(--cds-font-size-caption); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg); cursor: pointer; }
+  .na-seg button[aria-pressed="true"], .na-tabs button[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
+  .na-tabs { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); margin-bottom: var(--cds-gap-md); }
+  .na-kpi .lbl { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .na-kpi .val { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: 4px 0; min-height: 1.2em; }
+  .na-kpi .chg { font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; min-height: 1.2em; }
+  .na-good { color: var(--color-ok); } .na-warn { color: var(--color-warn); } .na-bad { color: var(--color-bad); } .na-mut { color: var(--color-fg-muted); }
+  .na-chart { min-height: 260px; width: 100%; position: relative; }
+  .na-chart.short { min-height: 150px; }
+  .na-chart svg text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .na-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 8px 10px; font-size: var(--cds-font-size-caption); line-height: 1.45; max-width: 260px; z-index: 5; color: var(--color-fg); }
+  .na-tip b { font-weight: var(--cds-font-weight-medium); }
+  .na-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-xs); }
+  .na-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .na-gauges { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .na-gauge { text-align: center; min-height: 140px; position: relative; }
+  .na-gauge .gl { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .na-list { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; line-height: 1.5; }
+  .na-list strong { font-weight: var(--cds-font-weight-medium); }
+  .na-tablewrap { overflow-x: auto; }
+  .na-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .na-table th, .na-table td { padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); text-align: right; }
+  .na-table th:first-child, .na-table td:first-child { text-align: left; }
+  .na-table th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+  .na-sim { display: grid; gap: var(--cds-gap-lg); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .na-slider { display: flex; flex-direction: column; gap: 4px; font-size: var(--cds-font-size-caption); }
+  .na-slider label { display: flex; justify-content: space-between; gap: 8px; }
+  .na-slider input { width: 100%; accent-color: var(--color-fg); }
+  .na-slider output { font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); }
+  .na-simres { display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+  .na-big { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; }
+  .na-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.45; }
+  .na-status { display: inline-block; font-size: var(--cds-font-size-caption); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--color-border-line); color: var(--color-fg-muted); }
+  .na-bar-click { cursor: pointer; }
+  .na details summary { cursor: pointer; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+</style>
+
+<div class="na">
+  <header id="top">
+    <h1>Νηστικό Αρκούδι · Η εικόνα της επιχείρησης</h1>
+    <p class="na-sub">Σουβλατζίδικο με delivery, Παγκράτι · Λογιστικά στοιχεία από 1/10/2026 έως την τελευταία εβδομαδιαία ενημέρωση · Υποθετικά δεδομένα προσομοίωσης</p>
+  </header>
+
+  <p class="na-take" id="takeaway">Στην τελευταία ενημέρωση (<span class="dash-skeleton" data-draw="t_month">—</span>), οι καθαρές πωλήσεις είναι <b class="dash-skeleton" data-draw="t_sales">—</b> και το EBITDA <b class="dash-skeleton" data-draw="t_ebitda">—</b> (περιθώριο <b class="dash-skeleton" data-draw="t_margin">—</b>). Οι πλατφόρμες efood και Wolt φέρνουν <b class="dash-skeleton" data-draw="t_plat">—</b> των πωλήσεων και κοστίζουν <b class="dash-skeleton" data-draw="t_fees">—</b> σε προμήθειες.</p>
+
+  <section class="na-card" id="period">
+    <h2>Περίοδος</h2>
+    <p class="na-sub" style="margin-bottom:8px">Διάλεξε μήνα ή το σύνολο από την 1η Οκτωβρίου. Όλα τα στοιχεία της σελίδας ακολουθούν την επιλογή.</p>
+    <div class="na-seg" data-draw="monthbtns" data-source="perf"></div>
+    <p style="margin-top:8px"><span class="na-status" data-draw="statusline">—</span></p>
+  </section>
+
+  <section id="kpis" class="na-row">
+    <div class="na-card na-kpi" id="kpi-sales"><div class="lbl">Καθαρές πωλήσεις</div><div class="val dash-skeleton" data-draw="k_net_sales">—</div><div class="chg" data-draw="c_net_sales"></div></div>
+    <div class="na-card na-kpi" id="kpi-ebitda"><div class="lbl">EBITDA (λειτουργικό κέρδος)</div><div class="val dash-skeleton" data-draw="k_ebitda">—</div><div class="chg" data-draw="c_ebitda"></div></div>
+    <div class="na-card na-kpi" id="kpi-margin"><div class="lbl">Περιθώριο EBITDA</div><div class="val dash-skeleton" data-draw="k_ebitda_margin">—</div><div class="chg" data-draw="c_ebitda_margin"></div></div>
+    <div class="na-card na-kpi" id="kpi-daily"><div class="lbl">Μέσες ημερήσιες πωλήσεις</div><div class="val dash-skeleton" data-draw="k_avg_daily">—</div><div class="chg" data-draw="c_avg_daily"></div></div>
+    <div class="na-card na-kpi" id="kpi-orders"><div class="lbl">Παραγγελίες</div><div class="val dash-skeleton" data-draw="k_orders">—</div><div class="chg" data-draw="c_orders"></div></div>
+    <div class="na-card na-kpi" id="kpi-aov"><div class="lbl">Μέση αξία παραγγελίας (με ΦΠΑ)</div><div class="val dash-skeleton" data-draw="k_aov">—</div><div class="chg" data-draw="c_aov"></div></div>
+    <div class="na-card na-kpi" id="kpi-be"><div class="lbl">Νεκρό σημείο πωλήσεων</div><div class="val dash-skeleton" data-draw="k_breakeven">—</div><div class="chg" data-draw="c_breakeven"></div></div>
+    <div class="na-card na-kpi" id="kpi-vat"><div class="lbl">ΦΠΑ προς απόδοση</div><div class="val dash-skeleton" data-draw="k_vat_due">—</div><div class="chg" data-draw="c_vat_due"></div></div>
+  </section>
+
+  <section class="na-card" id="health">
+    <h2>Δείκτες υγείας σε σχέση με την αγορά</h2>
+    <p class="na-sub" style="margin-bottom:8px">Πράσινο: μέσα στο εύρος παρόμοιων σουβλατζίδικων/ταχυφαγείων. Κίτρινο: θέλει προσοχή. Κόκκινο: εκτός ορίων. Πέρασε τον κέρσορα πάνω από κάθε δείκτη για εξήγηση.</p>
+    <div class="na-gauges">
+      <div class="na-gauge" id="g-food"><div class="gl">Food cost</div><div data-draw="g_food_cost_pct"></div></div>
+      <div class="na-gauge" id="g-labor"><div class="gl">Κόστος προσωπικού</div><div data-draw="g_labor_pct"></div></div>
+      <div class="na-gauge" id="g-prime"><div class="gl">Prime cost</div><div data-draw="g_prime_pct"></div></div>
+      <div class="na-gauge" id="g-plat"><div class="gl">Πωλήσεις μέσω πλατφορμών</div><div data-draw="g_platform_share"></div></div>
+      <div class="na-gauge" id="g-ebitda"><div class="gl">Περιθώριο EBITDA</div><div data-draw="g_ebitda_margin"></div></div>
+      <div class="na-gauge" id="g-safety"><div class="gl">Περιθώριο ασφαλείας</div><div data-draw="g_safety_margin"></div></div>
+    </div>
+  </section>
+
+  <section class="na-card" id="monthly">
+    <h2>Πωλήσεις, έξοδα και EBITDA ανά μήνα</h2>
+    <p class="na-sub">Καθαρά ποσά χωρίς ΦΠΑ. Ο τρέχων μήνας περιέχει μόνο τις ημέρες που έχουν καταχωρηθεί.</p>
+    <div class="na-chart" data-draw="monthlychart" data-source="perf"></div>
+    <div class="na-legend"><span><i style="background:var(--na-c0)"></i>Καθαρές πωλήσεις</span><span><i style="background:var(--na-c1)"></i>Σύνολο λειτουργικών εξόδων</span><span><i style="background:var(--na-c2)"></i>EBITDA</span></div>
+  </section>
+
+  <section class="na-card" id="daily">
+    <h2>Ημερήσιες καθαρές πωλήσεις</h2>
+    <p class="na-sub">Κάθε σημείο είναι μία ημέρα (άθροισμα όλων των καναλιών). Οι κούφιοι κύκλοι είναι βροχερές ημέρες. Πέρασε τον κέρσορα για λεπτομέρειες και γεγονότα της ημέρας.</p>
+    <div class="na-chart" data-draw="dailychart" data-source="revenue"></div>
+  </section>
+
+  <div class="na-two">
+    <section class="na-card" id="weekday">
+      <h2>Μέσες πωλήσεις ανά ημέρα εβδομάδας</h2>
+      <p class="na-sub">Πού χρειάζεται ενίσχυση η κίνηση.</p>
+      <div class="na-chart" data-draw="weekdaychart" data-source="revenue"></div>
+    </section>
+    <section class="na-card" id="channels">
+      <h2>Μείγμα καναλιών πώλησης</h2>
+      <p class="na-sub">Μερίδιο κάθε καναλιού στις καθαρές πωλήσεις του μήνα. Η προμήθεια των πλατφορμών είναι περίπου 29% των πωλήσεών τους.</p>
+      <div class="na-chart" data-draw="channelchart" data-source="perf"></div>
+      <div class="na-legend"><span><i style="background:var(--na-c0)"></i>Σάλα</span><span><i style="background:var(--na-c1)"></i>Take-away</span><span><i style="background:var(--na-c2)"></i>Delivery ιδιόκτητο</span><span><i style="background:var(--na-c3)"></i>efood</span><span><i style="background:var(--na-c4)"></i>Wolt</span><span><i style="background:var(--na-c5)"></i>B2B / Catering</span></div>
+    </section>
+  </div>
+
+  <section class="na-card" id="costs">
+    <h2>Πού πηγαίνει κάθε ευρώ πωλήσεων</h2>
+    <p class="na-sub">Κατηγορίες εξόδων ως ποσοστό των καθαρών πωλήσεων της περιόδου. Πάτησε μια κατηγορία για ανάλυση σε υποκατηγορίες και προμηθευτές.</p>
+    <div class="na-chart" data-draw="costchart" data-source="expenses perf"></div>
+    <h2 style="margin-top:var(--cds-gap-md)">Ανάλυση: <span data-draw="drill_title">—</span></h2>
+    <div class="na-tablewrap"><table class="na-table" data-draw="drilltable" data-source="expenses"></table></div>
+    <p class="na-note" data-draw="drillnote"></p>
+  </section>
+
+  <section class="na-card" id="whatif">
+    <h2>Τι θα γινόταν αν…; Προσομοιωτής κέρδους</h2>
+    <p class="na-sub" style="margin-bottom:12px">Μετακίνησε τους ρυθμιστές για να δεις πώς θα άλλαζε το EBITDA του μήνα με βάση τις προτάσεις της ανάλυσης. Βάση υπολογισμού: <b data-draw="sim_base">—</b>.</p>
+    <div class="na-sim">
+      <div class="na-simres" data-draw="sim_controls"></div>
+      <div class="na-simres">
+        <div class="na-sub">EBITDA μήνα με τις αλλαγές</div>
+        <div class="na-big" data-draw="sim_result">—</div>
+        <div data-draw="sim_delta" class="na-sub">—</div>
+        <div class="na-chart short" data-draw="sim_chart"></div>
+        <p class="na-note">Παραδοχές: η μεταφορά από πλατφόρμα σε ιδιόκτητο delivery γλιτώνει την προμήθεια της πλατφόρμας αλλά κοστίζει περίπου 10% των πωλήσεων σε διανομέα και καύσιμα. Μια αύξηση τιμών χάνει όγκο ίσο με το 40% της αύξησης. Η επιπλέον κίνηση αποδίδει το περιθώριο συνεισφοράς του μήνα. Είναι εκτίμηση, όχι πρόβλεψη.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="na-card" id="analysis">
+    <h2>Ανάλυση και προτάσεις του λογιστικού γραφείου</h2>
+    <p class="na-sub" style="margin-bottom:8px">Από το έγγραφο Analysis, για τον μήνα που έχεις επιλέξει (στο σύνολο, ο πιο πρόσφατος μήνας).</p>
+    <div class="na-tabs" id="analysis-tabs">
+      <button type="button" data-tab="Συμπέρασμα" aria-pressed="true">Συμπέρασμα</button>
+      <button type="button" data-tab="Red flags" aria-pressed="false">Red flags</button>
+      <button type="button" data-tab="Προτάσεις" aria-pressed="false">Προτάσεις βελτίωσης</button>
+      <button type="button" data-tab="Ευκαιρίες" aria-pressed="false">Ευκαιρίες ανάπτυξης</button>
+      <button type="button" data-tab="Τι πήγε καλά" aria-pressed="false">Τι πήγε καλά</button>
+      <button type="button" data-tab="Βασικοί δείκτες" aria-pressed="false">Βασικοί δείκτες</button>
+      <button type="button" data-tab="Τι παρακολουθούμε" aria-pressed="false">Τι παρακολουθούμε</button>
+    </div>
+    <div data-draw="analysistext" data-source="analysis"></div>
+  </section>
+
+  <section class="na-card" id="table">
+    <h2>Όλοι οι δείκτες ανά μήνα</h2>
+    <div class="na-tablewrap"><table class="na-table" data-draw="perftable" data-source="perf"></table></div>
+  </section>
+
+  <details class="na-card" id="defs">
+    <summary>Ορισμοί δεικτών και όρια αγοράς</summary>
+    <ul class="na-list" style="margin-top:8px">
+      <li><strong>EBITDA:</strong> καθαρές πωλήσεις μείον όλα τα λειτουργικά έξοδα (πρώτες ύλες, ποτά, συσκευασία, προσωπικό, προμήθειες πλατφορμών, ενοίκιο, ενέργεια, διανομή, λειτουργικά, μάρκετινγκ, διοικητικά), πριν από αποσβέσεις, τόκους και φόρους.</li>
+      <li><strong>Food cost:</strong> κόστος πρώτων υλών φαγητού ως ποσοστό των πωλήσεων φαγητού (χωρίς ποτά). Συνηθισμένο εύρος 28-32%.</li>
+      <li><strong>Prime cost:</strong> πρώτες ύλες, ποτά, συσκευασία και προσωπικό ως ποσοστό των πωλήσεων. Κάτω από 60% θεωρείται υγιές, πάνω από 65% επικίνδυνο.</li>
+      <li><strong>Νεκρό σημείο:</strong> οι μηνιαίες πωλήσεις στις οποίες το EBITDA μηδενίζεται, με τα σταθερά έξοδα του μήνα και το περιθώριο συνεισφοράς του.</li>
+      <li><strong>Περιθώριο ασφαλείας:</strong> πόσο πάνω από το νεκρό σημείο είναι οι πωλήσεις, ως ποσοστό.</li>
+      <li><strong>Τρέχων μήνας:</strong> περιλαμβάνει εκτίμηση της μισθοδοσίας που δεν έχει ακόμη καταχωρηθεί (pro-rata). Το ενοίκιο καταχωρείται στην αρχή του μήνα, οπότε τα ποσοστά του είναι ενδεικτικά μέχρι να κλείσει ο μήνας.</li>
+    </ul>
+  </details>
+</div>
+<script src="na-data.js"></script>
+<script src="na-kpi.js"></script>
+<script src="na-charts.js"></script>
+<script src="na-more.js"></script>

@@ -1,0 +1,24 @@
+{
+  "_doc": "Έκτακτα γεγονότα της προσομοίωσης. Ο Agent ΠΡΟΣΘΕΤΕΙ νέα γεγονότα μόνο για τον κύκλο που ενημερώνει· ΠΟΤΕ δεν αλλάζει/σβήνει γεγονότα που αφορούν ήδη καταχωρημένες ημερομηνίες. Τύποι: closure, weather, demand, menu_price_change, cost_price_change, expense. Δες skills/enimerosi/references/events_schema.md",
+  "events": [
+    {"type": "demand", "date": "2026-10-28", "factor": 1.18, "note": "Αργία 28ης Οκτωβρίου"},
+    {"type": "demand", "date": "2026-10-04", "factor": 1.22, "channels": ["Delivery Ιδιόκτητο", "efood", "Wolt"], "note": "Ντέρμπι ποδοσφαίρου (βράδυ)"},
+    {"type": "demand", "date": "2026-11-08", "factor": 1.25, "channels": ["Delivery Ιδιόκτητο", "efood", "Wolt"], "note": "Ντέρμπι ποδοσφαίρου (βράδυ)"},
+    {"type": "demand", "date": "2026-11-17", "factor": 0.93, "note": "Επέτειος Πολυτεχνείου – κλειστοί δρόμοι κέντρου"},
+    {"type": "weather", "date": "2026-11-12", "rain": true},
+    {"type": "weather", "date": "2026-11-13", "rain": true},
+    {"type": "cost_price_change", "group": "Κρέατα", "from": "2026-11-09", "factor": 1.07, "note": "Αύξηση τιμής χοιρινού από Κρεατεμπορική Αττικής"},
+    {"type": "cost_price_change", "group": "Λαχανικά & Φρούτα", "from": "2026-11-16", "factor": 1.18, "note": "Ακρίβεια ντομάτας (εποχικότητα/κακοκαιρία)"},
+    {"type": "demand", "from": "2026-11-20", "to": "2026-11-30", "factor": 1.16, "channels": ["efood"], "note": "Καμπάνια efood -20% σε επιλεγμένα"},
+    {"type": "expense", "date": "2026-10-14", "doc_type": "Τιμολόγιο Παροχής Υπηρεσιών", "doc_no": "ΤΠΥ-0219", "supplier": "Τεχνική Εξαερισμού Κλίμα Ο.Ε.", "category": "Λειτουργικά Έξοδα", "subcategory": "Συντήρηση & Επισκευές", "description": "Καθαρισμός απορροφητήρα, αεραγωγών & φίλτρων λαδιού ψησταριάς", "net": 240, "vat_rate": 0.24, "payment": "Μετρητά"},
+    {"type": "expense", "date": "2026-10-22", "doc_type": "Τιμολόγιο Παροχής Υπηρεσιών", "doc_no": "ΤΠΥ-1142", "supplier": "Moto Service Παγκράτι", "category": "Διανομή", "subcategory": "Συντήρηση Μηχανακιών", "description": "Service μηχανακιού διανομής #2: λάδια, φίλτρα, τακάκια, λάστιχο πίσω", "net": 145, "vat_rate": 0.24, "payment": "Μετρητά"},
+    {"type": "expense", "date": "2026-10-06", "doc_type": "Τιμολόγιο Παροχής Υπηρεσιών", "doc_no": "ΤΠΥ-0388", "supplier": "Τυπογραφείο Γραφικές Τέχνες Βύρωνα", "category": "Μάρκετινγκ", "subcategory": "Έντυπα & Διανομή", "description": "Εκτύπωση & διανομή 5.000 φυλλαδίων-καταλόγων delivery σε Παγκράτι/Βύρωνα", "net": 280, "vat_rate": 0.24, "payment": "Τραπεζική μεταφορά", "terms_days": 15},
+    {"type": "expense", "date": "2026-11-03", "doc_type": "Τιμολόγιο Παροχής Υπηρεσιών", "doc_no": "ΤΠΥ-0072", "supplier": "Social Grill Digital Ι.Κ.Ε.", "category": "Μάρκετινγκ", "subcategory": "Social Media", "description": "Διαχείριση Instagram/Facebook Νοεμβρίου & διαφημιστικό budget", "net": 320, "vat_rate": 0.24, "payment": "Τραπεζική μεταφορά", "terms_days": 15},
+    {"type": "expense", "date": "2026-11-19", "doc_type": "Τιμολόγιο Παροχής Υπηρεσιών", "doc_no": "ΤΠΥ-0557", "supplier": "Ψυκτική & Επαγγελματικός Εξοπλισμός Ζαφειρίου", "category": "Λειτουργικά Έξοδα", "subcategory": "Συντήρηση & Επισκευές", "description": "Επισκευή ψησταριάς: αντικατάσταση μοτέρ περιστροφής σούβλας γύρου & θερμοστάτη", "net": 520, "vat_rate": 0.24, "payment": "Μετρητά", "note": "Βλάβη 18/11, εκτός λειτουργίας γύρος για 4 ώρες"},
+    {"type": "demand", "date": "2026-11-18", "factor": 0.90, "note": "Βλάβη ψησταριάς γύρου (4 ώρες)"},
+    {"type": "expense", "date": "2026-11-20", "doc_type": "Τιμολόγιο Παροχής Υπηρεσιών", "doc_no": "EFH-MKT-3381", "supplier": "Delivery Hero Hellas (efood)", "category": "Μάρκετινγκ", "subcategory": "Προωθητικές Καμπάνιες Πλατφορμών", "description": "Συμμετοχή σε καμπάνια efood -20% (20-30/11): χρέωση έκπτωσης που αναλαμβάνει το κατάστημα", "net": 410, "vat_rate": 0.24, "payment": "Συμψηφισμός με εκκαθάριση πλατφόρμας"},
+    {"type": "expense", "date": "2026-11-25", "doc_type": "Τιμολόγιο Παροχής Υπηρεσιών", "doc_no": "ΤΠΥ-2210", "supplier": "Τεχνικός Ασφαλείας & Πυρασφάλειας Αττικής", "category": "Λειτουργικά Έξοδα", "subcategory": "Συντήρηση & Επισκευές", "description": "Ετήσιος έλεγχος & αναγόμωση πυροσβεστήρων (4 τμχ) και σύστημα κατάσβεσης απορροφητήρα", "net": 165, "vat_rate": 0.24, "payment": "Μετρητά"},
+    {"type": "closure", "date": "2026-12-25", "note": "Χριστούγεννα – κλειστό"},
+    {"type": "closure", "date": "2027-01-01", "note": "Πρωτοχρονιά – κλειστό"}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "business": "Νηστικό Αρκούδι (Nistiko Arkoudi) – σουβλατζίδικο με delivery, Παγκράτι Αθήνα",
+  "epoch": "2026-10-01",
+  "timezone": "Europe/Athens",
+  "google_drive": {
+    "folder_name": "Nistiko Arkoudi",
+    "folder_id": "1dVJ3IUegeFWp1cqXDDxDQMkuKS9jt-Dg",
+    "folder_url": "https://drive.google.com/drive/folders/1dVJ3IUegeFWp1cqXDDxDQMkuKS9jt-Dg"
+  },
+  "sheet": {
+    "name": "Nistiko Arkoudi Financials",
+    "id": "13DGYjgoCVceoNSZQ8uDRIrb6q7z18gRjbI-XoO48t-0",
+    "url": "https://docs.google.com/spreadsheets/d/13DGYjgoCVceoNSZQ8uDRIrb6q7z18gRjbI-XoO48t-0/edit",
+    "locale": "el_GR",
+    "formula_separator": ";",
+    "tabs": {"Expenses": "A:R", "Revenue": "A:W", "Performance": "A:BE"}
+  },
+  "analysis_doc": {
+    "name": "Analysis",
+    "id": "1oJ0bMAgQO7E2J5UKFBVyVidXWY6nnn4_eiNx_Q_El-k",
+    "url": "https://docs.google.com/document/d/1oJ0bMAgQO7E2J5UKFBVyVidXWY6nnn4_eiNx_Q_El-k/edit"
+  },
+  "dashboard": {
+    "name": "eikona",
+    "slug": "2791cca2-b699-4e66-9853-9bbdb24d53d6",
+    "url": "https://claude.ai/artifact/5tQE1MNK83QLvqDAR64KKs"
+  },
+  "github": {
+    "repo": "videobots/claude",
+    "branch": "claude/gifted-galileo-42ztfn",
+    "folder": "Nistiko Arkoudi"
+  }
+}
