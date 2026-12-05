@@ -19,6 +19,8 @@ Retell ──POST──▶ [1] NA Chatbot · Ask
 
 ## 0. Εφάπαξ προετοιμασία: spreadsheet «Nistiko Arkoudi Queries»
 
+> **Έγινε στις 05/12/2026.** Spreadsheet [Nistiko Arkoudi Queries](https://docs.google.com/spreadsheets/d/1zoZ3IE6zrAqVYWrxnOmmFOUaKvbM_Ld6J4BCMIjRcnQ/edit) (id `1zoZ3IE6zrAqVYWrxnOmmFOUaKvbM_Ld6J4BCMIjRcnQ`) στον φάκελο «Nistiko Arkoudi», με τα βήματα 1–7. Το «Allow access» δεν χρειάστηκε, γιατί τα δύο αρχεία έχουν τον ίδιο ιδιοκτήτη. Επαληθεύτηκαν τα παραδείγματα 3, 4, 5, 6, 7, 9 και 16 του prompt. Τα βήματα μένουν εδώ για αναφορά, αν χρειαστεί να ξαναστηθεί.
+
 Το κύριο βιβλίο **Nistiko Arkoudi Financials** δεν δέχεται ποτέ εγγραφές από το chatbot. Τα ερωτήματα τρέχουν σε ξεχωριστό spreadsheet που καθρεφτίζει τα δεδομένα.
 
 1. Δημιούργησε στον φάκελο Drive «Nistiko Arkoudi» νέο Google Sheet με όνομα **Nistiko Arkoudi Queries**.

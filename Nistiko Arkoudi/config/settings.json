@@ -13,7 +13,11 @@
     "url": "https://docs.google.com/spreadsheets/d/13DGYjgoCVceoNSZQ8uDRIrb6q7z18gRjbI-XoO48t-0/edit",
     "locale": "el_GR",
     "formula_separator": ";",
-    "tabs": {"Expenses": "A:R", "Revenue": "A:W", "Performance": "A:BE"}
+    "tabs": {
+      "Expenses": "A:R",
+      "Revenue": "A:W",
+      "Performance": "A:BE"
+    }
   },
   "analysis_doc": {
     "name": "Analysis",
@@ -29,5 +33,19 @@
     "repo": "videobots/claude",
     "branch": "claude/gifted-galileo-42ztfn",
     "folder": "Nistiko Arkoudi"
+  },
+  "queries_sheet": {
+    "name": "Nistiko Arkoudi Queries",
+    "id": "1zoZ3IE6zrAqVYWrxnOmmFOUaKvbM_Ld6J4BCMIjRcnQ",
+    "url": "https://docs.google.com/spreadsheets/d/1zoZ3IE6zrAqVYWrxnOmmFOUaKvbM_Ld6J4BCMIjRcnQ/edit",
+    "locale": "en_US",
+    "formula_separator": ",",
+    "tabs": {
+      "Revenue": "IMPORTRANGE Revenue!A:W",
+      "Expenses": "IMPORTRANGE Expenses!A:R",
+      "Daily": "QUERY ημερήσια σύνολα",
+      "README": "σημειώσεις + έλεγχος"
+    },
+    "purpose": "chatbot Retell → Make (μόνο ανάγνωση των βιβλίων)"
   }
 }
