@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Παραγγελία πώλησης – data entry</title>
+<meta name="claude:search" content="Φόρμα καταχώρησης παραγγελίας πώλησης με εμφάνιση οθόνης ERP σε στυλ Windows: στοιχεία έκδοσης, πελάτης, πωλητής, τρόπος πληρωμής, παράδοση και πλέγμα γραμμών ειδών με ποσότητες, τιμές και σύνολα. Ο χρήστης συμπληρώνει τα πεδία και με την αποθήκευση οι γραμμές καταγράφονται σε Google Sheet. Μοιάζει με οθόνη παραστατικού λογιστικού/εμπορικού προγράμματος.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#1f6fd1;--lbl:#3c3c3c;--bd:#c8c8c8;--btn:#3d94ea;--btnbd:#2471c3;--btnink:#071d38;--grid:#dcdcdc;--sel:#cfe1f6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#fff;color:#000}
+body{font:15px/1.2 "Segoe UI","Noto Sans",Tahoma,Arial,sans-serif;overflow:auto}
+#win{min-width:1280px;max-width:1600px;display:flex;flex-direction:column;height:100vh;min-height:720px;background:#fff}
+button{font:inherit;cursor:pointer}
+input{font:inherit;color:#000}
+input:focus-visible,button:focus-visible{outline:2px solid #6aa7ef;outline-offset:-1px}
+
+/* toolbar */
+#tb{display:flex;align-items:center;gap:2px;height:38px;padding:0 6px;border-bottom:1px solid #e3e3e3;font-size:13px}
+#tb button{display:flex;align-items:center;gap:3px;height:30px;padding:0 5px;background:none;border:1px solid transparent;border-radius:2px;color:#222}
+#tb button:hover{background:#e5f1fb;border-color:#cce4f7}
+#tb svg{width:17px;height:17px;flex:none}
+#tb .car{font-size:9px;color:#444}
+#tb .sep{width:1px;height:20px;background:#ddd;margin:0 3px}
+#ttl{margin-left:auto;font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:4px}
+
+/* tabs */
+#tabs{display:flex;align-items:center;height:30px;padding:0 6px;font-size:12.5px;color:#333}
+#tabs a{padding:2px 4px;color:#333;text-decoration:none;cursor:pointer;border-right:1px solid #aaa;line-height:13px}
+#tabs a:last-child{border-right:0}
+#tabs a.on{color:var(--blue);text-decoration:underline}
+
+/* header form */
+#hdr{display:grid;grid-template-columns:862px minmax(0,1fr) 96px;column-gap:6px;padding:4px 6px 4px 8px}
+.rows{display:flex;flex-direction:column;gap:2px}
+.r{display:flex;align-items:center;height:22px;gap:3px}
+.lb{flex:none;text-align:right;color:var(--lbl);white-space:nowrap;font-size:15.5px;padding-right:3px}
+.lb.ln{color:var(--blue);cursor:pointer}
+.lb.ln:hover{text-decoration:underline}
+.lb.dim{color:#9a9a9a}
+.f{height:22px;border:1px solid var(--bd);background:#fff;padding:0 4px;font-size:16px;outline:0}
+.f.ro{background:#f1f1f1;color:#8b8b8b;text-align:right}
+.f.gr{background:#f1f1f1;color:#6e6e6e}
+.cb{position:relative;display:flex;height:22px;border:1px solid var(--bd);background:#fff}
+.cb input{flex:1;height:20px;border:0;padding:0 4px;font-size:16px;outline:0;background:transparent}
+.cb.gr{background:#f1f1f1}.cb.gr input{color:#6e6e6e}
+.cb>button{flex:none;width:18px;border:0;border-left:1px solid #e2e2e2;background:#fff;padding:0;display:grid;place-items:center}
+.cb.gr>button{background:#f1f1f1}
+.cb>button::after{content:"";border:4px solid transparent;border-top:5px solid #222;margin-top:5px}
+.cb>button:hover{background:#e5f1fb}
+.ib{flex:none;width:26px;height:22px;border:1px solid #9ec4ef;background:#e8f1fc;border-radius:2px;display:grid;place-items:center;padding:0}
+.ib svg{width:15px;height:15px}
+.ib.dk{background:#3d94ea;border-color:#2471c3}
+.ib.dk svg{fill:#0d2747}
+.spin{display:flex;height:22px;border:1px solid var(--bd);width:62px}
+.spin input{width:44px;border:0;padding:0 3px;font-size:16px;outline:0}
+.spin div{display:flex;flex-direction:column;border-left:1px solid #e2e2e2;width:16px}
+.spin button{flex:1;border:0;background:#fff;padding:0;font-size:7px;line-height:7px}
+.spin button:hover{background:#e5f1fb}
+.tbtn{height:22px;border:1px solid #d0d0d0;background:#f3f3f3;display:grid;place-items:center;padding:0}
+.tbtn svg{width:15px;height:15px}
+.tbtn:hover{background:#e5f1fb}
+.sideb{display:flex;flex-direction:column;gap:5px}
+.bb{background:var(--btn);border:1px solid var(--btnbd);color:var(--btnink);font-size:16px;line-height:18px;padding:2px 4px;text-align:center;border-radius:1px}
+.bb:hover{background:#5aa6f0}
+.bb:active{background:#2c82d8}
+.big{display:flex;align-items:center;gap:4px;height:46px;padding:2px 4px}
+.big svg{width:16px;height:16px;flex:none;fill:#0d2747}
+.big span{flex:1}
+
+/* grid */
+#mid{display:flex;flex:1;min-height:0;padding:0 6px 0 8px;gap:6px}
+#vt{width:20px;flex:none;border-right:1px solid #ddd;display:flex;flex-direction:column;align-items:center;padding-top:4px;gap:10px;font-size:11.5px}
+#vt a{writing-mode:vertical-rl;transform:rotate(180deg);color:#333;cursor:pointer;text-decoration:none}
+#vt a.on{color:var(--blue);text-decoration:underline}
+#gw{flex:1;display:flex;flex-direction:column;border:1px solid #cfcfcf;overflow:hidden}
+#gs{flex:1;overflow:auto;position:relative;background:#fff}
+table{border-collapse:collapse;table-layout:fixed}
+#g{font-size:12px}
+#g th{position:sticky;top:0;z-index:2;background:#f7f7f7;font-weight:400;color:#333;font-size:15.5px;line-height:19px;border:1px solid var(--grid);border-top:0;height:64px;padding:1px 3px;text-align:center;vertical-align:middle;white-space:normal;overflow:hidden}
+#g td{border:1px solid #e6e6e6;height:21px;padding:0;white-space:nowrap;overflow:hidden}
+#g td.rh{background:#f7f7f7;border-color:var(--grid);font-size:11px;color:#444;padding-left:3px;position:relative}
+#g td.rh b{position:absolute;right:6px;top:4px;border:4px solid transparent;border-left:5px solid #222;width:0;height:0}
+#g tr.cur td.rh{background:#eaeaea}
+#g td.c1{background:var(--sel)}
+#g th.c1{background:#f7f7f7}
+#g input{width:100%;height:20px;border:0;background:transparent;padding:0 3px;font-size:12px;outline:0}
+#g input.n{text-align:right}
+#g input:focus{background:#fff;box-shadow:inset 0 0 0 1px #6aa7ef}
+#g td.ro input{color:#000}
+#g tr.fill td{height:21px}
+#g tr.new td.rh{text-align:center;font-weight:600}
+#g tfoot td{background:#e6eaf6;border:1px solid #b9c1d6;font-weight:600;text-align:right;padding:0 3px;height:20px;font-size:12.5px}
+#g tfoot td.c1{background:#e6eaf6}
+#g tfoot td.rh{text-align:center;font-weight:400;font-size:12px;background:#e6eaf6}
+#gscroll{height:18px;border-top:1px solid #ddd;background:#f0f0f0}
+#rb{width:96px;flex:none;display:flex;flex-direction:column;gap:3px}
+#rb .bb{height:20px;padding:0 2px;line-height:18px;white-space:nowrap;overflow:hidden}
+#rb .sp{flex:1}
+
+/* bottom totals */
+#bot{display:flex;align-items:center;gap:6px;margin:8px 6px 6px;padding:3px 6px;background:#dfe6f3;font-size:17px}
+#bot .lb{color:#3c3c3c;font-size:17px}
+#bot .v{height:26px;border:1px solid #cfd6e3;background:#f6f7fa;text-align:right;padding:0 4px;font-size:16px;color:#333;display:flex;align-items:center;justify-content:flex-end}
+#bot .v.hl span{background:#1f6fd1;color:#fff;padding:0 2px}
+#bot .bb{font-size:15px;height:22px;padding:0 6px;line-height:18px}
+
+/* status + popups */
+#st{height:22px;font-size:12px;color:#333;background:#f0f0f0;border-top:1px solid #d8d8d8;display:flex;align-items:center;padding:0 8px;gap:12px}
+#st .ok{color:#1b7a2c}#st .er{color:#b3261e}
+#dd{position:absolute;z-index:50;background:#fff;border:1px solid #7a9cc6;box-shadow:2px 3px 6px rgba(0,0,0,.2);max-height:240px;overflow:auto;font-size:15px;display:none}
+#dd div{padding:3px 8px;white-space:nowrap;cursor:default}
+#dd div:hover,#dd div.a{background:#cce4f7}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.15);display:none;align-items:center;justify-content:center;z-index:60}
+#dlg{min-width:380px;max-width:560px;background:#fff;border:1px solid #6f8fb8;box-shadow:0 6px 24px rgba(0,0,0,.3);font-size:14px}
+#dlg h3{margin:0;font-size:13px;font-weight:400;padding:6px 10px;background:#f3f3f3;border-bottom:1px solid #ddd}
+#dlg .body{padding:16px 14px;line-height:1.45;white-space:pre-line}
+#dlg .body input{width:120px;height:24px;border:1px solid var(--bd);padding:0 4px;font-size:15px;margin-top:6px}
+#dlg .act{display:flex;justify-content:flex-end;gap:6px;padding:8px 10px;border-top:1px solid #eee;background:#fafafa}
+#dlg .act button{min-width:80px;height:26px;border:1px solid #adadad;background:#e1e1e1}
+#dlg .act button.p{border-color:#0078d7;background:#e5f1fb}
+.pane{display:none;padding:16px 18px;font-size:15px;color:#444}
+.pane textarea{width:min(780px,100%);height:180px;border:1px solid var(--bd);font:15px "Segoe UI",Tahoma,sans-serif;padding:4px}
+#dp{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+</style>
+</head>
+<body>
+<div id="win">
+
+<div id="tb">
+  <button id="bSave" title="Αποθήκευση (Ctrl+S)"><svg viewBox="0 0 16 16"><path fill="#1d1d1d" d="M1 1h11l3 3v11H1z"/><path fill="#fff" d="M4 2h7v4H4zM3 9h10v5H3z"/><path fill="#1d1d1d" d="M9 3h1.5v2H9z"/></svg></button>
+  <button id="bNew" title="Νέο παραστατικό"><svg viewBox="0 0 16 16"><path fill="#fff" stroke="#333" d="M3.5 1.5h6l3 3v10h-9z"/><path fill="#333" d="M9 1.5v3.5h3.5" stroke="#333" stroke-width=".6"/></svg><span class="car">▼</span></button>
+  <button id="bDel" title="Διαγραφή / καθαρισμός"><svg viewBox="0 0 16 16"><path fill="#fff" stroke="#333" d="M3.5 1.5h6l3 3v10h-9z"/><path stroke="#c0151b" stroke-width="2" d="M6 7l5 5M11 7l-5 5"/></svg></button>
+  <button id="bFind" title="Αναζήτηση"><svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.2" fill="none" stroke="#333" stroke-width="1.6"/><path stroke="#333" stroke-width="2.2" d="M9.6 9.6l4.6 4.6"/></svg><span class="car">▼</span></button>
+  <button id="bGo" title="Μετάβαση"><svg viewBox="0 0 16 16"><path fill="#222" d="M1 3l6 5-6 5zM8 3l6 5-6 5z"/></svg><span>Μετάβαση</span><span class="car">▼</span></button>
+  <button id="bAuto" title="Αυτοματισμοί"><svg viewBox="0 0 16 16"><path stroke="#333" stroke-width="1.6" d="M2 14l8-8"/><path fill="#333" d="M11 1l.8 2.2L14 4l-2.2.8L11 7l-.8-2.2L8 4l2.2-.8z"/></svg><span>Αυτοματισμοί</span><span class="car">▼</span></button>
+  <button id="bAct" title="Ενέργειες"><svg viewBox="0 0 16 16"><path fill="#fff" stroke="#333" d="M1.5 4.5h5l1 1h7v8h-13z"/><path fill="#2d8a3e" d="M9 8l4 2.5L9 13z"/></svg><span>Ενέργειες</span><span class="car">▼</span></button>
+  <button id="bPrn" title="Εκτύπωση"><svg viewBox="0 0 16 16"><path fill="#333" d="M4 1h8v4H4zM1 6h14v6h-3v3H4v-3H1z"/><path fill="#fff" d="M5 10h6v4H5z"/></svg><span class="car">▼</span></button>
+  <button id="bHelp" title="Βοήθεια"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.6" fill="none" stroke="#333" stroke-width="1.3"/><path fill="none" stroke="#333" stroke-width="1.5" d="M6 6.2a2 2 0 1 1 2.6 1.9c-.5.2-.6.6-.6 1.3"/><circle cx="8" cy="11.6" r=".9" fill="#333"/></svg><span class="car">▼</span></button>
+  <div id="ttl"></div>
+</div>
+
+<div id="tabs">
+  <a class="on" data-p="p0">Στοιχεία έκδοσης</a>
+  <a data-p="p1">Λοιπά στοιχεία</a>
+  <a data-p="p2">Διακανονισμός πληρωμής</a>
+  <a data-p="p3">Πληροφορίες</a>
+  <a data-p="p4">ΕΞΩΤΕΡΙΚΟΥ</a>
+</div>
+
+<div id="p0" class="pane" style="display:flex;flex-direction:column;flex:1;min-height:0;padding:0">
+<div id="hdr">
+  <!-- left column -->
+  <div class="rows">
+    <div class="r">
+      <span class="lb dim" style="width:150px">Παραστατικό</span>
+      <div class="cb gr" style="width:105px"><input id="docType" data-k="docType"><button tabindex="-1" data-o="docType"></button></div>
+      <div class="cb" style="width:73px;margin-left:12px"><input id="series" data-k="series"><button tabindex="-1" data-o="series"></button></div>
+      <input class="f ro" id="docNo" data-k="docNo" style="width:192px;margin-left:5px" placeholder="">
+      <input class="f" id="docDesc" data-k="docDesc" style="width:374px;border-top:0;border-left:0;border-right:0">
+    </div>
+    <div class="r" style="margin-top:6px">
+      <span class="lb ln" style="width:150px">Πελάτης</span>
+      <div class="cb" style="width:105px"><input id="custCode" data-k="custCode"><button tabindex="-1" data-o="custCode"></button></div>
+      <div class="cb" style="width:542px;margin-left:5px"><input id="custName" data-k="custName"><button tabindex="-1" data-o="custName"></button></div>
+      <button class="ib dk" style="margin-left:6px" title="Καρτέλα πελάτη" data-na><svg viewBox="0 0 16 16"><circle cx="8" cy="5" r="3"/><path d="M2 15c0-4 3-5.5 6-5.5s6 1.5 6 5.5z"/></svg></button>
+      <button class="ib" title="Κινήσεις πελάτη" data-na><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.6" fill="none" stroke="#2a6fc0" stroke-width="1.6"/><path fill="none" stroke="#2a6fc0" stroke-width="1.6" d="M8 4.6V8l2.4 1.6"/></svg></button>
+    </div>
+    <div class="r">
+      <span class="lb ln" style="width:150px">Α.Φ.Μ.</span>
+      <div class="cb" style="width:105px"><input id="afm" style="font-size:15px;padding:0 2px" data-k="afm" inputmode="numeric"><button tabindex="-1" data-o="afm"></button></div>
+      <span class="lb ln" style="width:88px">Υποκ/μα</span>
+      <div class="cb" style="width:64px"><input id="branchCode" data-k="branchCode"><button tabindex="-1" data-o="branchCode"></button></div>
+      <input class="f" id="branchDesc" data-k="branchDesc" style="width:385px;margin-left:5px">
+    </div>
+    <div class="r" style="margin-top:4px">
+      <span class="lb ln" style="width:150px">Πωλητής</span>
+      <div class="cb" style="width:105px"><input id="slsCode" data-k="slsCode"><button tabindex="-1" data-o="slsCode"></button></div>
+      <div class="cb" style="width:542px;margin-left:5px"><input id="slsName" data-k="slsName"><button tabindex="-1" data-o="slsName"></button></div>
+    </div>
+    <div class="r">
+      <span class="lb ln" style="width:150px">Τρόπος πληρωμής</span>
+      <div class="cb" style="width:623px"><input id="payTerms" data-k="payTerms"><button tabindex="-1" data-o="payTerms"></button></div>
+      <button class="ib dk" style="margin-left:6px;width:24px" title="Υπολογισμός δόσεων" data-na><svg viewBox="0 0 16 16"><path d="M3 1h10v14H3z"/><path fill="#cfe6ff" d="M4.5 2.5h7v3h-7zM4.5 7h2v1.6h-2zM7 7h2v1.6H7zM9.5 7h2v1.6h-2zM4.5 9.6h2v1.6h-2zM7 9.6h2v1.6H7zM9.5 9.6h2v1.6h-2zM4.5 12.2h2v1.6h-2zM7 12.2h4.5v1.6H7z"/></svg></button>
+    </div>
+    <div class="r">
+      <span class="lb" style="width:150px;font-size:14.5px;letter-spacing:-.2px">Τιμολογιακή πολιτική</span>
+      <div class="cb" style="width:390px"><input id="pricePol" data-k="pricePol"><button tabindex="-1" data-o="pricePol"></button></div>
+    </div>
+    <div class="r">
+      <span class="lb" style="width:150px">Αιτιολογία</span>
+      <div class="cb" style="width:656px"><input id="reason" data-k="reason"><button tabindex="-1" data-o="reason"></button></div>
+    </div>
+    <div class="r">
+      <span class="lb" style="width:150px">Πλήθος δεμάτων</span>
+      <div class="spin"><input id="parcels" data-k="parcels" inputmode="numeric"><div><button tabindex="-1" id="spUp">▲</button><button tabindex="-1" id="spDn">▼</button></div></div>
+      <span class="lb ln" style="width:170px">Αποθηκευτικός χώρος</span>
+      <div class="cb" style="width:400px"><input id="whs" data-k="whs"><button tabindex="-1" data-o="whs"></button></div>
+    </div>
+  </div>
+
+  <!-- right column -->
+  <div class="rows">
+    <div class="r">
+      <button class="tbtn" style="width:117px" title="Έλεγχος παραστατικού" id="bChk"><svg viewBox="0 0 16 16"><path fill="#6a9a2a" d="M2 9l2-2 3 3 6-7 2 2-8 9z"/><path fill="none" stroke="#666" d="M1.5 3.5h7M1.5 13.5h13"/></svg></button>
+      <button class="tbtn" style="width:117px" title="Τράπεζα / Λογαριασμός" data-na><svg viewBox="0 0 16 16"><path fill="#333" d="M8 1l7 4H1zM2 6h2v6H2zM7 6h2v6H7zM12 6h2v6h-2zM1 13h14v2H1z"/></svg></button>
+      <span class="lb" style="width:74px;margin-left:6px">Υποκ/μα</span>
+      <input class="f" id="company" data-k="company" style="width:222px;border-top:0;border-left:0;border-right:0">
+    </div>
+    <div class="r" style="margin-top:6px">
+      <span class="lb dim" style="width:112px">Βήμα</span>
+      <div class="cb gr" style="width:200px"><input id="step" data-k="step"><button tabindex="-1" data-o="step"></button></div>
+      <span class="lb" style="width:106px">Ημ. έκδοσης</span>
+      <div class="cb" style="width:220px"><input id="issueDate" data-k="issueDate" placeholder="ηη/μμ/εεεε"><button tabindex="-1" data-date="issueDate"></button></div>
+    </div>
+    <div class="r">
+      <span class="lb" style="width:112px">Ημ. παράδοσης</span>
+      <div class="cb" style="width:200px"><input id="delDate" data-k="delDate" placeholder="ηη/μμ/εεεε"><button tabindex="-1" data-date="delDate"></button></div>
+      <div class="cb" style="width:76px;margin-left:15px"><input id="delTime" data-k="delTime" placeholder="ωω:λλ"><button tabindex="-1" data-o="delTime"></button></div>
+    </div>
+    <div class="r" style="margin-top:4px">
+      <span class="lb" style="width:112px">Συνομιλητής</span>
+      <div class="cb" style="width:490px"><input id="contact" data-k="contact"><button tabindex="-1" data-o="contact"></button></div>
+      <button class="ib dk" style="margin-left:15px" title="Επαφή" data-na><svg viewBox="0 0 16 16"><circle cx="8" cy="5" r="3"/><path d="M2 15c0-4 3-5.5 6-5.5s6 1.5 6 5.5z"/></svg></button>
+    </div>
+    <div class="r">
+      <span class="lb ln" style="width:112px">Παραλήπτης</span>
+      <div class="cb" style="width:490px"><input id="recipient" data-k="recipient"><button tabindex="-1" data-o="recipient"></button></div>
+      <button class="ib dk" style="margin-left:15px" title="Παραλήπτης" data-na><svg viewBox="0 0 16 16"><circle cx="8" cy="5" r="3"/><path d="M2 15c0-4 3-5.5 6-5.5s6 1.5 6 5.5z"/></svg></button>
+    </div>
+    <div class="r">
+      <span class="lb ln" style="width:142px">Δ/νση παράδοσης</span>
+      <div class="cb" style="width:64px"><input id="delAddrCode" data-k="delAddrCode"><button tabindex="-1" data-o="delAddrCode"></button></div>
+      <input class="f" id="delAddr" data-k="delAddr" style="width:411px;margin-left:5px">
+      <button class="ib dk" style="margin-left:4px" title="Διεύθυνση" data-na><svg viewBox="0 0 16 16"><circle cx="8" cy="5" r="3"/><path d="M2 15c0-4 3-5.5 6-5.5s6 1.5 6 5.5z"/></svg></button>
+    </div>
+  </div>
+
+  <!-- far right -->
+  <div class="sideb">
+    <button class="bb big" id="bNext" title="Επόμενες ενέργειες: αποθήκευση και καταχώρηση"><svg viewBox="0 0 16 16"><path d="M5 1l2 1-1 4 3 1-1 4-2-.5.5-2.5L4 7zM10 9l2 1-1 4-2 1-1-.5 1-1.5z"/></svg><span>Επόμενες ενέργειες</span></button>
+    <button class="bb big" id="bHist" title="Ιστορικό εξέλιξης"><svg viewBox="0 0 16 16"><path d="M6 1h4v4H6zM1 11h4v4H1zM11 11h4v4h-4zM7.5 5h1v3H13v3h-1V9H4v2H3V8h4.5z"/></svg><span>Ιστορικό εξέλιξης</span></button>
+  </div>
+</div>
+
+<div id="mid">
+  <div id="vt"><a class="on">Είδη</a><a data-na>Υπηρεσίες</a><a data-na>Πάγια</a></div>
+  <div id="gw">
+    <div id="gs">
+      <table id="g">
+        <colgroup id="cg"></colgroup>
+        <thead><tr id="gh"></tr></thead>
+        <tbody id="gb"></tbody>
+        <tfoot><tr id="gf"></tr></tfoot>
+      </table>
+    </div>
+  </div>
+  <div id="rb">
+    <button class="bb" id="rIns">Εισαγωγή</button>
+    <button class="bb" id="rDel">Διαγραφή</button>
+    <button class="bb" id="rCopy">Αντιγραφή</button>
+    <button class="bb" data-na>Προβολή</button>
+    <button class="bb" data-na>Σύμπτυξη</button>
+    <button class="bb" data-na>Διαθεσιμότ</button>
+    <button class="bb" data-na>Διαστάσεις</button>
+    <button class="bb" data-na>Σχέσεις...</button>
+    <button class="bb" data-na>Προηγ.κινή</button>
+    <button class="bb" data-na>Φωτογραφ</button>
+    <button class="bb" data-na>Εποπτική ει</button>
+    <button class="bb" data-na>Κράτηση</button>
+    <span class="sp"></span>
+    <button class="bb" data-na>Επιπλέον...</button>
+  </div>
+</div>
+
+<div id="bot">
+  <span class="lb">Ποσότητα</span><div class="v hl" style="width:156px"><span id="tQty">0,00000</span></div>
+  <span class="lb" style="margin-left:14px">Καθαρή αξία</span><div class="v" style="width:186px" id="tNet">0,00 €</div>
+  <span class="lb" style="margin-left:14px">ΦΠΑ</span><div class="v" style="width:186px" id="tVat">0,00 €</div>
+  <span class="lb" style="margin-left:60px">Σύνολο</span><div class="v" style="width:188px" id="tTot">0,00 €</div>
+  <span class="lb">Πληρωτέο ποσό</span><div class="v" style="width:188px" id="tPay">0,00 €</div>
+  <button class="bb" id="bDisc" style="margin-left:20px">Έκπτωση</button>
+</div>
+</div>
+
+<div id="p1" class="pane"><p>Σχόλια παραστατικού</p><textarea id="notes" data-k="notes"></textarea></div>
+<div id="p2" class="pane"><p>Ο διακανονισμός πληρωμής ακολουθεί τον τρόπο πληρωμής της καρτέλας «Στοιχεία έκδοσης».</p></div>
+<div id="p3" class="pane"><p id="info"></p></div>
+<div id="p4" class="pane"><p>Δεν υπάρχουν στοιχεία εξωτερικού για αυτό το παραστατικό.</p></div>
+
+<div id="st"><span id="stMsg">Έτοιμο</span><span id="stConn" style="margin-left:auto"></span></div>
+</div>
+
+<div id="dd"></div>
+<input type="date" id="dp" tabindex="-1">
+<div id="ov"><div id="dlg"><h3 id="dlgT"></h3><div class="body" id="dlgB"></div><div class="act" id="dlgA"></div></div></div>
+
+<script>
+{
+const SHEET_ID = "1BAt3EwdLeypE6oc55PTJSez9BE29gYBLkp7yrJpnDiE";
+const SHEET_RANGE = "Entersoft!A1";
+const SRV = "Google Sheets";
+const VAT_RATE = 0.24;
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- number helpers (Greek format) ---------- */
+const parseNum = v => {
+  if (v === "" || v == null) return 0;
+  let s = String(v).trim().replace(/\s|€/g, "");
+  if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+  const n = parseFloat(s);
+  return isFinite(n) ? n : 0;
+};
+const fmt = (n, d) => n.toLocaleString("el-GR", {minimumFractionDigits: d, maximumFractionDigits: d});
+const eur = n => fmt(n, 2) + " €";
+const today = () => { const t = new Date(); return [t.getDate(), t.getMonth() + 1, t.getFullYear()].map((x, i) => i < 2 ? String(x).padStart(2, "0") : x).join("/"); };
+const nowTime = () => { const t = new Date(); return String(t.getHours()).padStart(2, "0") + ":" + String(t.getMinutes()).padStart(2, "0"); };
+
+/* ---------- combo options ---------- */
+const times = []; for (let h = 7; h < 21; h++) for (const m of ["00", "15", "30", "45"]) times.push(String(h).padStart(2, "0") + ":" + m);
+const OPTS = {
+  docType: ["ΠΑΡ"],
+  series: ["Α", "Β"],
+  step: ["ΑΡΧΙΚΟ", "ΕΓΚΡΙΘΗΚΕ", "ΟΛΟΚΛΗΡΩΘΗΚΕ"],
+  branchCode: ["ΕΔΡ"],
+  delAddrCode: ["ΕΔΡ"],
+  payTerms: ["001 / Μετρητά", "010 / Είσπραξη-πίστωση 30 ημερών", "011 / Είσπραξη-πίστωση 60 ημερών", "013 / Είσπραξη-πίστωση 90 ημερών", "012 / Είσπραξη-πίστωση 120 ημερών"],
+  whs: ["00-00"],
+  delTime: times,
+  mm: ["100m", "50m", "τεμ", "m", "kg"]
+};
+
+/* ---------- grid definition ---------- */
+const COLS = [
+  {k: "aa", t: "Α/Α", w: 54, n: 1, ro: 1},
+  {k: "item", t: "Είδος", w: 54, c: "c1"},
+  {k: "multi", t: "Πολλαπλό ς κωδικός", w: 90},
+  {k: "desc", t: "Περιγραφή", w: 130},
+  {k: "sn", t: "S/N", w: 86},
+  {k: "cmt", t: "Σχόλι ο", w: 54},
+  {k: "supp", t: "Κωδικός είδους προμηθ...", w: 84},
+  {k: "ldate", t: "Ημ.π αράδ οσης", w: 54},
+  {k: "lot", t: "Παρτίδα / Συσκευασί α", w: 95},
+  {k: "mm", t: "ΜΜ ΣΥΣΚ/ΣΙΑΣ", w: 88, o: "mm"},
+  {k: "qty", t: "Ποσότητα: ΜΜ ΣΥΣΚ/ΣΙΑΣ", w: 94, n: 5, sum: 1},
+  {k: "price", t: "Τιμή ΜΜ ΣΥΣΚ/ΣΙΑΣ", w: 113, n: 4, sum: 1},
+  {k: "base", t: "Ποσότητα σε βασική ΜΜ", w: 122, n: 5, sum: 1},
+  {k: "closed", t: "Κλεισμένη Ποσότητα στη βασικ...", w: 102, n: 5, sum: 1},
+  {k: "balHq", t: "Υπόλοιπο Έδρας", w: 100, n: 4, sum: 1},
+  {k: "balVol", t: "Υπόλοιπο Βόλου", w: 100, n: 4, sum: 1},
+  {k: "disc", t: "Έκπτωση %", w: 84, n: 2},
+  {k: "net", t: "Καθαρή αξία", w: 110, n: 2, sum: 1, ro: 1}
+];
+const RH = 34;
+let lines = [];
+let cur = 0;
+
+const blankLine = () => ({item: "", multi: "", desc: "", sn: "", cmt: "", supp: "", ldate: $("#delDate").value || "", lot: "", mm: "", qty: "", price: "", base: "", closed: "", balHq: "", balVol: "", disc: "", baseAuto: true});
+
+function buildHead() {
+  $("#cg").innerHTML = `<col style="width:${RH}px">` + COLS.map(c => `<col style="width:${c.w}px">`).join("") + `<col style="width:40px">`;
+  $("#gh").innerHTML = `<th></th>` + COLS.map(c => `<th class="${c.c || ""}">${esc(c.t)}</th>`).join("") + `<th></th>`;
+}
+
+function lineNet(l) { return parseNum(l.qty) * parseNum(l.price) * (1 - parseNum(l.disc) / 100); }
+
+function cellHtml(c, l, i, isNew) {
+  let v = "";
+  if (!isNew) {
+    if (c.k === "aa") v = i + 1;
+    else if (c.k === "net") v = (parseNum(l.qty) || parseNum(l.price)) ? fmt(lineNet(l), 2) : "";
+    else v = l[c.k] ?? "";
+  }
+  const ro = c.ro ? " readonly tabindex=-1" : "";
+  return `<td class="${c.c || ""}${c.ro ? " ro" : ""}"><input class="${c.n ? "n" : ""}" data-c="${c.k}" data-r="${i}" value="${esc(v)}"${ro}${c.o ? ` data-go="${c.o}"` : ""}></td>`;
+}
+
+function render() {
+  const rows = lines.map((l, i) => `<tr class="${i === cur ? "cur" : ""}" data-i="${i}"><td class="rh">${i + 1}${i === cur ? "<b></b>" : ""}</td>${COLS.map(c => cellHtml(c, l, i, false)).join("")}<td></td></tr>`);
+  rows.push(`<tr class="new" data-i="${lines.length}"><td class="rh">*</td>${COLS.map(c => cellHtml(c, {}, lines.length, true)).join("")}<td></td></tr>`);
+  const fill = Math.max(0, Math.floor(($("#gs").clientHeight - 66 - 22 - 22 * (lines.length + 1)) / 22));
+  for (let k = 0; k < fill; k++) rows.push(`<tr class="fill"><td class="rh"></td>${COLS.map(c => `<td class="${c.c || ""}"></td>`).join("")}<td></td></tr>`);
+  $("#gb").innerHTML = rows.join("");
+  totals();
+}
+
+function totals() {
+  const s = {};
+  for (const c of COLS) if (c.sum) s[c.k] = 0;
+  for (const l of lines) for (const k in s) s[k] += k === "net" ? lineNet(l) : parseNum(l[k]);
+  $("#gf").innerHTML = `<td class="rh">Σ</td>` + COLS.map(c => `<td class="${c.c || ""}">${c.sum ? fmt(s[c.k], c.n) : ""}</td>`).join("") + `<td></td>`;
+  const net = Math.round(s.net * 100) / 100, vat = Math.round(net * VAT_RATE * 100) / 100, tot = net + vat;
+  $("#tQty").textContent = fmt(s.base, 5);
+  $("#tNet").textContent = eur(net);
+  $("#tVat").textContent = eur(vat);
+  $("#tTot").textContent = eur(tot);
+  $("#tPay").textContent = eur(tot);
+  const t = $("#docType").value || "ΠΑΡ", se = $("#series").value || "Α", no = $("#docNo").value;
+  $("#ttl").textContent = `${$("#docDesc").value || "Παραγγελία πώλησης"} ${t}-${se}-${no ? parseInt(no, 10) || no : "(νέο)"}: ${fmt(tot, 2)}`;
+  return {qty: s.base, net, vat, tot};
+}
+
+function mmFactor(mm) { const m = String(mm).match(/^\s*(\d+(?:[.,]\d+)?)/); return m ? parseNum(m[1]) : 1; }
+
+function updateRowCells(i) {
+  const tr = $(`#gb tr[data-i="${i}"]`); if (!tr) return;
+  const l = lines[i];
+  const net = tr.querySelector('[data-c="net"]'); net.value = (parseNum(l.qty) || parseNum(l.price)) ? fmt(lineNet(l), 2) : "";
+  const b = tr.querySelector('[data-c="base"]'); if (document.activeElement !== b) b.value = l.base;
+}
+
+/* grid input */
+$("#gb").addEventListener("input", e => {
+  const inp = e.target; if (!inp.dataset.c) return;
+  let i = +inp.dataset.r, k = inp.dataset.c;
+  if (i === lines.length) { // typing in the * row creates a line
+    const l = blankLine(); l[k] = inp.value; lines.push(l); cur = i;
+    const pos = inp.selectionStart; render();
+    const ni = $(`#gb input[data-r="${i}"][data-c="${k}"]`); ni.focus(); try { ni.setSelectionRange(pos, pos); } catch (_) {}
+  } else lines[i][k] = inp.value;
+  const l = lines[i];
+  if (k === "base") l.baseAuto = inp.value === "";
+  if ((k === "qty" || k === "mm") && l.baseAuto) l.base = l.qty === "" ? "" : fmt(parseNum(l.qty) * mmFactor(l.mm), 5);
+  updateRowCells(i); totals(); saveDraft();
+});
+$("#gb").addEventListener("focusin", e => {
+  const r = e.target.dataset.r; if (r == null) return;
+  const i = +r; if (i !== cur && i < lines.length) { cur = i; markCur(); }
+});
+$("#gb").addEventListener("focusout", e => { // tidy number formatting
+  const inp = e.target, c = COLS.find(x => x.k === inp.dataset.c);
+  if (!c || !c.n || c.ro || inp.value === "") return;
+  const i = +inp.dataset.r; if (i >= lines.length) return;
+  inp.value = fmt(parseNum(inp.value), c.n); lines[i][c.k] = inp.value; saveDraft();
+});
+$("#gb").addEventListener("dblclick", e => { if (e.target.dataset.go) openDD(e.target, OPTS[e.target.dataset.go]); });
+$("#gb").addEventListener("keydown", e => {
+  const inp = e.target; if (!inp.dataset.c) return;
+  const i = +inp.dataset.r, ci = COLS.findIndex(c => c.k === inp.dataset.c);
+  let ni = i, nc = ci;
+  if (e.key === "ArrowDown" || e.key === "Enter") ni = i + 1;
+  else if (e.key === "ArrowUp") ni = i - 1;
+  else if (e.key === "F4" && inp.dataset.go) { e.preventDefault(); openDD(inp, OPTS[inp.dataset.go]); return; }
+  else return;
+  e.preventDefault();
+  const t = $(`#gb input[data-r="${Math.max(0, ni)}"][data-c="${COLS[nc].k}"]`); if (t) t.focus();
+});
+function markCur() {
+  $$("#gb tr").forEach(tr => {
+    const i = +tr.dataset.i, on = tr.dataset.i != null && i === cur && i < lines.length;
+    tr.classList.toggle("cur", on);
+    const rh = tr.querySelector(".rh"); if (tr.dataset.i != null && i < lines.length) rh.innerHTML = (i + 1) + (on ? "<b></b>" : "");
+  });
+}
+
+/* row buttons */
+$("#rIns").onclick = () => { lines.splice(lines.length ? cur + 1 : 0, 0, blankLine()); cur = lines.length ? Math.min(cur + (lines.length > 1 ? 1 : 0), lines.length - 1) : 0; render(); focusRow(cur); saveDraft(); };
+$("#rDel").onclick = () => { if (!lines.length) return; lines.splice(cur, 1); cur = Math.max(0, Math.min(cur, lines.length - 1)); render(); saveDraft(); status("Η γραμμή διαγράφηκε"); };
+$("#rCopy").onclick = () => { if (!lines.length) return; lines.splice(cur + 1, 0, {...lines[cur]}); cur++; render(); focusRow(cur); saveDraft(); };
+function focusRow(i) { const t = $(`#gb input[data-r="${i}"][data-c="item"]`); if (t) t.focus(); }
+
+/* ---------- header fields ---------- */
+const HK = $$("[data-k]").map(x => x.dataset.k);
+$$("[data-k]").forEach(x => x.addEventListener("input", () => { totals(); saveDraft(); }));
+$("#spUp").onclick = () => { $("#parcels").value = (parseInt($("#parcels").value) || 0) + 1; saveDraft(); };
+$("#spDn").onclick = () => { $("#parcels").value = Math.max(0, (parseInt($("#parcels").value) || 0) - 1); saveDraft(); };
+
+/* dropdown */
+const dd = $("#dd"); let ddFor = null;
+function openDD(inp, list) {
+  if (!list || !list.length) { status("Δεν υπάρχουν προκαθορισμένες τιμές: πληκτρολογήστε την τιμή"); inp.focus(); return; }
+  ddFor = inp;
+  const r = (inp.closest(".cb") || inp).getBoundingClientRect();
+  dd.innerHTML = list.map(o => `<div>${esc(o)}</div>`).join("");
+  dd.style.left = (r.left + scrollX) + "px"; dd.style.top = (r.bottom + scrollY) + "px"; dd.style.minWidth = r.width + "px";
+  dd.style.display = "block";
+}
+dd.addEventListener("mousedown", e => {
+  if (e.target.parentNode !== dd || !ddFor) return;
+  e.preventDefault();
+  ddFor.value = e.target.textContent; ddFor.dispatchEvent(new Event("input", {bubbles: true})); dd.style.display = "none"; ddFor.focus();
+});
+document.addEventListener("mousedown", e => { if (!dd.contains(e.target) && !e.target.matches("[data-o],[data-go]")) dd.style.display = "none"; });
+$$("[data-o]").forEach(b => b.onclick = () => { const inp = b.previousElementSibling; dd.style.display === "block" && ddFor === inp ? dd.style.display = "none" : openDD(inp, OPTS[b.dataset.o]); });
+$$(".cb input").forEach(inp => inp.addEventListener("keydown", e => { if (e.key === "F4" || (e.altKey && e.key === "ArrowDown")) { e.preventDefault(); inp.nextElementSibling.click(); } }));
+
+/* date picker */
+const dp = $("#dp"); let dpFor = null;
+$$("[data-date]").forEach(b => b.onclick = () => {
+  dpFor = $("#" + b.dataset.date);
+  const m = dpFor.value.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  dp.value = m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : "";
+  const r = b.getBoundingClientRect(); dp.style.left = r.left + "px"; dp.style.top = r.bottom + "px";
+  try { dp.showPicker(); } catch (_) { status("Πληκτρολογήστε ημερομηνία σε μορφή ηη/μμ/εεεε"); dpFor.focus(); }
+});
+dp.addEventListener("change", () => {
+  if (!dpFor || !dp.value) return;
+  const [y, mo, d] = dp.value.split("-"); dpFor.value = `${d}/${mo}/${y}`; dpFor.dispatchEvent(new Event("input", {bubbles: true}));
+  if (dpFor.id === "delDate") { lines.forEach(l => { if (!l.ldate) l.ldate = dpFor.value; }); render(); }
+});
+
+/* tabs */
+$$("#tabs a").forEach(a => a.onclick = () => {
+  $$("#tabs a").forEach(x => x.classList.toggle("on", x === a));
+  $$(".pane").forEach(p => p.style.display = "none");
+  const p = $("#" + a.dataset.p); p.style.display = a.dataset.p === "p0" ? "flex" : "block";
+  if (a.dataset.p === "p3") $("#info").textContent = `Γραμμές: ${lines.length}. Οι εγγραφές αποθηκεύονται στο Google Sheet «e-plasika ERP data entry», καρτέλα «Entersoft», μία σειρά ανά γραμμή είδους.`;
+});
+
+/* ---------- status + dialogs ---------- */
+function status(t, cls) { const s = $("#stMsg"); s.textContent = t; s.className = cls || ""; }
+function dialog(title, body, buttons) {
+  return new Promise(res => {
+    $("#dlgT").textContent = title; const b = $("#dlgB"); b.textContent = "";
+    if (typeof body === "string") b.textContent = body; else b.append(body);
+    $("#dlgA").innerHTML = buttons.map((x, i) => `<button class="${i === 0 ? "p" : ""}" data-i="${i}">${esc(x)}</button>`).join("");
+    $("#ov").style.display = "flex";
+    $$("#dlgA button").forEach(x => x.onclick = () => { $("#ov").style.display = "none"; res(+x.dataset.i); });
+    const f = b.querySelector("input") || $("#dlgA button"); f.focus();
+  });
+}
+$$("[data-na]").forEach(b => b.addEventListener("click", () => status(`«${(b.title || b.textContent).trim()}»: δεν περιλαμβάνεται σε αυτό το αντίγραφο καταχώρησης`)));
+["bFind", "bGo", "bAuto", "bAct", "bHelp", "bHist"].forEach(id => $("#" + id).addEventListener("click", () => status(`«${$("#" + id).title}»: δεν περιλαμβάνεται σε αυτό το αντίγραφο καταχώρησης`)));
+$("#bPrn").onclick = () => status("Η εκτύπωση δεν είναι διαθέσιμη μέσα στο παράθυρο προβολής");
+$("#bChk").onclick = () => { const p = problems(); p.length ? dialog("Έλεγχος παραστατικού", p.join("\n"), ["OK"]) : status("Ο έλεγχος ολοκληρώθηκε χωρίς προβλήματα", "ok"); };
+
+$("#bDisc").onclick = async () => {
+  const wrap = document.createElement("div");
+  wrap.append("Ποσοστό έκπτωσης για όλες τις γραμμές:\n");
+  const inp = document.createElement("input"); inp.value = "0,00"; inp.inputMode = "decimal"; wrap.append(inp, " %");
+  const r = await dialog("Έκπτωση", wrap, ["Εφαρμογή", "Άκυρο"]);
+  if (r !== 0) return;
+  const d = fmt(parseNum(inp.value), 2); lines.forEach(l => l.disc = d); render(); saveDraft();
+  status(`Εφαρμόστηκε έκπτωση ${d}% σε ${lines.length} γραμμές`, "ok");
+};
+
+/* ---------- new / clear ---------- */
+const DEFAULTS = () => ({docType: "ΠΑΡ", series: "Α", docDesc: "Παραγγελία πώλησης", company: "00", step: "ΑΡΧΙΚΟ", issueDate: today(), delDate: today(), delTime: nowTime(), parcels: "0", whs: "00-00", branchCode: "ΕΔΡ", delAddrCode: "ΕΔΡ"});
+function resetForm() {
+  HK.forEach(k => { const el = document.querySelector(`[data-k="${k}"]`); el.value = ""; });
+  const d = DEFAULTS(); for (const k in d) document.querySelector(`[data-k="${k}"]`).value = d[k];
+  $("#docNo").value = nextNo();
+  lines = []; cur = 0; render(); saveDraft();
+}
+function nextNo() { let n = 1; try { n = (parseInt(localStorage.getItem("ep_lastNo")) || 0) + 1; } catch (_) {} return String(n).padStart(10, "0"); }
+$("#bNew").onclick = async () => { if (await dialog("Νέο παραστατικό", "Να καθαριστεί η φόρμα για νέα καταχώρηση; Ό,τι δεν έχει αποθηκευτεί θα χαθεί.", ["Ναι", "Όχι"]) === 0) { resetForm(); status("Νέο παραστατικό"); } };
+$("#bDel").onclick = async () => { if (await dialog("Διαγραφή", "Να διαγραφούν όλα τα στοιχεία της φόρμας;", ["Ναι", "Όχι"]) === 0) { resetForm(); status("Η φόρμα καθαρίστηκε"); } };
+
+/* draft in this browser */
+function saveDraft() { try { const h = {}; HK.forEach(k => h[k] = document.querySelector(`[data-k="${k}"]`).value); localStorage.setItem("ep_draft", JSON.stringify({h, lines})); } catch (_) {} }
+function loadDraft() { try { const d = JSON.parse(localStorage.getItem("ep_draft")); if (!d) return false; HK.forEach(k => { if (d.h[k] != null) document.querySelector(`[data-k="${k}"]`).value = d.h[k]; }); lines = d.lines || []; return true; } catch (_) { return false; } }
+
+/* ---------- save to Google Sheets ---------- */
+function problems() {
+  const p = [];
+  if (!$("#custCode").value.trim() && !$("#custName").value.trim()) p.push("• Συμπληρώστε τον πελάτη (κωδικό ή επωνυμία).");
+  if (!/^\d{1,2}\/\d{1,2}\/\d{4}$/.test($("#issueDate").value.trim())) p.push("• Η ημερομηνία έκδοσης πρέπει να είναι σε μορφή ηη/μμ/εεεε.");
+  const afm = $("#afm").value.trim(); if (afm && !/^\d{9}$/.test(afm)) p.push("• Το Α.Φ.Μ. πρέπει να έχει 9 ψηφία.");
+  if (!lines.some(l => l.item || l.desc || l.qty)) p.push("• Προσθέστε τουλάχιστον μία γραμμή είδους.");
+  return p;
+}
+function buildRows() {
+  const g = k => document.querySelector(`[data-k="${k}"]`).value.trim();
+  const t = totals(), stamp = new Date();
+  const ts = stamp.toLocaleString("el-GR", {hour12: false});
+  const id = "ENT-" + stamp.getFullYear() + String(stamp.getMonth() + 1).padStart(2, "0") + String(stamp.getDate()).padStart(2, "0") + "-" + String(stamp.getHours()).padStart(2, "0") + String(stamp.getMinutes()).padStart(2, "0") + String(stamp.getSeconds()).padStart(2, "0");
+  const pay = g("payTerms");
+  const head = [ts, id, g("docType"), g("series"), g("docNo"), g("docDesc"), g("company"), g("step"), g("issueDate"), g("delDate"), g("delTime"),
+    g("custCode"), g("custName"), g("afm"), g("branchCode"), g("branchDesc"), g("slsCode"), g("slsName"), pay, g("pricePol"), g("reason"),
+    parseInt(g("parcels")) || 0, g("whs"), g("contact"), g("recipient"), g("delAddrCode"), g("delAddr")];
+  const tail = [t.qty, t.net, t.vat, t.tot, t.tot];
+  const used = lines.filter(l => l.item || l.desc || l.qty || l.price);
+  const num = v => v === "" ? "" : parseNum(v);
+  return used.map((l, i) => [...head, i + 1, l.item, l.multi, l.desc, l.sn, l.cmt, l.supp, l.ldate, l.lot, l.mm,
+    num(l.qty), num(l.price), num(l.base), num(l.closed), num(l.balHq), num(l.balVol), num(l.disc), Math.round(lineNet(l) * 100) / 100, ...tail]);
+}
+const ERR = {
+  needs_reauth: "Η σύνδεση Google Sheets έληξε. Συνδεθείτε ξανά: claude.ai → Settings → Connectors.",
+  server_not_connected: "Το Google Sheets δεν είναι συνδεδεμένο στον λογαριασμό σας. Συνδέστε το: claude.ai → Settings → Connectors.",
+  selection_required: "Επιλέξτε ποια σύνδεση Google Sheets θα χρησιμοποιηθεί και δοκιμάστε ξανά.",
+  not_in_manifest: "Δεν δόθηκε άδεια για Google Sheets σε αυτή τη σελίδα.",
+  approval_required: "Χρειάζεται η έγκρισή σας για εγγραφή στο Google Sheets. Πατήστε ξανά αποθήκευση και επιλέξτε «Allow».",
+  blocked_by_policy: "Η εγγραφή στο Google Sheets δεν είναι διαθέσιμη για αυτόν τον χρήστη.",
+  server_unavailable: "Το Google Sheets δεν απάντησε. Ελέγξτε το Sheet πριν ξαναπατήσετε αποθήκευση, ώστε να μη γραφτεί διπλή εγγραφή.",
+  upstream_error: "Η εγγραφή δεν επιβεβαιώθηκε. Ελέγξτε το Sheet πριν ξαναπατήσετε αποθήκευση."
+};
+let mcp = null, saving = false;
+async function save() {
+  if (saving) return;
+  const p = problems();
+  if (p.length) { await dialog("Αποθήκευση", "Η αποθήκευση δεν έγινε:\n" + p.join("\n"), ["OK"]); return; }
+  const rows = buildRows();
+  if (!mcp) { await dialog("Αποθήκευση", "Η σύνδεση με το Google Sheets δεν είναι διαθέσιμη σε αυτή την προβολή. Ανοίξτε τη σελίδα στο claude.ai με λογαριασμό που έχει συνδεδεμένο το Google Sheets.", ["OK"]); return; }
+  saving = true; status("Αποθήκευση στο Google Sheets…");
+  try {
+    await mcp.callTool(SRV, "append_values", {spreadsheetId: SHEET_ID, range: SHEET_RANGE, values: rows});
+    try { localStorage.setItem("ep_lastNo", String(parseInt($("#docNo").value) || 0)); } catch (_) {}
+    status(`Αποθηκεύτηκαν ${rows.length} γραμμές στο Google Sheet (${new Date().toLocaleTimeString("el-GR", {hour12: false})})`, "ok");
+    if (await dialog("Αποθήκευση", `Το παραστατικό καταχωρήθηκε (${rows.length} γραμμές).\nΝα ανοίξει νέο κενό παραστατικό;`, ["Ναι", "Όχι"]) === 0) resetForm();
+  } catch (e) {
+    const code = e && e.code;
+    let msg = ERR[code];
+    if (!msg && code === "tool_error") msg = "Το Google Sheets απέρριψε την εγγραφή: " + (e.message || "");
+    if (!msg && (code === "not_granted" || code === "capability_disabled" || code === "capability_removed" || code === "held_export")) msg = (code === "held_export" && e.message) || "Η σύνδεση με το Google Sheets δεν είναι διαθέσιμη σε αυτή την προβολή.";
+    msg = msg || ("Η εγγραφή δεν επιβεβαιώθηκε (" + (code || "σφάλμα") + "). Ελέγξτε το Sheet πριν ξαναδοκιμάσετε.");
+    status("Η αποθήκευση απέτυχε", "er");
+    await dialog("Αποθήκευση", msg, ["OK"]);
+  } finally { saving = false; }
+}
+$("#bSave").onclick = save;
+$("#bNext").onclick = save;
+document.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); save(); } if (e.key === "Escape") dd.style.display = "none"; });
+
+/* ---------- init ---------- */
+buildHead();
+let lastH = 0; const gro = new ResizeObserver(() => { const h = $("#gs").clientHeight; if (Math.abs(h - lastH) > 10) { lastH = h; const a = document.activeElement, sel = a && a.dataset && a.dataset.c ? `#gb input[data-r="${a.dataset.r}"][data-c="${a.dataset.c}"]` : null; render(); if (sel && $(sel)) $(sel).focus(); } }); gro.observe($("#gs"));
+if (!loadDraft()) resetForm(); else render();
+$("#stConn").textContent = "Google Sheets: σύνδεση…";
+if (window.claude && claude.use) {
+  claude.use("mcp").then(m => { mcp = m; $("#stConn").textContent = m ? "Google Sheets: έτοιμο" : "Google Sheets: μη διαθέσιμο σε αυτή την προβολή"; }).catch(() => { $("#stConn").textContent = "Google Sheets: μη διαθέσιμο"; });
+} else $("#stConn").textContent = "Google Sheets: μη διαθέσιμο σε αυτή την προβολή";
+}
+</script>
+</body>
+</html>
