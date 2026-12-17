@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Siga-Siga Café</title>
-<meta name="claude:search" content="An interactive Greek seaside café where the challenge is to do nothing for one or three minutes, with optional sea sounds and a noticing quiz at the end, while tempting notifications drift past, a boat crosses the bay and the ice melts in a freddo espresso. It also has a short quiz that finds your pace of life, a guided one-minute breathing break and a seven-day slow-living plan to tick off. Illustrated in Aegean blue, whitewash and sunset gold, like a mindful anti-game.">
+<meta name="claude:search" content="An interactive Greek seaside café where the challenge is to do nothing for one or three minutes, with optional sea sounds and a noticing quiz at the end, while tempting notifications drift past, a boat crosses the bay and the ice melts in a freddo espresso. It also has a short quiz that finds your pace of life, a guided one-minute breathing break and a seven-day slow-living plan to tick off, plus a hidden-secrets hunt in the café, a rush-or-slow sorting game, myth-or-truth cards, scratch-off postcards and worry beads that each reveal tips for a collectible treasure chest. Illustrated in Aegean blue, whitewash and sunset gold, like a mindful anti-game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -139,6 +139,65 @@ header nav a{text-decoration:none;opacity:.85}
 .word .h{color:var(--soft);font-size:13px;margin-top:auto}
 .word.open .h{display:none}
 footer{background:var(--deep);color:#fff}
+.soft{color:var(--soft)}.soft2{opacity:.8}
+.hs{cursor:pointer}
+.hs .pulse{fill:none;stroke:#fff;stroke-width:3;animation:pulse 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.hs .core{fill:#f4c542;stroke:#fff;stroke-width:3}
+.hs.got .core{fill:#3f8f5a}.hs.got .pulse{display:none}
+@media(max-width:700px){.stage.ex{height:auto;background:var(--deep);padding:84px 0 14px}.stage.ex #snd{display:none}.stage.ex>svg{position:relative;height:auto;aspect-ratio:2/1}.stage.ex .tpop{position:relative;left:auto;bottom:auto;transform:none;margin:12px auto 0}}
+@keyframes pulse{from{transform:scale(.6);opacity:1}to{transform:scale(1.8);opacity:0}}
+@media(prefers-reduced-motion:reduce){.hs .pulse{animation:none}}
+.tpop{position:absolute;z-index:4;left:50%;bottom:24px;transform:translateX(-50%);width:min(440px,calc(100% - 32px));background:#fff;color:#0c2b40;border-radius:18px;padding:18px 20px;box-shadow:0 16px 50px rgba(0,0,0,.35)}
+.tpop b{font-family:"Noto Serif Display",serif;font-size:20px;display:block}
+.tpop p{margin:6px 0 12px;color:#4b6475}
+#games{background:var(--bg)}
+.gm{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;margin-top:28px}
+@media(max-width:820px){.gm{grid-template-columns:1fr}}
+.gcard{background:var(--deep);color:#fff;border-radius:22px;padding:30px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.gcard .hab{font-family:"Noto Serif Display",serif;font-size:clamp(24px,3vw,32px);line-height:1.2}
+.gcard .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gcard .two button{min-height:56px;font-size:17px}
+.gcard .rush{background:#e4572e}.gcard .slow{background:var(--sun);color:#082a42}
+.gcard .fb{background:rgba(255,255,255,.1);border-radius:14px;padding:14px 16px}
+.gcard .fb strong{color:var(--sun)}
+.meter{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--sea);transition:width .4s}
+.mini{display:grid;gap:6px;margin-top:14px}
+.mini div{display:flex;gap:10px;font-size:14px;padding:8px 12px;border-radius:10px;background:var(--white)}
+.mini b{flex:none;width:18px}
+#myth{background:var(--white)}
+.myths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+@media(max-width:820px){.myths{grid-template-columns:1fr}}
+.myth{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;min-height:200px}
+.myth .st{font-family:"Noto Serif Display",serif;font-size:20px;line-height:1.25}
+.myth .two{display:flex;gap:8px;margin-top:auto}
+.myth .two button{flex:1;min-height:44px}
+.myth .ans{display:none;font-size:15px;color:var(--soft)}
+.myth.done .ans{display:block}.myth.done .two{display:none}
+.myth .tag{font-weight:600;font-size:14px}
+.myth.right{border-color:#3f8f5a}.myth.wrong{border-color:#e4572e}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+@media(max-width:820px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.cards{grid-template-columns:1fr}}
+.pc{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/2;background:#fff;color:#0c2b40;box-shadow:0 6px 20px rgba(11,60,93,.12);border:6px solid #fff}
+.pc .in{position:absolute;inset:0;padding:16px 18px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,#eaf4fa,#fdf3dc)}
+.pc .in small{font-weight:600;color:var(--pink);font-size:13px}
+.pc .in p{font-family:"Noto Serif Display",serif;font-size:19px;line-height:1.3;margin-top:6px}
+.pc canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.pc.open canvas{transition:opacity .6s;opacity:0;pointer-events:none}
+#komboloi{background:var(--sea);color:#fff}
+.kgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:28px;align-items:center}
+@media(max-width:820px){.kgrid{grid-template-columns:1fr}}
+#kombo{width:100%;max-width:320px;margin:0 auto;display:block}
+#kombo circle{cursor:pointer;transition:transform .5s cubic-bezier(.3,1.4,.6,1)}
+.ktip{margin-top:20px;background:#fff;color:#0c2b40;border-radius:18px;padding:18px 20px;min-height:90px;font-family:"Noto Serif Display",serif;font-size:20px;line-height:1.35}
+#komboloi button{background:#fff;color:var(--sea)}
+#chest{background:var(--bg)}
+.chestbar{height:16px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:24px}.chestbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),#e0a521);transition:width .5s}
+.clist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+@media(max-width:720px){.clist{grid-template-columns:1fr}}
+.clist div{padding:12px 14px;border-radius:12px;background:var(--white);font-size:15px;display:flex;gap:10px}
+.clist div small{flex:none;font-weight:600;color:var(--pink);width:86px;font-size:13px;padding-top:2px}
+.clist div.lock{opacity:.55}
 .snd{background:rgba(8,42,66,.72);color:#fff;font-size:14px;min-height:44px;padding:0 16px}
 .modes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .modes button{background:#eef4f8;color:#0c2b40;font-weight:500}
@@ -159,7 +218,7 @@ footer small{display:block;margin-top:14px;color:#8fb0c4;font-size:13px}
 
 <header>
   <b>Go Greek For A Day</b>
-  <nav><a href="#cafe">The café</a><a href="#pace">Your pace</a><a href="#volta">The volta</a><a href="#plan">7-day plan</a></nav>
+  <nav><a href="#cafe">The café</a><a href="#pace">Your pace</a><a href="#volta">The volta</a><a href="#games">Games</a><a href="#postcards">Postcards</a><a href="#chest">Treasure chest</a><a href="#plan">7-day plan</a></nav>
 </header>
 
 <section id="hero" class="band">
@@ -268,6 +327,7 @@ footer small{display:block;margin-top:14px;color:#8fb0c4;font-size:13px}
         </g>
         <!-- phone face down -->
         <g transform="translate(1000,520)"><rect width="90" height="44" rx="10" fill="#1d2b36" transform="skewX(-20)"/></g>
+        <g id="spots"></g>
       </svg>
 
       <div class="hud">
@@ -275,9 +335,10 @@ footer small{display:block;margin-top:14px;color:#8fb0c4;font-size:13px}
           <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="4"/><circle id="ring" cx="20" cy="20" r="16" fill="none" stroke="#f4c542" stroke-width="4" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="100.5" transform="rotate(-90 20 20)"/></svg>
           <span id="status">Take a seat to begin</span>
         </div>
-        <button class="snd" id="snd" aria-pressed="false">Sea sound: off</button>
+        <span style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="snd" id="xbtn" hidden>Back to the game</button><button class="snd" id="snd" aria-pressed="false">Sea sound: off</button></span>
       </div>
       <div class="say" id="say">Siga-siga…</div>
+      <div class="tpop" id="tpop" hidden><b id="tpt"></b><p id="tpb"></p><button id="tpx">Keep exploring</button></div>
       <div id="notes"></div>
 
       <div class="cover" id="start">
@@ -285,7 +346,7 @@ footer small{display:block;margin-top:14px;color:#8fb0c4;font-size:13px}
           <h3>Sit down. Stay a while.</h3>
           <p>Don’t click or tap anything until the time is up. Every impatient tap sends the clock back a little. Phones down, shoulders down — and keep your eyes open: the café will ask what you noticed.</p>
           <div class="modes" id="modes"><button data-s="60" class="pick">1 minute</button><button data-s="180">3 minutes · island mode</button></div>
-          <div class="row"><button id="go">Take a seat</button></div>
+          <div class="row"><button id="go">Take a seat</button><button id="explore1" class="ghost" style="color:#0f5f8c">Explore the café first</button></div>
           <p class="small">Tip: switch on the sea sound for the full effect.</p>
         </div>
       </div>
@@ -301,6 +362,7 @@ footer small{display:block;margin-top:14px;color:#8fb0c4;font-size:13px}
           <p>While you sat still, a fishing boat crossed the bay, a cat found its way along the quay, the sun slipped lower and the ice in your glass slowly melted.</p>
           <p class="gr" style="color:#0f5f8c;font-size:19px;margin-top:12px">You didn’t lose a minute. You created one.</p>
           <div class="row"><button id="stay">Stay a little longer</button><button id="again" class="ghost" style="color:#0f5f8c">Sit down again</button></div>
+          <div class="row" style="margin-top:10px"><button id="explore2">Hunt for 8 hidden secrets in the café</button></div>
           <div class="row" style="margin-top:10px"><button id="share" class="ghost" style="color:#0f5f8c">Copy my result to share</button></div>
           </div>
         </div>
@@ -331,6 +393,60 @@ footer small{display:block;margin-top:14px;color:#8fb0c4;font-size:13px}
         <div class="vbtn"><button id="vgo">Start the volta</button></div>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="games" class="band">
+  <div class="wrap">
+    <h2>Rush or siga-siga?</h2>
+    <p class="lede">Ten everyday habits. Decide whether each one belongs to the sprint or to the island. Every answer unlocks a tip for your treasure chest.</p>
+    <div class="gm">
+      <div class="gcard" id="rcard"></div>
+      <div class="gside">
+        <div class="meter"><i id="rmeter"></i></div>
+        <p id="rscore" class="soft"></p>
+        <div class="mini" id="rlog"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="myth" class="band">
+  <div class="wrap">
+    <h2>Myth or truth?</h2>
+    <p class="lede">What do you really know about the Greek art of slowness? Flip each card to find out.</p>
+    <div class="myths" id="myths"></div>
+  </div>
+</section>
+
+<section id="postcards" class="band">
+  <div class="wrap">
+    <h2>Scratch a postcard from Greece</h2>
+    <p class="lede">Six postcards, each hiding a small trick for slowing down at home. Scratch the gold away with your finger or mouse — slowly, of course.</p>
+    <div class="cards" id="pcards"></div>
+  </div>
+</section>
+
+<section id="komboloi" class="band">
+  <div class="wrap kgrid">
+    <div>
+      <h2>Flick the kombolói</h2>
+      <p class="lede" style="color:#cfe4f1">Greek worry beads are made for idle, unhurried moments. Flick a bead, and it drops a little piece of slow-living advice. Ten beads, ten tricks.</p>
+      <div class="ktip" id="ktip"><span class="soft2">Tap a bead — or the button — to begin.</span></div>
+      <div class="vbtn" style="justify-content:flex-start"><button id="kgo">Flick a bead</button></div>
+    </div>
+    <svg id="kombo" viewBox="0 0 300 380" aria-label="A string of worry beads"></svg>
+  </div>
+</section>
+
+<section id="chest" class="band">
+  <div class="wrap">
+    <h2>Your treasure chest</h2>
+    <p class="lede">Every secret, tip and trick you uncover on this page lands here. Collect all of them — then copy your list and keep it somewhere you’ll see it.</p>
+    <div class="chestbar"><i id="cbar"></i></div>
+    <p id="ccount" class="soft" style="margin-top:8px"></p>
+    <div class="clist" id="clist"></div>
+    <div class="vbtn" style="justify-content:flex-start"><button id="ccopy">Copy my tips</button><button id="creset" class="ghost">Empty the chest</button></div>
   </div>
 </section>
 
@@ -475,7 +591,7 @@ $('snd').addEventListener('click',()=>{
 $('go').addEventListener('click',begin);
 $('again').addEventListener('click',begin);
 $('stay').addEventListener('click',()=>{$('end').hidden=true;bonus=true;running=true});
-const svg=stage.querySelector('svg');const fit=()=>svg.setAttribute('preserveAspectRatio',stage.clientWidth/stage.clientHeight<1.3?'xMaxYMid slice':'xMidYMid slice');const ro=new ResizeObserver(fit);ro.observe(stage);
+const svg=stage.querySelector('svg');const fit=()=>svg.setAttribute('preserveAspectRatio',window.__ex&&stage.clientWidth<700?'xMidYMid meet':stage.clientWidth/stage.clientHeight<1.3?'xMaxYMid slice':'xMidYMid slice');window.__fit=fit;const ro=new ResizeObserver(fit);ro.observe(stage);
 paint();requestAnimationFrame(n=>{last=n;requestAnimationFrame(frame)});
 
 /* ---------- quiz ---------- */
@@ -548,7 +664,140 @@ const W=[['σιγά-σιγά','Siga-siga','Slowly, slowly — life at a human pa
 $('wordlist').innerHTML=W.map((w,i)=>`<button class="word" id="w${i}" aria-expanded="false"><span class="g">${w[0]}</span><span class="t">${w[1]}</span><span class="m">${w[2]}</span><span class="h">Tap to reveal</span></button>`).join('');
 W.forEach((_,i)=>$('w'+i).addEventListener('click',e=>{const b=e.currentTarget;b.classList.toggle('open');b.setAttribute('aria-expanded',b.classList.contains('open'))}));
 
-window.claude?.hot?.ready?.(d=>{if(d&&d.answers){Object.assign(S,d);drawQuiz();drawPlan()}});
+/* ---------- treasure chest ---------- */
+S.found=S.found||[];
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ALL=[];const add=(id,src,tip)=>{ALL.push({id,src,tip});return id};
+function collect(id){if(!S.found.includes(id)){S.found.push(id);store()}drawChest()}
+function drawChest(){
+  const n=ALL.filter(a=>S.found.includes(a.id)).length;
+  $('cbar').style.width=(n/ALL.length*100)+'%';
+  $('ccount').textContent=n===ALL.length?`All ${ALL.length} treasures found. You are an honorary islander.`:`${n} of ${ALL.length} treasures found`;
+  $('clist').innerHTML=ALL.map(a=>S.found.includes(a.id)?`<div><small>${esc(a.src)}</small><span>${esc(a.tip)}</span></div>`:`<div class="lock"><small>${esc(a.src)}</small><span>Still hidden…</span></div>`).join('');
+}
+$('ccopy').addEventListener('click',async e=>{const txt='My siga-siga tips (from the Siga-Siga Café, www.GoGreekForADay.com):\n'+ALL.filter(a=>S.found.includes(a.id)).map(a=>'• '+a.tip).join('\n');
+  try{await navigator.clipboard.writeText(txt);e.target.textContent='Copied'}catch(err){e.target.textContent='Copy not available here'}});
+$('creset').addEventListener('click',()=>{S.found=[];store();drawChest();drawRush();drawMyths();drawCards();drawSpots();drawKombo()});
+
+/* hidden secrets in the café */
+const SP=[
+  ['glass',860,450,'The freddo','Make your next coffee the only thing you’re doing. No phone, no news — just the coffee and the view.'],
+  ['phone',1045,540,'The face-down phone','Charge your phone outside the bedroom, and keep your first ten minutes of the day screen-free.'],
+  ['net',450,470,'The fisherman’s nets','Turn a repetitive chore — folding laundry, washing up — into a calm ritual, like mending nets.'],
+  ['waiter',128,390,'The unhurried waiter','When service is slow, don’t wave for the bill. Order a glass of water and look around you.'],
+  ['sun',820,290,'The setting sun','Watch one sunset a week from start to finish. Take the photo afterwards — if at all.'],
+  ['flower',246,112,'The bougainvillea','Keep something living where you work. It reminds you that good things grow slowly.'],
+  ['island',700,292,'The far island','Plan one “island afternoon” a month: no schedule, no destination, nothing to achieve.'],
+  ['cat',630,488,'The harbour cat','Copy the cat: when you find a warm, quiet spot, stay in it a little longer than you meant to.']
+];
+SP.forEach(x=>add('cafe-'+x[0],'Café',x[4]));
+let exploring=false;
+function drawSpots(){
+  const big=stage.clientWidth<700,rc=big?26:12,rp=big?36:18;stage.classList.toggle('ex',exploring);
+  $('spots').innerHTML=exploring?SP.map(x=>`<g class="hs ${S.found.includes('cafe-'+x[0])?'got':''}" data-k="${x[0]}" tabindex="0" role="button" aria-label="${x[3]}"><circle cx="${x[1]}" cy="${x[2]}" r="${big?70:30}" fill="transparent"/><circle class="pulse" cx="${x[1]}" cy="${x[2]}" r="${rp}"/><circle class="core" cx="${x[1]}" cy="${x[2]}" r="${rc}"/></g>`).join(''):'';
+  $('spots').querySelectorAll('.hs').forEach(g=>{const open=()=>{const x=SP.find(y=>y[0]===g.dataset.k);$('tpt').textContent=x[3];$('tpb').textContent=x[4];$('tpop').hidden=false;collect('cafe-'+x[0]);drawSpots();updX()};g.addEventListener('click',open);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
+}
+function updX(){const n=SP.filter(x=>S.found.includes('cafe-'+x[0])).length;status.textContent=`${n} of ${SP.length} secrets found`}
+function explore(){running=false;exploring=true;window.__ex=true;window.__fit?.();t=GOAL;$('start').hidden=true;$('end').hidden=true;$('notes').innerHTML='';$('xbtn').hidden=false;drawSpots();updX()}
+$('explore1').addEventListener('click',explore);$('explore2').addEventListener('click',explore);
+$('tpx').addEventListener('click',()=>{$('tpop').hidden=true});
+$('xbtn').addEventListener('click',()=>{exploring=false;window.__ex=false;window.__fit?.();$('tpop').hidden=true;$('xbtn').hidden=true;drawSpots();t=0;$('start').hidden=false;status.textContent='Take a seat to begin'});
+['go','again'].forEach(i=>$(i).addEventListener('click',()=>{exploring=false;window.__ex=false;window.__fit?.();$('xbtn').hidden=true;$('tpop').hidden=true;drawSpots()}));
+
+/* rush or siga-siga */
+const RG=[
+  ['Eating lunch at your desk while answering emails',0,'Take twenty minutes at a table, away from work. Your inbox will still be there.'],
+  ['Taking three deep breaths before a meeting',1,'That’s a mini-volta. It closes the last “tab” so you arrive fresh.'],
+  ['Checking your phone the moment you wake up',0,'Try a screen-free “café moment” instead: coffee, a window, nothing else.'],
+  ['Walking home the long way, past the park',1,'A true volta. Walking for its own sake counts as rest.'],
+  ['Listening to a podcast at double speed while cooking',0,'Mono-task: cook with music or in silence, and taste as you go.'],
+  ['Letting a good conversation run past its “slot”',1,'The human connection happening now matters more than the next item on the list.'],
+  ['Always replying to messages within thirty seconds',0,'Batch your messages: check them at two or three set times a day.'],
+  ['Sitting outside for ten minutes, doing nothing',1,'Stillness isn’t emptiness. It’s space for reflection and new ideas.'],
+  ['Planning dinner while you’re still eating lunch',0,'Notice when your mind runs three steps ahead, and bring it gently back to the plate.'],
+  ['Lingering at the table long after the meal',1,'Many Greeks would call it the best part of the meal. Let the dishes wait.']
+];
+RG.forEach((x,i)=>add('rush-'+i,'Rush or slow',x[2]));
+S.rush=S.rush||[];
+function drawRush(){
+  const i=S.rush.length,ok=S.rush.filter((a,j)=>a===RG[j][1]).length;
+  $('rmeter').style.width=(i/RG.length*100)+'%';
+  $('rscore').textContent=`${i} of ${RG.length} answered · ${ok} right`;
+  $('rlog').innerHTML=S.rush.map((a,j)=>`<div><b>${a===RG[j][1]?'✓':'✗'}</b><span>${esc(RG[j][0])}</span></div>`).slice(-4).join('');
+  const c=$('rcard');
+  if(i>=RG.length){c.innerHTML=`<div><p class="soft2">Final score</p><div class="hab">${ok} of ${RG.length}. ${ok>=8?'Spoken like an islander.':ok>=5?'You can feel the island breeze.':'The sea is calling you — siga-siga.'}</div></div><div class="fb">All ten tips are now in your treasure chest.</div><button class="ghost" id="rre" style="color:#fff">Play again</button>`;$('rre').onclick=()=>{S.rush=[];store();drawRush()};return}
+  c.innerHTML=`<div><p class="soft2">Habit ${i+1} of ${RG.length}</p><div class="hab">${esc(RG[i][0])}</div></div><div class="two"><button class="rush" data-a="0">Rush</button><button class="slow" data-a="1">Siga-siga</button></div>`;
+  c.querySelectorAll('.two button').forEach(b=>b.onclick=()=>{const a=+b.dataset.a,good=a===RG[i][1];
+    c.innerHTML=`<div><p class="soft2">Habit ${i+1} of ${RG.length}</p><div class="hab">${esc(RG[i][0])}</div></div><div class="fb"><strong>${good?'Right!':'Not quite.'} It’s ${RG[i][1]?'siga-siga':'rush'}.</strong><br>${esc(RG[i][2])}</div><button id="rnext">${i+1<RG.length?'Next habit':'See your score'}</button>`;
+    S.rush.push(a);collect('rush-'+i);store();{const n=S.rush.length,ok2=S.rush.filter((q,j)=>q===RG[j][1]).length;$('rmeter').style.width=(n/RG.length*100)+'%';$('rscore').textContent=`${n} of ${RG.length} answered · ${ok2} right`;$('rlog').innerHTML=S.rush.map((q,j)=>`<div><b>${q===RG[j][1]?'✓':'✗'}</b><span>${esc(RG[j][0])}</span></div>`).slice(-4).join('')}$('rnext').onclick=drawRush;$('rnext').focus()});
+}
+
+/* myth or truth */
+const MY=[
+  ['Siga-siga means being lazy.',0,'Myth. It rejects frenzy, not effort — Greek fishermen still rise before dawn.'],
+  ['Slowing down can make you more effective.',1,'Truth. Like Mark in the guide: same hours, but calmer, more present and less drained.'],
+  ['You need a holiday to live siga-siga.',0,'Myth. Ten screen-free minutes each morning is enough to begin.'],
+  ['In a Greek café, the table is yours for as long as you like.',1,'Truth. The bill usually waits until you ask for it.'],
+  ['Multitasking saves time.',0,'Myth. Constant switching scatters attention; one thing at a time lets the mind settle.'],
+  ['Greeks also say “siga-siga” with gentle irony.',1,'Truth. It’s comfort, advice — and, with a raised eyebrow, a comment on something very slow.']
+];
+MY.forEach((x,i)=>add('myth-'+i,'Myth or truth',x[2]));
+S.myth=S.myth||{};
+function drawMyths(){
+  $('myths').innerHTML=MY.map((x,i)=>{const a=S.myth[i];const d=a!=null;return `<div class="myth ${d?'done '+(a===x[1]?'right':'wrong'):''}"><div class="st">${esc(x[0])}</div><div class="two"><button class="ghost" data-i="${i}" data-a="0">Myth</button><button class="ghost" data-i="${i}" data-a="1">Truth</button></div><div class="ans"><span class="tag" style="color:${a===x[1]?'#3f8f5a':'#e4572e'}">${a===x[1]?'You got it.':'Surprise!'}</span> ${esc(x[2])}</div></div>`}).join('');
+  $('myths').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.myth[i]=+b.dataset.a;collect('myth-'+i);store();drawMyths()});
+}
+
+/* scratch postcards */
+const PC=[
+  ['From the harbour','Arrive five minutes early — and spend them doing nothing.'],
+  ['From the village square','Keep one evening a week completely unplanned.'],
+  ['From the beach','Leave your headphones at home on one walk a week. Listen to your street.'],
+  ['From the taverna','Eat one meal a day without a screen at the table.'],
+  ['From the olive grove','Good things ripen slowly. Give one goal a whole season, not a week.'],
+  ['From the ferry','Treat waiting time — queues, trains, traffic — as a small gift, not a loss.']
+];
+PC.forEach((x,i)=>add('card-'+i,'Postcard',x[1]));
+function drawCards(){
+  $('pcards').innerHTML=PC.map((x,i)=>`<div class="pc ${S.found.includes('card-'+i)?'open':''}" id="pc${i}"><div class="in"><small>${esc(x[0])}</small><p>${esc(x[1])}</p></div><canvas></canvas></div>`).join('');
+  PC.forEach((x,i)=>{const box=$('pc'+i),cv=box.querySelector('canvas');if(box.classList.contains('open'))return;
+    const paintCover=()=>{const w=cv.clientWidth,h=cv.clientHeight;cv.width=w;cv.height=h;const g=cv.getContext('2d');
+      const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#e9b949');gr.addColorStop(1,'#c98f1e');g.fillStyle=gr;g.fillRect(0,0,w,h);
+      g.fillStyle='rgba(255,255,255,.18)';for(let k=0;k<40;k++){g.beginPath();g.arc(Math.random()*w,Math.random()*h,Math.random()*3+1,0,7);g.fill()}
+      g.fillStyle='#082a42';g.font='600 20px "Noto Serif Display", Georgia, serif';g.textAlign='center';g.fillText(x[0],w/2,h/2-6);g.font='500 14px Inter, sans-serif';g.fillText('Scratch me — slowly',w/2,h/2+18)};
+    paintCover();
+    const g=cv.getContext('2d');let down=false;
+    const scr=e=>{const b=cv.getBoundingClientRect();g.globalCompositeOperation='destination-out';g.beginPath();g.arc(e.clientX-b.left,e.clientY-b.top,22,0,7);g.fill()};
+    const check=()=>{const d=g.getImageData(0,0,cv.width,cv.height).data;let c=0,n=0;for(let k=3;k<d.length;k+=64){n++;if(d[k]===0)c++}if(c/n>.45){box.classList.add('open');collect('card-'+i)}};
+    cv.addEventListener('pointerdown',e=>{down=true;cv.setPointerCapture(e.pointerId);scr(e)});
+    cv.addEventListener('pointermove',e=>{if(down)scr(e)});
+    cv.addEventListener('pointerup',()=>{down=false;check()});
+    cv.addEventListener('pointercancel',()=>{down=false});
+  });
+}
+
+/* komboloi */
+const KB=['Say “siga-siga” out loud whenever you catch yourself rushing.','Walk at 80% of your usual speed for one whole day.','Leave ten minutes between appointments, so you never have to run.','Put your fork down between bites.','Wait three breaths before replying to anything that annoys you.','Make one phone call instead of sending ten messages.','Have your first coffee by a window, looking out.','Let a friend finish their story — then ask one more question.','Watch the clouds for one minute. Just one.','Go to bed without your phone, and read a few pages instead.'];
+KB.forEach((x,i)=>add('bead-'+i,'Kombolói',x));
+S.bead=S.bead||0;
+function drawKombo(){
+  const n=KB.length,cx=150,cy=150,r=110;let h='<path d="M150 40 A110 110 0 1 0 150.1 40" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/>';
+  for(let i=0;i<n;i++){const a=-Math.PI/2+(i+.5)/n*Math.PI*2,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a),got=S.found.includes('bead-'+i);
+    h+=`<circle data-b="${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="${got?'#f4c542':'#e8913a'}" stroke="#fff" stroke-width="${got?3:1.5}"/>`}
+  h+='<rect x="140" y="262" width="20" height="18" rx="4" fill="#d6336c"/><path d="M150 280 V350" stroke="#d6336c" stroke-width="5"/><circle cx="150" cy="356" r="9" fill="#d6336c"/>';
+  $('kombo').innerHTML=h;
+  $('kombo').querySelectorAll('circle[data-b]').forEach(c=>c.addEventListener('click',()=>flick(+c.dataset.b)));
+}
+function flick(i){
+  if(i==null){i=S.bead%KB.length;S.bead++}
+  const c=$('kombo').querySelector(`circle[data-b="${i}"]`);if(c&&!reduce){c.style.transform='translateY(10px)';setTimeout(()=>c.style.transform='',350)}
+  $('ktip').textContent=KB[i];collect('bead-'+i);store();setTimeout(drawKombo,400);
+}
+$('kgo').addEventListener('click',()=>flick());
+
+drawRush();drawMyths();drawCards();drawKombo();drawChest();
+addEventListener('claude:export',e=>e.detail.setRows('#clist',ALL.map(a=>({Source:a.src,Tip:a.tip,Found:S.found.includes(a.id)?'Yes':'No'}))));
+window.claude?.hot?.ready?.(d=>{if(d&&d.answers){Object.assign(S,d);drawQuiz();drawPlan();drawRush();drawMyths();drawCards();drawKombo();drawChest()}});
 }
 </script>
 </body>
