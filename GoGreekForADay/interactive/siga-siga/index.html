@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Siga-Siga Café</title>
-<meta name="claude:search" content="An interactive Greek seaside café where the challenge is to do nothing for sixty seconds while tempting notifications drift past, a boat crosses the bay and the ice melts in a freddo espresso. It also has a short quiz that finds your pace of life, a guided one-minute breathing break and a seven-day slow-living plan to tick off. Illustrated in Aegean blue, whitewash and sunset gold, like a mindful anti-game.">
+<meta name="claude:search" content="An interactive Greek seaside café where the challenge is to do nothing for one or three minutes, with optional sea sounds and a noticing quiz at the end, while tempting notifications drift past, a boat crosses the bay and the ice melts in a freddo espresso. It also has a short quiz that finds your pace of life, a guided one-minute breathing break and a seven-day slow-living plan to tick off. Illustrated in Aegean blue, whitewash and sunset gold, like a mindful anti-game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -42,7 +42,7 @@ header nav a{text-decoration:none;opacity:.85}
 @media(max-width:760px){#hero .intro{grid-template-columns:1fr}}
 .stage{position:relative;margin-top:26px;border-radius:22px 22px 0 0;overflow:hidden;height:clamp(420px,62vh,600px);background:#9ccbe4;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hud{position:absolute;left:16px;right:16px;top:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
+.hud{position:absolute;z-index:3;left:16px;right:16px;top:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
 .hud>*{pointer-events:auto}
 .clock{display:flex;align-items:center;gap:10px;background:rgba(8,42,66,.72);color:#fff;padding:8px 14px 8px 8px;border-radius:999px;font-size:14px}
 .clock svg{position:static;width:40px;height:40px}
@@ -53,7 +53,7 @@ header nav a{text-decoration:none;opacity:.85}
 .note.gone{opacity:0;transform:translateY(-14px)}
 .say{position:absolute;left:9%;top:30%;background:#fff;color:#0c2b40;padding:10px 14px;border-radius:14px 14px 14px 4px;font-family:"Noto Serif Display",serif;font-style:italic;font-size:18px;box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;transition:opacity .4s;pointer-events:none;max-width:220px}
 .say.on{opacity:1}
-.cover{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,42,66,.55);padding:16px}
+.cover{position:absolute;z-index:2;inset:0;display:grid;place-items:center;background:rgba(8,42,66,.55);padding:16px}
 .cover[hidden]{display:none}
 .card{background:#fff;color:#0c2b40;border-radius:20px;padding:26px 26px;max-width:460px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .card h3{font-size:26px}
@@ -139,6 +139,15 @@ header nav a{text-decoration:none;opacity:.85}
 .word .h{color:var(--soft);font-size:13px;margin-top:auto}
 .word.open .h{display:none}
 footer{background:var(--deep);color:#fff}
+.snd{background:rgba(8,42,66,.72);color:#fff;font-size:14px;min-height:44px;padding:0 16px}
+.modes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.modes button{background:#eef4f8;color:#0c2b40;font-weight:500}
+.modes button.pick{background:#0f5f8c;color:#fff}
+.nq h4{font-family:"Noto Serif Display",serif;font-weight:600;font-size:19px;margin:16px 0 0}
+.nq .o{display:grid;gap:8px;margin-top:10px}
+.nq .o button{background:#eef4f8;color:#0c2b40;font-weight:500;border-radius:12px}
+.nq .o button.ok{background:#3f8f5a;color:#fff}.nq .o button.no{background:#e4572e;color:#fff}
+.small{font-size:13px;color:#7890a0;margin-top:8px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center}
 @media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
 footer p{color:#bcd3e2;margin-top:10px}
@@ -220,6 +229,17 @@ footer small{display:block;margin-top:14px;color:#8fb0c4;font-size:13px}
         <!-- quay -->
         <rect y="500" width="1200" height="100" fill="#d9c9a8"/>
         <rect y="500" width="1200" height="8" fill="#c4b18c"/>
+        <!-- fisherman mending nets -->
+        <g id="fisher" transform="translate(300,410)">
+          <path d="M70 92 Q90 50 150 46 Q210 50 228 92 Z" fill="#f2c94c"/>
+          <g stroke="#c9a12e" stroke-width="1.5" fill="none" opacity=".9"><path d="M90 88 L130 54 M110 92 L160 50 M150 92 L196 56 M100 60 L140 92 M140 52 L190 92 M178 56 L214 86"/></g>
+          <circle cx="120" cy="70" r="4" fill="#d6336c"/><circle cx="190" cy="76" r="4" fill="#d6336c"/>
+          <rect x="0" y="62" width="56" height="30" rx="3" fill="#8a6e4b"/>
+          <path d="M12 6 Q8 46 14 62 H48 L56 92 H70 L62 56 Q58 46 46 46 H34 Q36 24 32 6 Z" fill="#1c6e8c"/>
+          <circle cx="22" cy="-8" r="14" fill="#c99a70"/>
+          <path d="M6 -10 Q8 -28 24 -26 Q40 -24 38 -10 Z" fill="#082a42"/>
+          <g id="farm"><path d="M30 14 Q60 28 90 50" stroke="#1c6e8c" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="92" cy="52" r="6" fill="#c99a70"/></g>
+        </g>
         <!-- cat -->
         <g id="cat" transform="translate(1300,470)">
           <ellipse cx="30" cy="22" rx="28" ry="14" fill="#e8913a"/>
@@ -255,27 +275,34 @@ footer small{display:block;margin-top:14px;color:#8fb0c4;font-size:13px}
           <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="4"/><circle id="ring" cx="20" cy="20" r="16" fill="none" stroke="#f4c542" stroke-width="4" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="100.5" transform="rotate(-90 20 20)"/></svg>
           <span id="status">Take a seat to begin</span>
         </div>
+        <button class="snd" id="snd" aria-pressed="false">Sea sound: off</button>
       </div>
       <div class="say" id="say">Siga-siga…</div>
       <div id="notes"></div>
 
       <div class="cover" id="start">
         <div class="card">
-          <h3>Sit down. Stay a minute.</h3>
-          <p>For sixty seconds, don’t click or tap anything. Every impatient tap sends the clock back a little. Phones down, shoulders down.</p>
+          <h3>Sit down. Stay a while.</h3>
+          <p>Don’t click or tap anything until the time is up. Every impatient tap sends the clock back a little. Phones down, shoulders down — and keep your eyes open: the café will ask what you noticed.</p>
+          <div class="modes" id="modes"><button data-s="60" class="pick">1 minute</button><button data-s="180">3 minutes · island mode</button></div>
           <div class="row"><button id="go">Take a seat</button></div>
+          <p class="small">Tip: switch on the sea sound for the full effect.</p>
         </div>
       </div>
       <div class="cover" id="end" hidden>
         <div class="card">
-          <h3>Sixty seconds. Nothing happened — and everything did.</h3>
-          <div class="stats">
+          <div id="nq" class="nq"><h3>Time’s up. What did you notice?</h3><div id="nqs"></div></div>
+          <div id="res" hidden>
+          <h3 id="endh">Sixty seconds. Nothing happened — and everything did.</h3>
+          <div class="stats"><div><strong id="seen">0/3</strong>things noticed</div>
             <div><strong id="letgo">0</strong>notifications let go</div>
             <div><strong id="taps">0</strong>impatient taps</div>
           </div>
           <p>While you sat still, a fishing boat crossed the bay, a cat found its way along the quay, the sun slipped lower and the ice in your glass slowly melted.</p>
           <p class="gr" style="color:#0f5f8c;font-size:19px;margin-top:12px">You didn’t lose a minute. You created one.</p>
           <div class="row"><button id="stay">Stay a little longer</button><button id="again" class="ghost" style="color:#0f5f8c">Sit down again</button></div>
+          <div class="row" style="margin-top:10px"><button id="share" class="ghost" style="color:#0f5f8c">Copy my result to share</button></div>
+          </div>
         </div>
       </div>
     </div>
@@ -347,7 +374,7 @@ const store=()=>{try{localStorage.setItem('ggfad-siga',JSON.stringify(S))}catch(
 window.claude?.hot?.snapshot?.(()=>S);
 
 /* ---------- café ---------- */
-const GOAL=60, PENALTY=8;
+let GOAL=60;const PENALTY=8;
 const notes=[
   {t:5,c:'#e4572e',a:'Mail',b:'3 new emails',m:'“Quick question about Friday…”',x:62,y:20},
   {t:13,c:'#3f7bd6',a:'Calendar',b:'Meeting in 10 minutes',m:'Weekly sync — join now?',x:8,y:58},
@@ -365,7 +392,7 @@ new IntersectionObserver(e=>{visible=e[0].isIntersecting},{threshold:.35}).obser
 const mix=(a,b,k)=>{const p=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));const A=p(a),B=p(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*k).toString(16).padStart(2,'0')).join('')};
 const ease=k=>k<0?0:k>1?1:k;
 function paint(){
-  const k=ease(t/GOAL);
+  const u=t*60/GOAL,k=ease(t/GOAL);
   $('s1').setAttribute('stop-color',mix('#6fb4dc','#e6875a',k));
   $('s2').setAttribute('stop-color',mix('#cfe8f3','#fbd38d',k));
   $('w1').setAttribute('stop-color',mix('#2a86b8','#c07a6a',k*.7));
@@ -374,14 +401,16 @@ function paint(){
   $('sun').setAttribute('fill',mix('#fbe08a','#f59f4a',k));
   $('glitter').setAttribute('opacity',.4+k*.5);
   // boat crosses 12s → 44s
-  const bk=ease((t-12)/32);$('boat').setAttribute('transform',`translate(${-260+bk*1600},${300})`);
+  const bk=ease((u-12)/32);$('boat').setAttribute('transform',`translate(${-260+bk*1600},${300})`);
   // gull 4 → 20
-  const gk=ease((t-4)/16);$('gull').setAttribute('transform',`translate(${1300-gk*1500},${160-Math.sin(gk*6)*20})`);
+  const gk=ease((u-4)/16);$('gull').setAttribute('transform',`translate(${1300-gk*1500},${160-Math.sin(gk*6)*20})`);
   // cat 28 → 50 walks to sit at 640
-  const ck=ease((t-28)/18);$('cat').setAttribute('transform',`translate(${1300-ck*700},470)`);
+  const ck=ease((u-28)/18);$('cat').setAttribute('transform',`translate(${1300-ck*700},470)`);
   // ice melts
   const ik=1-ease(t/GOAL)*.65;['ice1','ice2','ice3'].forEach((i,n)=>{const r=$(i);r.style.transformBox='fill-box';r.style.transformOrigin='center';r.style.transform=`scale(${Math.max(.2,ik-n*.08)})`});
   $('foam').setAttribute('opacity',1-ease(t/GOAL)*.6);
+  const wave=(u>8&&u<13)||(running&&bonus)?Math.sin(performance.now()/180)*14:0;
+  $('farm').setAttribute('transform',`rotate(${wave-(wave?40:0)} 30 14)`);
   ring.setAttribute('stroke-dashoffset',100.5*(1-ease(t/GOAL)));
 }
 function say(){
@@ -398,10 +427,10 @@ function popNote(n,i){
 }
 function impatient(e){
   if(!running||bonus)return;
-  if(e.target.closest('header,#start,#end'))return;
+  if(e.target.closest('header,#start,#end,#snd'))return;
   if(!stage.contains(e.target)&&e.type!=='keydown')return;
   taps++;t=Math.max(0,t-PENALTY);say();
-  shown=new Set([...shown].filter(i=>notes[i].t<=t));
+  shown=new Set([...shown].filter(i=>notes[i].t<=t*60/GOAL));
 }
 stage.addEventListener('pointerdown',impatient);
 document.addEventListener('keydown',e=>{if(visible&&!['Tab','Shift'].includes(e.key))impatient(e)});
@@ -410,14 +439,39 @@ function frame(now){
   const dt=Math.min(.25,(now-last)/1000);last=now;
   if(running&&visible&&!document.hidden){
     t+=dt;
-    notes.forEach((n,i)=>{if(!bonus&&t>=n.t&&!shown.has(i)){shown.add(i);popNote(n,i)}});
+    notes.forEach((n,i)=>{if(!bonus&&t*60/GOAL>=n.t&&!shown.has(i)){shown.add(i);popNote(n,i)}});
     status.textContent=bonus?'Just sitting. No clock.':`${Math.floor(t)} of ${GOAL} seconds of stillness`;
     if(!bonus&&t>=GOAL)finish();
   }else if(running&&!bonus){status.textContent='Paused — the café waits for you'}
   paint();requestAnimationFrame(frame);
 }
 function begin(){t=0;taps=0;letgo=0;shown=new Set();bonus=false;$('notes').innerHTML='';$('start').hidden=true;$('end').hidden=true;running=true;status.textContent='Sit still…'}
-function finish(){running=false;$('taps').textContent=taps;$('letgo').textContent=letgo;$('end').hidden=false;status.textContent='The waiter still hasn’t brought the bill.'}
+const NQ=[['What crossed the bay?',['A ferry','A small fishing boat','A sailing yacht'],1],['What colour was the cat on the quay?',['Black','White','Orange'],2],['What was the old fisherman doing?',['Mending his yellow nets','Fishing from the quay','Sleeping in the shade'],0]];
+let seen=0,qi=0;
+function askNotice(){
+  if(qi>=NQ.length){$('nq').hidden=true;$('res').hidden=false;$('seen').textContent=seen+'/3';$('taps').textContent=taps;$('letgo').textContent=letgo;
+    $('endh').textContent=(GOAL===60?'Sixty seconds':'Three minutes')+'. Nothing happened — and everything did.';return}
+  const [q,o,a]=NQ[qi];
+  $('nqs').innerHTML=`<h4>${q}</h4><div class="o">${o.map((x,j)=>`<button data-j="${j}">${x}</button>`).join('')}</div><p class="small">Question ${qi+1} of 3</p>`;
+  $('nqs').querySelectorAll('button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;b.classList.add(j===a?'ok':'no');if(j===a)seen++;else $('nqs').querySelectorAll('button')[a].classList.add('ok');
+    $('nqs').querySelectorAll('button').forEach(x=>x.disabled=true);setTimeout(()=>{qi++;askNotice()},900)});
+}
+function finish(){running=false;seen=0;qi=0;$('nq').hidden=false;$('res').hidden=true;$('end').hidden=false;askNotice();status.textContent='The waiter still hasn’t brought the bill.'}
+$('modes').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{GOAL=+b.dataset.s;$('modes').querySelectorAll('button').forEach(x=>x.classList.toggle('pick',x===b))}));
+$('share').addEventListener('click',async e=>{const txt=`I sat still for ${GOAL===60?'60 seconds':'3 minutes'} at the Siga-Siga Café, let ${letgo} notifications drift away and noticed ${seen} of 3 things. Can you do nothing for a minute? Σιγά-σιγά. www.GoGreekForADay.com`;
+  try{await navigator.clipboard.writeText(txt);e.target.textContent='Copied — paste it anywhere'}catch(err){e.target.textContent='Copy not available here'}});
+/* sea sound: generated brown noise with a slow swell */
+let ac=null,vol=null,on=false;
+$('snd').addEventListener('click',()=>{
+  try{
+    if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();const len=ac.sampleRate*4,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);let l=0;for(let i=0;i<len;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}
+      const src=ac.createBufferSource();src.buffer=buf;src.loop=true;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=600;
+      const swell=ac.createGain();swell.gain.value=.5;const lfo=ac.createOscillator();lfo.frequency.value=.11;const depth=ac.createGain();depth.gain.value=.45;lfo.connect(depth).connect(swell.gain);
+      vol=ac.createGain();vol.gain.value=0;src.connect(lp).connect(swell).connect(vol).connect(ac.destination);src.start();lfo.start()}
+    on=!on;ac.resume();vol.gain.setTargetAtTime(on?.35:0,ac.currentTime,.6);
+    $('snd').textContent='Sea sound: '+(on?'on':'off');$('snd').setAttribute('aria-pressed',on);
+  }catch(err){$('snd').textContent='Sound unavailable'}
+});
 $('go').addEventListener('click',begin);
 $('again').addEventListener('click',begin);
 $('stay').addEventListener('click',()=>{$('end').hidden=true;bonus=true;running=true});
