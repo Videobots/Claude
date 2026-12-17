@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Wisdom of Siga-Siga (Extended Edition) — Go Greek For A Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,500;0,700;1,300;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/style.css">
+<style>
+  .dense p{ font-size:14px; line-height:1.62; }
+  .dense p + p{ margin-top:10px; }
+  .dense h2{ font-size:40px; }
+  .dense .rule{ margin:14px 0 18px; }
+  .mini h3{ font-size:18px; }
+  .mini p{ font-size:13px; line-height:1.55; margin-top:6px; }
+  .tip{ background:var(--sky); border-radius:12px; padding:14px 18px; }
+  .tip p{ font-size:13px; line-height:1.55; color:var(--aegean); }
+  .tip b{ color:var(--aegean); }
+  .toc-row{ display:flex; align-items:baseline; gap:18px; padding:11px 0; border-bottom:1px solid rgba(11,60,93,.12); }
+  .toc-row .n{ font-family:var(--serif); color:var(--terra); font-size:22px; width:40px; }
+  .toc-row .t{ font-family:var(--serif); font-size:19px; color:var(--aegean); flex:1; }
+  .toc-row .pg{ font-size:12px; letter-spacing:.2em; color:var(--muted); }
+  .chk{ display:flex; gap:12px; align-items:flex-start; }
+  .chk span{ flex:none; width:22px; height:22px; border-radius:50%; background:var(--terra); color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:2px; }
+</style>
+</head>
+<body>
+
+<!-- ============ 1. COVER ============ -->
+<section class="page dark" style="background:linear-gradient(180deg,#0E4A70 0%,#0B3C5D 55%,#082A42 100%);">
+  <svg width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0">
+    <defs>
+      <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#F6D27A"/><stop offset=".6" stop-color="#E9B350"/><stop offset="1" stop-color="#D9A441" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="930" cy="300" r="260" fill="url(#sun)" opacity=".35"/>
+    <circle cx="930" cy="300" r="130" fill="#F2C766"/>
+    <path d="M640 470 C700 420,760 400,820 425 C860 405,900 395,960 430 C1010 410,1070 420,1120 470 Z" fill="#06263C" opacity=".85"/>
+    <g fill="#fff" opacity=".95">
+      <rect x="770" y="420" width="20" height="16"/><rect x="795" y="414" width="16" height="22"/><rect x="815" y="424" width="22" height="12"/>
+      <rect x="900" y="416" width="18" height="18"/><rect x="922" y="422" width="24" height="12"/>
+      <path d="M860 406 a12 12 0 0 1 24 0 v24 h-24z"/>
+    </g>
+    <path d="M864 406 a8 8 0 0 1 16 0" fill="#2B7BB0"/>
+    <rect x="0" y="468" width="1280" height="252" fill="#0A3552"/>
+    <g fill="none" stroke="#F2C766" stroke-linecap="round" opacity=".5">
+      <path d="M840 500 h180" stroke-width="3"/><path d="M870 524 h120" stroke-width="3"/><path d="M890 548 h80" stroke-width="2"/><path d="M905 570 h50" stroke-width="2"/>
+    </g>
+    <g fill="none" stroke="#fff" stroke-width="1.4" opacity=".14">
+      <path d="M0 610 q40 -14 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/>
+      <path d="M-40 650 q40 -14 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/>
+    </g>
+    <g transform="translate(1050,520)"><path d="M0 0 h70 l-10 14 h-50z" fill="#fff"/><path d="M8 0 h54 v3 h-54z" fill="#C8553D"/><path d="M34 0 v-30 l18 28z" fill="#fff" opacity=".9"/></g>
+  </svg>
+  <div class="meander" style="top:28px; left:60px; right:60px; width:auto;"></div>
+  <div style="position:absolute; left:80px; top:110px; width:640px;">
+    <div class="eyebrow">Go Greek For A Day · Life Lesson Nº 1 · Extended Edition</div>
+    <h1 style="font-size:104px; margin-top:26px; letter-spacing:-.02em;">Siga-<em>Siga</em></h1>
+    <div style="font-family:var(--serif); font-size:30px; color:var(--gold); margin-top:8px; font-style:italic; font-weight:300;">σιγά-σιγά · “slowly, slowly”</div>
+    <div class="rule" style="margin-top:30px"></div>
+    <p style="font-size:21px; font-family:var(--serif); font-weight:300; line-height:1.45; color:#fff; max-width:540px;">The radical act of moving at a human pace — a complete guide to bringing the calm of a Greek summer into your everyday life at home.</p>
+  </div>
+  <div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 2. CONTENTS ============ -->
+<section class="page">
+  <div class="split" style="grid-template-columns:430px 1fr;">
+    <div class="dark" style="background:var(--aegean); padding:72px 56px; position:relative;">
+      <div class="eyebrow">Inside this guide</div>
+      <h2 style="margin-top:16px; font-size:50px;">A slower <em>way of being</em></h2>
+      <div class="rule"></div>
+      <p style="font-size:15px;">This guide is meant to be read the way the Greeks drink their coffee: slowly, in more than one sitting, with time to look up and think.</p>
+      <p style="font-size:15px;">Part One explains what siga-siga is and why it matters. Part Two shows you, step by step, how to bring it home.</p>
+      <div style="position:absolute; left:56px; bottom:60px; font-family:var(--serif); font-size:110px; color:rgba(255,255,255,.1); line-height:1;">σιγά</div>
+    </div>
+    <div style="padding:64px 76px 60px 64px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; column-gap:48px;">
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px;">Part one · Understand</div>
+          <div class="toc-row"><div class="n">I</div><div class="t">Do you remember that feeling?</div><div class="pg">03</div></div>
+          <div class="toc-row"><div class="n">II</div><div class="t">The word: σιγά-σιγά</div><div class="pg">04</div></div>
+          <div class="toc-row"><div class="n">III</div><div class="t">A philosophy of life</div><div class="pg">05</div></div>
+          <div class="toc-row"><div class="n">IV</div><div class="t">The rhythm of a Greek day</div><div class="pg">06</div></div>
+          <div class="toc-row"><div class="n">V</div><div class="t">Why it matters</div><div class="pg">07</div></div>
+          <div class="toc-row"><div class="n">VI</div><div class="t">The antidote</div><div class="pg">08</div></div>
+          <div class="toc-row"><div class="n">VII</div><div class="t">Greek portraits of “full” time</div><div class="pg">09</div></div>
+          <div class="toc-row"><div class="n">VIII</div><div class="t">The mindset shift</div><div class="pg">11</div></div>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px;">Part two · Practise</div>
+          <div class="toc-row"><div class="n">IX</div><div class="t">Bringing it home: Mark’s story</div><div class="pg">12</div></div>
+          <div class="toc-row"><div class="n">X</div><div class="t">The non-negotiable pause</div><div class="pg">13</div></div>
+          <div class="toc-row"><div class="n">XI</div><div class="t">Mono-tasking a ritual</div><div class="pg">14</div></div>
+          <div class="toc-row"><div class="n">XII</div><div class="t">The one-minute volta</div><div class="pg">15</div></div>
+          <div class="toc-row"><div class="n">XIII</div><div class="t">The outcome</div><div class="pg">16</div></div>
+          <div class="toc-row"><div class="n">XIV</div><div class="t">Ten everyday practices</div><div class="pg">17</div></div>
+          <div class="toc-row"><div class="n">XV</div><div class="t">Your 7-day starter plan</div><div class="pg">18</div></div>
+          <div class="toc-row"><div class="n">XVI</div><div class="t">Pocket Greek &amp; journal</div><div class="pg">19</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pno" style="color:rgba(255,255,255,.6)"><b style="color:var(--gold)">02</b> · Contents</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 3. PROLOGUE ============ -->
+<section class="page dense">
+  <div class="split" style="grid-template-columns:440px 1fr;">
+    <div style="position:relative;">
+      <svg viewBox="0 0 440 720" width="440" height="720" style="position:absolute;inset:0" preserveAspectRatio="xMidYMid slice">
+        <rect width="440" height="720" fill="#EADFCB"/>
+        <rect y="0" width="440" height="380" fill="#BFDCEA"/>
+        <rect y="300" width="440" height="80" fill="#5EA3C6"/>
+        <circle cx="350" cy="130" r="42" fill="#F2C766"/>
+        <g><rect x="0" y="0" width="440" height="56" fill="#fff"/>
+          <g fill="#1C6E8C"><rect x="0" y="0" width="40" height="56"/><rect x="80" y="0" width="40" height="56"/><rect x="160" y="0" width="40" height="56"/><rect x="240" y="0" width="40" height="56"/><rect x="320" y="0" width="40" height="56"/><rect x="400" y="0" width="40" height="56"/></g>
+          <path d="M0 56 q20 18 40 0 q20 18 40 0 q20 18 40 0 q20 18 40 0 q20 18 40 0 q20 18 40 0 q20 18 40 0 q20 18 40 0 q20 18 40 0 q20 18 40 0 q20 18 40 0" fill="#fff"/></g>
+        <ellipse cx="220" cy="520" rx="190" ry="44" fill="#fff"/>
+        <rect x="210" y="520" width="20" height="200" fill="#C9B99A"/>
+        <g transform="translate(165,330)">
+          <path d="M10 0 h90 l-10 180 h-70z" fill="#fff" opacity=".55" stroke="#ffffff" stroke-width="2"/>
+          <path d="M18 70 h74 l-6 104 h-62z" fill="#8A5A3B"/>
+          <path d="M16 46 h78 l-2 26 h-74z" fill="#E8D6B9"/>
+          <rect x="62" y="-50" width="7" height="140" fill="#C8553D" transform="rotate(10 65 20)"/>
+          <g fill="#fff" opacity=".8"><circle cx="30" cy="100" r="3"/><circle cx="84" cy="130" r="2.5"/><circle cx="26" cy="150" r="2"/><circle cx="90" cy="90" r="2"/></g>
+          <path d="M96 40 q4 30 0 60" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>
+        </g>
+      </svg>
+    </div>
+    <div style="padding:62px 76px 60px 64px;">
+      <div class="eyebrow">I · Prologue</div>
+      <h2 style="margin-top:14px;">Do you remember <em>that feeling?</em></h2>
+      <div class="rule"></div>
+      <p>You’re sitting at a seaside café. You finished your <b>freddo espresso</b> twenty minutes ago, but the glass still sits in front of you, beads of condensation tracing paths down its side. No one has brought you the bill. No one is hovering, waiting to clear your table. In fact, the waiter who served you is now leaning against a doorframe, having a quiet chat with a fisherman.</p>
+      <p>At home, this might trigger a low-grade anxiety — a feeling of being ignored, a need to “get on with it.” You might glance at your phone, catch the waiter’s eye, mime a signature in the air. But in Greece, something inside you softened. You took a breath. You looked out at the sea. <b>You had nowhere else to be.</b></p>
+      <p>That moment was not an accident of holiday mood. It was the island quietly teaching you something. In Greece, a café table is not rented by the minute; it is yours for as long as the conversation, the view or the silence lasts. The unhurried waiter is not neglecting you — he is respecting your time by refusing to rush it.</p>
+      <p class="lead" style="margin-top:18px; color:var(--aegean); font-size:19px;">This is the spirit of <i>siga-siga</i>. And it is, perhaps, the most profound and challenging lesson Greece has to offer our modern lives.</p>
+    </div>
+  </div>
+  <div class="pno"><b>03</b> · Prologue</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 4. THE WORD ============ -->
+<section class="page dark dense" style="background:var(--aegean);">
+  <div class="meander" style="top:40px"></div>
+  <div style="position:absolute; inset:0; padding:90px 80px 70px; display:grid; grid-template-columns:1fr 1fr; gap:70px;">
+    <div>
+      <div class="eyebrow">II · The word</div>
+      <div style="font-family:var(--serif); font-size:104px; color:#fff; font-weight:300; line-height:1; margin-top:22px;">σιγά-σιγά</div>
+      <div style="margin-top:16px; font-size:13px; letter-spacing:.28em; text-transform:uppercase; color:var(--gold);">see-GAH see-GAH · adverb · “slowly, slowly”</div>
+      <p style="margin-top:28px;">In Greek, <i>σιγά</i> means “slowly,” “gently” or “quietly.” Said once, it is an instruction. Said twice — <i>siga-siga</i> — it becomes something softer: a reassurance, a shrug, a small philosophy carried in two words.</p>
+      <p>You will hear it everywhere: from the taxi driver navigating a narrow village lane, from the ferry crew calmly loading cars, from the shopkeeper who wraps your purchase with care, from the grandmother teaching a child to roll vine leaves. It is said with a smile and an open palm, the gesture that means <i>relax — it will happen.</i></p>
+    </div>
+    <div style="display:flex; flex-direction:column; justify-content:center; gap:22px;">
+      <div style="border:1px solid rgba(217,164,65,.45); border-radius:18px; padding:28px 30px;">
+        <div class="eyebrow" style="font-size:11px;">A Greek proverb</div>
+        <div style="font-family:var(--serif); font-size:26px; color:#fff; margin-top:12px; line-height:1.3;">Σιγά-σιγά γίνεται η αγουρίδα μέλι.</div>
+        <p class="quote" style="font-size:18px; color:var(--gold); margin-top:10px;">“Slowly, slowly, the unripe grape becomes honey.”</p>
+        <p style="margin-top:12px;">Good things — sweetness, wisdom, trust, a well-made life — cannot be hurried. They ripen in their own time, and patience is part of the recipe.</p>
+      </div>
+      <div style="background:rgba(255,255,255,.07); border-radius:18px; padding:22px 30px;">
+        <p><b style="color:var(--gold)">How Greeks use it:</b> as comfort (“siga-siga, we’ll get there”), as advice (“siga-siga, don’t rush the dough”) and, with a raised eyebrow, as gentle irony when something is taking a very long time indeed.</p>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>04</b> · The word</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 5. PHILOSOPHY ============ -->
+<section class="page dense">
+  <div style="padding:58px 72px;">
+    <div style="display:grid; grid-template-columns:430px 1fr; gap:56px;">
+      <div>
+        <div class="eyebrow">III · What it is</div>
+        <h2 style="margin-top:14px;">Not laziness. <em>A philosophy of life.</em></h2>
+        <div class="rule"></div>
+        <p>On the surface, siga-siga is simply a call to slow down. But it is not about laziness or inefficiency. To a Greek, it is a philosophy of life — a conscious rejection of the tyranny of the clock and an embrace of a more natural, human rhythm.</p>
+        <p>It is the belief that life is not a race to be won, but a journey to be <b>savoured</b>. It prioritises the quality of the moment over the quantity of tasks completed. It values the human connection happening right now more than the next item on the to-do list.</p>
+        <p>Greeks work hard — fishermen rise before dawn, farmers harvest olives in the cold of December. Siga-siga is not the absence of effort. It is the refusal to let effort turn into frenzy.</p>
+      </div>
+      <div class="mini" style="display:grid; grid-template-columns:1fr 1fr; gap:18px; align-content:start; margin-top:6px;">
+        <div class="card" style="padding:24px 24px;"><div class="num" style="font-size:44px">01</div><h3 style="margin-top:8px">Rhythm over the clock</h3><p>Life follows the sun, the meal and the conversation — not the calendar notification. Lunch ends when it ends; the evening stroll begins when the heat breaks.</p></div>
+        <div class="card" style="padding:24px 24px;"><div class="num" style="font-size:44px">02</div><h3 style="margin-top:8px">Journey over race</h3><p>There is no finish line to sprint toward. Arriving early at the end of your life is not a prize. The point is the road itself — and who walks it with you.</p></div>
+        <div class="card" style="padding:24px 24px;"><div class="num" style="font-size:44px">03</div><h3 style="margin-top:8px">Quality over quantity</h3><p>One moment fully lived outweighs ten tasks half-completed. A single well-cooked dish beats a rushed three-course meal eaten standing up.</p></div>
+        <div class="card" style="padding:24px 24px;"><div class="num" style="font-size:44px">04</div><h3 style="margin-top:8px">People over to-do lists</h3><p>The neighbour who stops you in the street is not an interruption to your day. In Greece, the neighbour <i>is</i> the day.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>05</b> · What it is</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 6. RHYTHM OF A GREEK DAY ============ -->
+<section class="page dense" style="background:#fff;">
+  <div class="meander blue" style="top:0"></div>
+  <div style="padding:58px 72px 0;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:40px;">
+      <div><div class="eyebrow">IV · Siga-siga in practice</div><h2 style="margin-top:14px;">The rhythm of <em>a Greek day</em></h2></div>
+      <p style="max-width:520px; color:var(--muted);">Siga-siga isn’t only a mood — it is built into the very shape of the day. Notice how the hours flow around heat, food and company rather than around productivity.</p>
+    </div>
+    <div style="position:relative; margin-top:40px;">
+      <div style="position:absolute; left:0; right:0; top:22px; height:2px; background:linear-gradient(90deg,var(--gold),var(--terra),var(--aegean));"></div>
+      <div class="mini" style="display:grid; grid-template-columns:repeat(5,1fr); gap:22px; position:relative;">
+        <div><div style="width:44px;height:44px;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">07:00</div><h3 style="margin-top:18px">Prōi · Morning</h3><p>Coffee first, and rarely on the run. A Greek coffee or a freddo is sipped, not gulped — often sitting down, often with someone.</p></div>
+        <div><div style="width:44px;height:44px;border-radius:50%;background:#E0904A;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">10:00</div><h3 style="margin-top:18px">Work · with pauses</h3><p>Work happens, and happens seriously — but it’s punctuated by a chat with a colleague, a second coffee, a moment in the doorway.</p></div>
+        <div><div style="width:44px;height:44px;border-radius:50%;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">14:30</div><h3 style="margin-top:18px">Mesimeri · Midday</h3><p>Lunch is the main meal and is taken at the table. Traditionally, the hottest hours bring a quiet rest; shops may close and streets fall silent.</p></div>
+        <div><div style="width:44px;height:44px;border-radius:50%;background:var(--sea);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">19:00</div><h3 style="margin-top:18px">Volta · Evening stroll</h3><p>As the heat breaks, everyone comes out: families, couples, grandparents. A slow walk along the harbour, with nowhere particular to go.</p></div>
+        <div><div style="width:44px;height:44px;border-radius:50%;background:var(--aegean);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">21:30</div><h3 style="margin-top:18px">Vradi · Dinner</h3><p>Dinner starts late and ends later. Plates are shared, conversation wanders, and nobody asks for the bill until the evening is truly done.</p></div>
+      </div>
+    </div>
+    <div class="tip" style="margin-top:36px; display:flex; gap:18px; align-items:center; padding:18px 24px;">
+      <div style="font-family:var(--serif); font-size:34px; color:var(--terra); line-height:1;">✦</div>
+      <p style="font-size:14px;"><b>The lesson for home:</b> you don’t need a three-hour siesta to live this way. What matters is the principle underneath — that the day should have <b>natural pauses</b>, that meals deserve a table, and that the evening belongs to people, not inboxes.</p>
+    </div>
+  </div>
+  <div class="pno"><b>06</b> · A Greek day</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 7. WHY IT MATTERS ============ -->
+<section class="page dense" style="background:#fff;">
+  <div class="split" style="grid-template-columns:1fr 470px;">
+    <div style="padding:58px 60px 60px 72px;">
+      <div class="eyebrow">V · Why it matters</div>
+      <h2 style="margin-top:14px;">A culture of <em>chronic, low-grade panic</em></h2>
+      <div class="rule"></div>
+      <p>Why is this so critically important? Because most of us live in a culture of chronic, low-grade panic. We optimise our mornings, “time-box” our days, and multitask to the point of mental fragmentation.</p>
+      <p>We live in a state of perpetual forward-motion, our minds always three steps ahead — planning the next meeting while in the current one, thinking about dinner while eating lunch, composing tomorrow’s emails in the shower. We are physically present, yet mentally elsewhere, almost all of the time.</p>
+      <p>This relentless pace is not natural. It is a major contributor to the <b>burnout, anxiety and sense of disconnection</b> so many of us feel. Our bodies were designed for bursts of urgency followed by long stretches of rest — not for an alarm bell that never stops ringing.</p>
+      <div style="margin-top:22px; padding:18px 24px; border-left:4px solid var(--terra); background:var(--lime); border-radius:0 12px 12px 0;">
+        <p class="quote" style="font-size:21px; line-height:1.4; color:var(--aegean);">It’s like running a marathon at a sprinter’s pace — every single day.</p>
+      </div>
+    </div>
+    <div style="background:var(--sand); padding:58px 48px; display:flex; flex-direction:column; justify-content:center;">
+      <div class="tag" style="align-self:flex-start; background:#fff;">Sound familiar?</div>
+      <p style="margin-top:14px; color:var(--muted); font-size:13.5px;">Tick the signs of the “sprinter’s pace” you recognise in your own week:</p>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Checking email before getting out of bed</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Lunch at the desk, one hand on the keyboard</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Back-to-back calls with no breath in between</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Feeling guilty when you sit still</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Scrolling your phone while someone talks to you</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Always “on” — yet perpetually behind</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>07</b> · Why it matters</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 8. THE ANTIDOTE ============ -->
+<section class="page dark dense" style="background:linear-gradient(135deg,#0B3C5D,#1C6E8C);">
+  <svg width="1280" height="720" style="position:absolute;inset:0" viewBox="0 0 1280 720">
+    <circle cx="1120" cy="140" r="220" fill="none" stroke="#D9A441" stroke-opacity=".25" stroke-width="1.5"/>
+    <circle cx="1120" cy="140" r="160" fill="none" stroke="#D9A441" stroke-opacity=".2" stroke-width="1.5"/>
+    <circle cx="1120" cy="140" r="100" fill="none" stroke="#D9A441" stroke-opacity=".15" stroke-width="1.5"/>
+  </svg>
+  <div style="position:relative; padding:66px 72px;">
+    <div class="eyebrow">VI · The antidote</div>
+    <h2 style="margin-top:14px; font-size:54px; max-width:900px;">You don’t lose time. <em>You create it.</em></h2>
+    <div class="rule"></div>
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:44px; margin-top:8px;">
+      <div>
+        <h3 style="font-size:20px; color:var(--gold);">A permission slip</h3>
+        <p style="margin-top:10px;">Siga-siga is the antidote — a radical act of self-preservation. It is the permission slip you didn’t know you needed to inhabit your own life more fully.</p>
+        <p>You don’t need to earn rest by finishing everything first. The list will never be finished. Rest is not the reward for life; it is part of it.</p>
+      </div>
+      <div>
+        <h3 style="font-size:20px; color:var(--gold);">Expanding the moment</h3>
+        <p style="margin-top:10px;">By deliberately slowing down, you don’t actually lose time. You expand the present moment, allowing you to experience it more deeply — to notice more, to feel more.</p>
+        <p>Think back to your holiday: a single week in Greece can feel longer in memory than a whole month at home. That is what attention does to time.</p>
+      </div>
+      <div>
+        <h3 style="font-size:20px; color:var(--gold);">Busy ≠ important</h3>
+        <p style="margin-top:10px;">To embrace siga-siga is to challenge the core belief that “busy” equals “important.” Stillness is not emptiness, but a space for reflection, connection and true productivity.</p>
+        <p>Above all, it is about reclaiming your own nervous system from the clutches of perpetual urgency.</p>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>08</b> · The antidote</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 9. PORTRAITS: FISHERMAN & YIAYIA ============ -->
+<section class="page dense">
+  <div style="padding:52px 72px;">
+    <div class="eyebrow">VII · Greek portraits of “full” time</div>
+    <h2 style="margin-top:12px;">What looks slow is <em>actually deep</em></h2>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:28px;">
+      <div class="card" style="padding:0; overflow:hidden; display:grid; grid-template-columns:200px 1fr;">
+        <svg viewBox="0 0 200 470" width="200" height="100%" preserveAspectRatio="xMidYMid slice" style="display:block">
+          <rect width="200" height="470" fill="#BFDCEA"/><rect y="300" width="200" height="170" fill="#1C6E8C"/>
+          <circle cx="150" cy="80" r="26" fill="#F2C766"/>
+          <g stroke="#0B3C5D" stroke-width="1" opacity=".5" fill="none"><path d="M30 160 l40 60 M50 160 l-20 60 M70 160 l-40 60 M90 160 l40 60 M110 160 l-40 60 M130 160 l-20 60 M50 160 h80 M40 190 h90 M30 220 h100"/></g>
+          <path d="M40 300 h120 l-14 22 h-92z" fill="#fff"/><rect x="40" y="297" width="120" height="5" fill="#C8553D"/><rect x="62" y="285" width="40" height="12" fill="#2B7BB0"/>
+        </svg>
+        <div style="padding:26px 26px 24px;">
+          <div class="tag">The fisherman</div>
+          <p style="margin-top:14px;">The Greek fisherman who takes three hours to mend his nets is not wasting time. He is engaging in a <b>meditative, focused practice</b> that ensures his livelihood, calms his mind and connects him to a tradition thousands of years old.</p>
+          <p>Watch his hands: each knot is checked, each tear considered. He talks with the man beside him, waves to a passing boat, pauses to look at the weather over the water. Nothing is rushed — and nothing is careless.</p>
+          <p style="color:var(--sea);"><b>Take home:</b> repetitive tasks — folding laundry, weeding, washing up — can become calm, absorbing rituals instead of chores to race through.</p>
+        </div>
+      </div>
+      <div class="card" style="padding:0; overflow:hidden; display:grid; grid-template-columns:200px 1fr;">
+        <svg viewBox="0 0 200 470" width="200" height="100%" preserveAspectRatio="xMidYMid slice" style="display:block">
+          <rect width="200" height="470" fill="#F1E9DA"/><rect y="330" width="200" height="140" fill="#C9B99A"/>
+          <ellipse cx="100" cy="330" rx="80" ry="14" fill="#fff"/><path d="M35 328 q65 -70 130 0z" fill="#C8553D"/><path d="M42 320 h116" stroke="#8E3B2A" stroke-width="2"/>
+          <g stroke="#B8A27D" stroke-width="2.5" fill="none" opacity=".9" stroke-linecap="round"><path d="M80 240 q-8 -14 0 -28"/><path d="M100 236 q-8 -14 0 -28"/><path d="M120 240 q-8 -14 0 -28"/></g>
+          <g fill="#6B7F3A"><ellipse cx="40" cy="80" rx="16" ry="6" transform="rotate(-30 40 80)"/><ellipse cx="66" cy="66" rx="16" ry="6" transform="rotate(20 66 66)"/><ellipse cx="150" cy="90" rx="16" ry="6" transform="rotate(30 150 90)"/><ellipse cx="170" cy="70" rx="16" ry="6" transform="rotate(-20 170 70)"/></g>
+          <path d="M20 90 q80 -50 170 -10" stroke="#6B7F3A" stroke-width="2" fill="none"/>
+        </svg>
+        <div style="padding:26px 26px 24px;">
+          <div class="tag">The yiayia</div>
+          <p style="margin-top:14px;">The yiayia who spends all afternoon preparing a meal is not being inefficient. She is infusing the food with love, care and her presence — her <b><i>meraki</i></b> (μεράκι), the Greek word for putting a piece of your soul into what you make.</p>
+          <p>Her stuffed vine leaves are rolled one by one, often with a grandchild at her elbow learning the fold. The cooking <i>is</i> the gathering. By the time the dish reaches the table, it carries hours of conversation inside it.</p>
+          <p style="color:var(--sea);"><b>Take home:</b> cook one meal a week slowly, and invite someone to cook it with you.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>09</b> · Portraits</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 10. PORTRAIT: FRIENDS / KAFENEIO ============ -->
+<section class="page dark dense" style="background:var(--deep);">
+  <div class="split" style="grid-template-columns:520px 1fr;">
+    <div style="position:relative;">
+      <svg viewBox="0 0 520 720" width="520" height="720" style="position:absolute;inset:0">
+        <rect width="520" height="720" fill="#0B3C5D"/>
+        <circle cx="400" cy="140" r="40" fill="#F2C766"/>
+        <rect x="60" y="200" width="400" height="260" fill="#F1E9DA"/>
+        <rect x="60" y="200" width="400" height="34" fill="#1C6E8C"/>
+        <text x="260" y="223" text-anchor="middle" font-family="Noto Serif Display, serif" font-size="18" fill="#fff" letter-spacing="4">ΚΑΦΕΝΕΙΟ</text>
+        <rect x="110" y="270" width="80" height="190" fill="#1C6E8C"/><rect x="230" y="270" width="80" height="120" fill="#BFDCEA"/><rect x="340" y="270" width="80" height="120" fill="#BFDCEA"/>
+        <rect x="0" y="460" width="520" height="260" fill="#EADFCB"/>
+        <ellipse cx="260" cy="560" rx="160" ry="30" fill="#fff"/><rect x="252" y="560" width="16" height="140" fill="#C9B99A"/>
+        <g><path d="M170 500 h30 l-4 54 h-22z" fill="#fff" opacity=".8"/><path d="M174 520 h22 l-2 32 h-18z" fill="#8A5A3B"/></g>
+        <g><path d="M245 506 h28 l-4 48 h-20z" fill="#fff" opacity=".8"/><path d="M248 524 h22 l-2 28 h-18z" fill="#8A5A3B"/></g>
+        <g><path d="M320 500 h30 l-4 54 h-22z" fill="#fff" opacity=".8"/><path d="M324 520 h22 l-2 32 h-18z" fill="#8A5A3B"/></g>
+        <g fill="#C8553D"><rect x="90" y="600" width="12" height="100"/><rect x="80" y="580" width="40" height="12"/><rect x="420" y="600" width="12" height="100"/><rect x="400" y="580" width="40" height="12"/></g>
+      </svg>
+    </div>
+    <div style="padding:60px 72px 60px 60px;">
+      <div class="tag" style="background:rgba(255,255,255,.12); color:#fff;">The friends</div>
+      <h2 style="margin-top:16px; font-size:40px;">Coffee as <em>vital infrastructure</em></h2>
+      <div class="rule"></div>
+      <p>The friends who linger for hours over coffee are not avoiding work. They are tending to the vital infrastructure of their social and emotional well-being.</p>
+      <p>In every Greek village there is a <b>kafeneio</b> (καφενείο) — a simple coffee house with wooden chairs, a few tables spilling onto the square, and the same faces each day. Here, news is exchanged, backgammon is played, politics is argued over and problems are quietly solved. A single coffee can last the whole morning.</p>
+      <p>In Greece, friendship is not something you schedule into the gaps left over by work. It is maintained daily, in person, unhurriedly — and it holds communities together through good times and hard ones.</p>
+      <div style="margin-top:20px; background:rgba(255,255,255,.07); border-radius:14px; padding:16px 22px;">
+        <p><b style="color:var(--gold)">Take home:</b> choose one friend and set up a standing coffee — same place, same time, every week or fortnight. No agenda, and no end time.</p>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>10</b> · Portraits</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 11. MINDSET SHIFT ============ -->
+<section class="page dense" style="background:#fff;">
+  <div class="meander blue" style="top:0"></div>
+  <div style="padding:56px 72px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:40px;">
+      <div><div class="eyebrow">VIII · The mindset shift</div><h2 style="margin-top:12px;">From the hurried way to <em>the Greek way</em></h2></div>
+      <p style="max-width:340px; color:var(--muted);">Siga-siga starts in the head before it reaches the calendar. These five reframes are the heart of the practice.</p>
+    </div>
+    <div style="margin-top:28px; display:grid; grid-template-columns:300px 40px 340px 1fr; row-gap:10px; column-gap:14px; align-items:stretch;">
+      <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); font-weight:600; padding-left:20px;">Instead of…</div><div></div>
+      <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--terra); font-weight:600; padding-left:20px;">Try siga-siga…</div>
+      <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); font-weight:600;">Why it works</div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>“Busy” equals “important”</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">Presence equals importance</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">Your worth isn’t measured by how full your calendar is, but by how fully you show up.</p></div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>Multitasking through the day</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">Mono-tasking, one ritual at a time</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">Switching constantly leaves the mind scattered; one thing at a time lets it settle.</p></div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>Mind three steps ahead</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">Arriving fully in this moment</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">The future will still be there. The present is the only place life actually happens.</p></div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>Life as a checklist</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">Life as a series of moments</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">Nobody remembers the tasks they ticked off — only the moments they truly lived.</p></div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>Stillness as wasted time</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">Stillness as space to reflect and connect</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">Good ideas, calm decisions and real conversations all need empty space to grow.</p></div>
+    </div>
+  </div>
+  <div class="pno"><b>11</b> · Mindset</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 12. BRINGING IT HOME / MARK ============ -->
+<section class="page dense">
+  <div class="split" style="grid-template-columns:450px 1fr;">
+    <div class="dark" style="background:var(--terra); padding:64px 52px; position:relative;">
+      <div class="eyebrow" style="color:#FBE3C4;">Part two · Practise</div>
+      <h2 style="margin-top:14px; font-size:46px;">Bringing <em style="color:#FBE3C4">siga-siga</em> home</h2>
+      <div class="rule" style="background:#FBE3C4"></div>
+      <p style="color:#fff;">Bringing siga-siga home doesn’t mean you abandon your responsibilities or miss your deadlines. It means changing your <b>relationship</b> with time and pace.</p>
+      <p style="color:#fff;">It’s an internal shift that has profound external effects. You won’t find more hours in the day — but the hours you have will start to feel different: wider, calmer, more your own.</p>
+      <p style="color:#fff;">The easiest way to understand how is to follow one person through the change.</p>
+      <div style="position:absolute; left:52px; bottom:60px; font-family:var(--serif); font-size:110px; color:rgba(255,255,255,.14); line-height:1;">σιγά</div>
+    </div>
+    <div style="padding:60px 72px 60px 64px;">
+      <div class="tag">IX · Case study · The “Before”</div>
+      <h2 style="margin-top:16px;">Meet <em>Mark</em></h2>
+      <div class="rule"></div>
+      <p>Mark is a project manager at a tech company. His life is a series of back-to-back Zoom calls, Slack notifications and deadlines.</p>
+      <p>His morning routine is a frantic sprint: he wakes up to his phone alarm, immediately checks his email, gulps down a coffee while scanning the news, and is mentally “at work” before he’s even showered. He eats lunch at his desk, typing with one hand while holding a sandwich in the other. Evenings are spent half-watching television, half-answering messages. He feels constantly “on,” yet perpetually behind.</p>
+      <p>On a recent trip to a small Greek island, Mark was struck by the calm of local life. He remembers watching a shopkeeper close up for a <b>three-hour lunch break without a shred of guilt</b> — and it both fascinated and baffled him. How could anyone afford to stop like that? And why did everyone there seem so much more at ease than he did?</p>
+      <p style="color:var(--sea)"><b>Back home, feeling the familiar stress creeping in, Mark decides to run an experiment.</b></p>
+    </div>
+  </div>
+  <div class="pno" style="color:rgba(255,255,255,.7)"><b style="color:#fff">12</b> · Mark’s story</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 13. STEP 1 ============ -->
+<section class="page dense" style="background:#fff;">
+  <div class="split" style="grid-template-columns:1fr 440px;">
+    <div style="padding:58px 56px 60px 72px;">
+      <div style="display:flex; align-items:baseline; gap:16px;"><div class="num" style="color:var(--terra); font-size:72px;">1</div><div class="eyebrow">X · The siga-siga experiment</div></div>
+      <h2 style="margin-top:8px;">The <em>Non-Negotiable</em> Pause</h2>
+      <div class="rule"></div>
+      <p>Mark identifies his morning as the most frantic part of his day and decides to apply the siga-siga principle there first. His rule: the first ten minutes of being awake will be <b>screen-free</b>. This is his “Greek Café Moment.” He sets his alarm 15 minutes earlier so he doesn’t feel rushed.</p>
+      <p>The first day is hard. He feels a phantom itch to check his phone. His mind is already compiling a to-do list. But he perseveres. He makes his coffee and sits by a window. He just sits. He doesn’t try to meditate or be “mindful.” He just observes.</p>
+      <p>He notices the way the steam rises from his cup. He hears a bird outside. He feels the warmth of the mug in his hands. On day three, the itch is weaker. By day six, he finds himself looking forward to those ten minutes more than anything else in the morning.</p>
+      <p class="quote" style="font-size:20px; color:var(--aegean); margin-top:16px;">Why the morning? Because however you begin the day tends to set the pace for everything that follows.</p>
+    </div>
+    <div style="background:var(--lime); padding:58px 44px; display:flex; flex-direction:column; justify-content:center; gap:14px;">
+      <div class="eyebrow">Make it work for you</div>
+      <div class="chk"><span>1</span><p>Charge your phone <b>outside the bedroom</b> and use a simple alarm clock instead.</p></div>
+      <div class="chk"><span>2</span><p>Prepare your coffee corner the night before — cup, coffee, a chair by the window.</p></div>
+      <div class="chk"><span>3</span><p>Don’t “do” anything. No journaling, no podcasts. Just sit and notice.</p></div>
+      <div class="chk"><span>4</span><p>If you slip and check your phone, don’t judge — simply put it down and begin again tomorrow.</p></div>
+      <div class="tip" style="margin-top:10px;"><p><b>Short on time?</b> Start with five minutes. The length matters far less than the daily repetition.</p></div>
+    </div>
+  </div>
+  <div class="pno"><b>13</b> · Step one</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 14. STEP 2 ============ -->
+<section class="page dense">
+  <div class="split" style="grid-template-columns:440px 1fr;">
+    <div class="dark" style="background:var(--aegean); padding:58px 48px; display:flex; flex-direction:column; justify-content:center; gap:16px;">
+      <div class="eyebrow">Rituals worth mono-tasking</div>
+      <div style="display:flex; flex-direction:column;">
+        <div style="padding:13px 0; border-bottom:1px solid rgba(255,255,255,.15)"><h3 style="font-size:18px">Your morning coffee or tea</h3><p style="font-size:13px; margin-top:4px;">Taste it. Notice the temperature, the aroma, the first and last sip.</p></div>
+        <div style="padding:13px 0; border-bottom:1px solid rgba(255,255,255,.15)"><h3 style="font-size:18px">A meal</h3><p style="font-size:13px; margin-top:4px;">No screen, no reading. Just food, and company if you have it.</p></div>
+        <div style="padding:13px 0; border-bottom:1px solid rgba(255,255,255,.15)"><h3 style="font-size:18px">A shower</h3><p style="font-size:13px; margin-top:4px;">Feel the water instead of rehearsing the day’s arguments.</p></div>
+        <div style="padding:13px 0; border-bottom:1px solid rgba(255,255,255,.15)"><h3 style="font-size:18px">A walk</h3><p style="font-size:13px; margin-top:4px;">Leave the headphones at home once a week and listen to your street.</p></div>
+        <div style="padding:13px 0;"><h3 style="font-size:18px">A conversation</h3><p style="font-size:13px; margin-top:4px;">Phone face-down, eyes up. Listen to understand, not to reply.</p></div>
+      </div>
+    </div>
+    <div style="padding:58px 72px 60px 60px;">
+      <div style="display:flex; align-items:baseline; gap:16px;"><div class="num" style="color:var(--terra); font-size:72px;">2</div><div class="eyebrow">XI · The siga-siga experiment</div></div>
+      <h2 style="margin-top:8px;">Mono-tasking <em>a ritual</em></h2>
+      <div class="rule"></div>
+      <p>Instead of drinking his coffee while doing something else, Mark makes drinking the coffee the <b>only task</b>. He savours it. No phone, no news, no planning — just the coffee and the morning.</p>
+      <p>This simple act of single-tasking feels luxurious, almost decadent. It’s only ten minutes, but it’s a completely different quality of time. It’s not “empty” time; it’s <b>“full” time</b>.</p>
+      <p>This is exactly what he felt at the seaside café in Greece, without realising it. The coffee there tasted better not because the beans were special, but because he was actually <i>there</i> to taste it. Mono-tasking brings that same quality of attention home.</p>
+      <p>Mark soon realises that the ritual itself barely matters. What matters is the decision — made once a day, deliberately — to do <b>one thing at a time, and to do it completely</b>.</p>
+      <p class="quote" style="font-size:22px; color:var(--aegean); margin-top:16px;">Not “empty” time — “full” time.</p>
+    </div>
+  </div>
+  <div class="pno" style="color:rgba(255,255,255,.6)"><b style="color:var(--gold)">14</b> · Step two</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 15. STEP 3 VOLTA ============ -->
+<section class="page dense">
+  <div class="split" style="grid-template-columns:1fr 470px;">
+    <div style="padding:58px 56px 60px 72px;">
+      <div style="display:flex; align-items:baseline; gap:16px;"><div class="num" style="color:var(--terra); font-size:72px;">3</div><div class="eyebrow">XII · The transition ritual</div></div>
+      <h2 style="margin-top:8px;">The one-minute <em>volta</em></h2>
+      <div style="font-family:var(--serif); font-style:italic; color:var(--muted); font-size:17px; margin-top:4px;">βόλτα — a leisurely stroll, taken for its own sake</div>
+      <div class="rule"></div>
+      <p>Mark identifies the abrupt switch between tasks as a major source of stress. One call ends, another begins, and the tension of the first is still in his shoulders when he says “hello” to the next.</p>
+      <p>So he decides to build a one-minute <b>volta</b> between his Zoom calls — a tiny version of the evening stroll he watched whole families take along the harbour on his island. Instead of clicking immediately from one meeting to the next, he closes his laptop, stands up, walks to the kitchen to get a glass of water, and takes three deep breaths.</p>
+      <p>This tiny buffer allows his brain to <b>close the “tab”</b> on the last conversation and arrive freshly at the next one. He is no longer carrying the stress of one meeting into another — and his colleagues notice that he seems calmer and more attentive.</p>
+    </div>
+    <div class="dark" style="background:var(--aegean); padding:56px 46px; display:flex; flex-direction:column; justify-content:center;">
+      <div class="eyebrow">Your 60-second volta</div>
+      <div style="margin-top:16px; display:flex; flex-direction:column;">
+        <div style="display:flex; gap:18px; padding:14px 0; border-bottom:1px solid rgba(255,255,255,.15)"><div style="font-family:var(--serif); color:var(--gold); font-size:26px; width:30px;">i</div><p>Close the laptop — physically end the last task.</p></div>
+        <div style="display:flex; gap:18px; padding:14px 0; border-bottom:1px solid rgba(255,255,255,.15)"><div style="font-family:var(--serif); color:var(--gold); font-size:26px; width:30px;">ii</div><p>Stand up and walk — to a window, the kitchen, a doorway.</p></div>
+        <div style="display:flex; gap:18px; padding:14px 0; border-bottom:1px solid rgba(255,255,255,.15)"><div style="font-family:var(--serif); color:var(--gold); font-size:26px; width:30px;">iii</div><p>Pour a glass of water and drink it slowly.</p></div>
+        <div style="display:flex; gap:18px; padding:14px 0;"><div style="font-family:var(--serif); color:var(--gold); font-size:26px; width:30px;">iv</div><p>Three deep breaths. Then — and only then — begin again.</p></div>
+      </div>
+      <div style="margin-top:16px; background:rgba(255,255,255,.08); border-radius:12px; padding:14px 18px;"><p style="font-size:13px;"><b style="color:var(--gold)">Not office-based?</b> The volta works anywhere: between school runs, errands, shifts or household jobs.</p></div>
+    </div>
+  </div>
+  <div class="pno"><b>15</b> · Step three</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 16. OUTCOME ============ -->
+<section class="page dark dense" style="background:var(--deep);">
+  <div class="meander" style="top:40px; opacity:.5"></div>
+  <div style="padding:86px 72px 60px;">
+    <div class="eyebrow">XIII · The outcome · two weeks later</div>
+    <h2 style="margin-top:14px; font-size:44px; max-width:1140px;">Not doing less — <em>being more present</em> in what you do</h2>
+    <p style="margin-top:18px; max-width:980px;">Within two weeks, Mark notices a profound shift. Nothing about his job has changed: the same calls, the same deadlines, the same company. What has changed is how the day feels from the inside.</p>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:30px;">
+      <div style="border-top:2px solid var(--gold); padding-top:16px;"><h3 style="font-size:19px">Calm mornings</h3><p style="font-size:13.5px; margin-top:8px">The frantic energy of his mornings has been replaced by a quiet calm that creates a buffer for the rest of the day.</p></div>
+      <div style="border-top:2px solid var(--gold); padding-top:16px;"><h3 style="font-size:19px">Centred, not frazzled</h3><p style="font-size:13.5px; margin-top:8px">He arrives at his first meeting feeling grounded and clear, instead of already behind.</p></div>
+      <div style="border-top:2px solid var(--gold); padding-top:16px;"><h3 style="font-size:19px">More effective calls</h3><p style="font-size:13.5px; margin-top:8px">His transition rituals make him more present. He isn’t working fewer hours, but the work feels less draining.</p></div>
+      <div style="border-top:2px solid var(--gold); padding-top:16px;"><h3 style="font-size:19px">A real lunch</h3><p style="font-size:13.5px; margin-top:8px">He has started taking a proper 20-minute lunch break away from his desk — the start of applying siga-siga everywhere.</p></div>
+    </div>
+    <p class="quote" style="font-size:23px; line-height:1.45; margin-top:36px; max-width:1080px; color:#fff;">Mark has realised that siga-siga is not about doing less; it’s about being more present in what you are doing. He has stopped treating his life like a checklist and started experiencing it as a series of moments. He brought home the most valuable souvenir of all: <span style="color:var(--gold)">a new relationship with time.</span></p>
+  </div>
+  <div class="pno"><b>16</b> · The outcome</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 17. TEN EVERYDAY PRACTICES ============ -->
+<section class="page dense" style="background:#fff;">
+  <div style="padding:52px 72px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:40px;">
+      <div><div class="eyebrow">XIV · Beyond Mark’s story</div><h2 style="margin-top:12px;">Ten everyday ways to <em>live siga-siga</em></h2></div>
+      <p style="max-width:420px; color:var(--muted);">Choose the two or three that speak to you. Siga-siga applies to itself, too: add new habits slowly.</p>
+    </div>
+    <div class="mini" style="display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:28px;">
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">01</div><h3 style="margin-top:6px">Sit to eat</h3><p>Every meal at a table, never standing at the counter or walking down the street.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">02</div><h3 style="margin-top:6px">Walk slower</h3><p>Deliberately walk at 80% of your usual speed. Notice how much more you see.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">03</div><h3 style="margin-top:6px">Buffer your diary</h3><p>Leave 10–15 minutes between appointments, so you never have to run.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">04</div><h3 style="margin-top:6px">Batch your messages</h3><p>Check email and chats at set times instead of answering every ping instantly.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">05</div><h3 style="margin-top:6px">The evening volta</h3><p>A 20-minute after-dinner stroll, ideally with family, a partner or a neighbour.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">06</div><h3 style="margin-top:6px">Linger at the table</h3><p>After a meal, stay seated and keep talking. Let the dishes wait for once.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">07</div><h3 style="margin-top:6px">Say no gently</h3><p>Not every invitation or request needs a yes. A lighter week is a calmer week.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">08</div><h3 style="margin-top:6px">Slow the commute</h3><p>Leave five minutes earlier and let the journey be quiet time instead of a race.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">09</div><h3 style="margin-top:6px">An unplanned Sunday</h3><p>Keep one morning a week with nothing scheduled. See where it takes you.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">10</div><h3 style="margin-top:6px">Say it out loud</h3><p>When you feel the rush rising, say “siga-siga” to yourself — and smile.</p></div>
+    </div>
+  </div>
+  <div class="pno"><b>17</b> · Everyday practices</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 18. 7-DAY PLAN ============ -->
+<section class="page" style="background:#fff;">
+  <div class="pad" style="padding-top:56px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+      <div><div class="eyebrow">XV · Your turn</div><h2 style="margin-top:14px;">A 7-day <em>siga-siga</em> starter plan</h2></div>
+      <p style="max-width:400px; font-size:14px; color:var(--muted); text-align:right;">One small practice a day. Keep each one as you add the next — by day seven, you’ll have built your own Greek rhythm.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:14px; margin-top:38px;">
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 1</div><h3 style="font-size:19px; margin-top:10px;">The café moment</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Ten screen-free minutes after waking. Coffee, window, nothing else.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 2</div><h3 style="font-size:19px; margin-top:10px;">One thing at a time</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Pick one daily ritual — coffee, shower, a walk — and give it your whole attention.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 3</div><h3 style="font-size:19px; margin-top:10px;">The volta</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">A one-minute stroll and three breaths between every meeting or task.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div class="dark" style="background:var(--aegean); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--gold); font-weight:700;">DAY 4</div><h3 style="font-size:19px; margin-top:10px;">A Greek lunch</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Twenty minutes, away from the desk. Taste every bite.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 5</div><h3 style="font-size:19px; margin-top:10px;">Linger</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Meet a friend for coffee with no end time. Let the conversation wander.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 6</div><h3 style="font-size:19px; margin-top:10px;">Cook with meraki</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Make one slow meal from scratch. No rush, no recipe timer pressure.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 7</div><h3 style="font-size:19px; margin-top:10px;">Do nothing</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Thirty unscheduled minutes. Sit outside. Watch the sky like it’s the sea.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+    </div>
+  </div>
+  <div class="pno"><b>18</b> · 7-day plan</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 19. POCKET GREEK + JOURNAL ============ -->
+<section class="page">
+  <div class="split" style="grid-template-columns:1fr 1fr;">
+    <div style="padding:56px 52px 60px 72px;">
+      <div class="eyebrow">XVI · Pocket Greek</div>
+      <h2 style="margin-top:12px; font-size:40px;">Words to <em>live slowly by</em></h2>
+      <div style="margin-top:22px; display:flex; flex-direction:column; gap:10px;">
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Siga-siga</h3><span class="gr" style="color:var(--sea); font-size:17px">σιγά-σιγά</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">Slowly, slowly — life at a human pace.</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Meraki</h3><span class="gr" style="color:var(--sea); font-size:17px">μεράκι</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">Putting your soul, love and care into what you do.</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Volta</h3><span class="gr" style="color:var(--sea); font-size:17px">βόλτα</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">A leisurely stroll, taken for its own sake.</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Kafeneio</h3><span class="gr" style="color:var(--sea); font-size:17px">καφενείο</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">The traditional coffee house — the village’s living room.</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Mesimeri</h3><span class="gr" style="color:var(--sea); font-size:17px">μεσημέρι</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">Midday — the slow, quiet heart of the Greek day.</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Yiayia</h3><span class="gr" style="color:var(--sea); font-size:17px">γιαγιά</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">Grandmother — keeper of slow kitchens and long stories.</p></div>
+      </div>
+    </div>
+    <div style="background:var(--sand); padding:56px 64px;">
+      <div class="eyebrow">Reflect</div>
+      <h2 style="margin-top:12px; font-size:40px;">Questions for <em>your journal</em></h2>
+      <div style="margin-top:22px; display:flex; flex-direction:column; gap:16px;">
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">1. When did I last feel I had “nowhere else to be”?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">2. Which part of my day feels most like a sprint?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">3. What one ritual could I turn into “full” time?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">4. Where can I place a volta between tasks?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">5. Who would I like to linger over coffee with?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">6. What would my day look like at a “Greek” pace?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>19</b> · Pocket Greek</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 20. BACK COVER ============ -->
+<section class="page dark" style="background:linear-gradient(180deg,#082A42,#0B3C5D);">
+  <svg width="1280" height="720" style="position:absolute;inset:0" viewBox="0 0 1280 720">
+    <circle cx="640" cy="640" r="70" fill="#F2C766" opacity=".95"/>
+    <rect y="600" width="1280" height="120" fill="#0A3552"/>
+    <g fill="none" stroke="#F2C766" stroke-linecap="round" opacity=".45"><path d="M520 630 h240" stroke-width="3"/><path d="M560 654 h160" stroke-width="3"/><path d="M600 676 h80" stroke-width="2"/></g>
+  </svg>
+  <div class="meander" style="top:40px; left:60px; right:60px; width:auto;"></div>
+  <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; text-align:center; padding-top:120px;">
+    <div class="eyebrow">Remember</div>
+    <p class="quote" style="font-size:46px; line-height:1.3; color:#fff; margin-top:26px; max-width:960px;">Life is not a race to be won,<br>but a journey to be <span style="color:var(--gold)">savoured.</span></p>
+    <div style="font-family:var(--serif); font-size:24px; color:var(--gold); margin-top:22px; font-style:italic;">Σιγά-σιγά.</div>
+    <p style="margin-top:40px; font-size:13px; letter-spacing:.3em; text-transform:uppercase; color:rgba(255,255,255,.75)">Discover more Greek life lessons at</p>
+    <p style="font-family:var(--serif); font-size:28px; color:#fff; margin-top:8px;">www.GoGreekForADay.com</p>
+  </div>
+  <div class="site">www.GoGreekForADay.com</div>
+</section>
+
+</body>
+</html>
