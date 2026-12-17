@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Lesson of the Grilled Octopus (Extended Edition) — Go Greek For A Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,500;0,700;1,300;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="../shared/extended.css">
+<style>
+  .blank{ border-bottom:1px dashed #B9A988; height:26px; }
+  .q{ border-radius:14px; padding:22px 24px; }
+  .q .ask{ font-family:var(--serif); font-size:19px; color:var(--aegean); line-height:1.35; }
+  .q .ans{ font-size:14px; margin-top:8px; color:var(--ink); }
+  .step{ text-align:center; }
+  .step .c{ width:64px; height:64px; border-radius:50%; margin:0 auto; display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:26px; color:#fff; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- octopus (hanging, tentacles down): viewBox 0 0 120 200 -->
+    <symbol id="octo" viewBox="0 0 120 200">
+      <ellipse cx="60" cy="42" rx="34" ry="40"/>
+      <g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round">
+        <path d="M34 70 Q20 110 26 150 Q30 176 16 190"/>
+        <path d="M44 76 Q38 120 46 160 Q50 182 40 196"/>
+        <path d="M56 78 Q54 130 60 170 Q62 186 56 198"/>
+        <path d="M66 78 Q70 126 72 166 Q74 186 82 196"/>
+        <path d="M76 76 Q86 118 82 156 Q80 180 96 192"/>
+        <path d="M86 70 Q102 108 98 146 Q96 170 108 184"/>
+      </g>
+      <g fill="#F7F3EA" opacity=".55"><circle cx="30" cy="130" r="2.5"/><circle cx="46" cy="140" r="2.5"/><circle cx="72" cy="140" r="2.5"/><circle cx="88" cy="128" r="2.5"/><circle cx="60" cy="150" r="2.5"/></g>
+    </symbol>
+    <!-- grilled tentacle on plate: viewBox 0 0 220 120 -->
+    <symbol id="plate" viewBox="0 0 220 120">
+      <ellipse cx="110" cy="70" rx="104" ry="44" fill="#F7F3EA"/>
+      <ellipse cx="110" cy="70" rx="104" ry="44" fill="none" stroke="#1C6E8C" stroke-width="4"/>
+      <ellipse cx="110" cy="70" rx="86" ry="34" fill="none" stroke="#1C6E8C" stroke-width="1.2" opacity=".5"/>
+      <path d="M50 76 Q80 40 130 52 Q170 62 176 84 Q160 70 132 66 Q88 58 66 86 Z" fill="#A94A3A"/>
+      <path d="M60 86 Q90 70 130 76 Q160 82 168 96 Q140 86 112 86 Q82 86 70 94 Z" fill="#B85846"/>
+      <g stroke="#3B2A1E" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M80 56 L88 70"/><path d="M104 50 L110 66"/><path d="M130 56 L134 70"/><path d="M150 64 L152 78"/></g>
+      <g fill="#F2E6B8"><circle cx="70" cy="80" r="2"/><circle cx="92" cy="74" r="2"/><circle cx="118" cy="72" r="2"/><circle cx="144" cy="78" r="2"/></g>
+      <path d="M168 50 a16 16 0 0 1 28 10 l-26 6 z" fill="#F2D24C"/>
+      <g fill="#6B7F3A"><circle cx="60" cy="58" r="2"/><circle cx="150" cy="96" r="2"/><circle cx="120" cy="96" r="1.6"/></g>
+    </symbol>
+    <!-- rock: viewBox 0 0 200 90 -->
+    <symbol id="rock" viewBox="0 0 200 90">
+      <path d="M4 88 Q10 30 60 20 Q110 0 150 22 Q196 36 196 88 Z" fill="#8C8A86"/>
+      <path d="M40 40 Q70 30 90 36 M120 28 Q150 34 168 50" stroke="#A9A7A2" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ 1. COVER ============ -->
+<section class="page dark" style="background:linear-gradient(180deg,#0E4A70 0%,#0B3C5D 55%,#082A42 100%);">
+  <svg width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0">
+    <defs><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F6D27A" stop-opacity=".9"/><stop offset="1" stop-color="#D9A441" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="1120" cy="150" r="200" fill="url(#glow)" opacity=".45"/>
+    <circle cx="1120" cy="150" r="60" fill="#F2C766"/>
+    <rect x="0" y="560" width="1280" height="160" fill="#082A42"/>
+    <!-- poles and line -->
+    <rect x="700" y="180" width="8" height="400" fill="#8A6E4B"/><rect x="1210" y="180" width="8" height="400" fill="#8A6E4B"/>
+    <path d="M704 200 Q960 250 1214 200" stroke="#F7F3EA" stroke-width="2" fill="none"/>
+    <g style="color:#C96A55" fill="#C96A55">
+      <use href="#octo" x="760" y="196" width="90" height="170"/>
+      <use href="#octo" x="880" y="214" width="96" height="182"/>
+      <use href="#octo" x="1010" y="214" width="96" height="182"/>
+      <use href="#octo" x="1130" y="198" width="80" height="152"/>
+    </g>
+    <g stroke="#F7F3EA" stroke-width="3"><path d="M805 214 V202"/><path d="M928 232 V222"/><path d="M1058 232 V222"/><path d="M1170 214 V204"/></g>
+    <use href="#rock" x="680" y="520" width="260" height="110"/>
+    <use href="#plate" x="960" y="520" width="240" height="132"/>
+  </svg>
+  <div class="meander" style="top:28px; left:60px; right:60px; width:auto;"></div>
+  <div style="position:absolute; left:80px; top:110px; width:600px;">
+    <div class="eyebrow">Go Greek For A Day · Life Lesson Nº 10 · Extended Edition</div>
+    <h1 style="font-size:70px; margin-top:26px; letter-spacing:-.02em; line-height:1.04;">The Lesson of the <em>Grilled Octopus</em></h1>
+    <div style="font-family:var(--serif); font-size:26px; color:var(--gold); margin-top:14px; font-style:italic; font-weight:300;">χταπόδι στα κάρβουνα</div>
+    <div class="rule" style="margin-top:26px"></div>
+    <p style="font-size:21px; font-family:var(--serif); font-weight:300; line-height:1.45; color:#fff; max-width:520px;">How hardship can make you tender — and how to turn life’s hardest blows into compassion and quiet strength.</p>
+  </div>
+  <div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 2. CONTENTS ============ -->
+<section class="page">
+  <div class="split" style="grid-template-columns:430px 1fr;">
+    <div class="dark" style="background:var(--aegean); padding:72px 56px; position:relative;">
+      <div class="eyebrow">Inside this guide</div>
+      <h2 style="margin-top:16px; font-size:50px;">Tender, <em>not tough</em></h2>
+      <div class="rule"></div>
+      <p style="font-size:15px;">A strange old fishermen’s secret holds one of life’s deepest truths. Part One explores the paradox of the octopus — and why hardship so often hardens us instead.</p>
+      <p style="font-size:15px;">Part Two follows one man who finally takes his greatest failure off the shelf, and discovers what it made of him.</p>
+      <svg viewBox="0 0 120 200" width="70" height="116" style="position:absolute; right:56px; bottom:50px; opacity:.35; color:#F7F3EA" fill="#F7F3EA"><use href="#octo"/></svg>
+    </div>
+    <div style="padding:64px 76px 60px 64px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; column-gap:48px;">
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px;">Part one · Understand</div>
+          <div class="toc-row"><div class="n">I</div><div class="t">Strange, beautiful laundry</div><div class="pg">03</div></div>
+          <div class="toc-row"><div class="n">II</div><div class="t">The fisherman’s secret</div><div class="pg">04</div></div>
+          <div class="toc-row"><div class="n">III</div><div class="t">The lesson</div><div class="pg">05</div></div>
+          <div class="toc-row"><div class="n">IV</div><div class="t">From sea to table</div><div class="pg">06</div></div>
+          <div class="toc-row"><div class="n">V</div><div class="t">Why it matters</div><div class="pg">07</div></div>
+          <div class="toc-row"><div class="n">VI</div><div class="t">Tough or tender?</div><div class="pg">08</div></div>
+          <div class="toc-row"><div class="n">VII</div><div class="t">What the beating breaks</div><div class="pg">09</div></div>
+          <div class="toc-row"><div class="n">VIII</div><div class="t">An invitation, not a demand</div><div class="pg">10</div></div>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px;">Part two · Practise</div>
+          <div class="toc-row"><div class="n">IX</div><div class="t">The mindset shift</div><div class="pg">11</div></div>
+          <div class="toc-row"><div class="n">X</div><div class="t">Michael’s story</div><div class="pg">12</div></div>
+          <div class="toc-row"><div class="n">XI</div><div class="t">Off the shelf</div><div class="pg">13</div></div>
+          <div class="toc-row"><div class="n">XII</div><div class="t">The octopus questions</div><div class="pg">14</div></div>
+          <div class="toc-row"><div class="n">XIII</div><div class="t">The tenderised self</div><div class="pg">15</div></div>
+          <div class="toc-row"><div class="n">XIV</div><div class="t">The outcome</div><div class="pg">16</div></div>
+          <div class="toc-row"><div class="n">XV</div><div class="t">Ten everyday practices</div><div class="pg">17</div></div>
+          <div class="toc-row"><div class="n">XVI</div><div class="t">7-day plan · Greek · journal</div><div class="pg">18</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pno" style="color:rgba(255,255,255,.6)"><b style="color:var(--gold)">02</b> · Contents</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 3. PROLOGUE ============ -->
+<section class="page dense">
+  <div class="split" style="grid-template-columns:480px 1fr;">
+    <div style="position:relative;">
+      <svg viewBox="0 0 480 720" width="480" height="720" style="position:absolute;inset:0">
+        <rect width="480" height="720" fill="#BFDCEA"/>
+        <circle cx="400" cy="90" r="44" fill="#F2C766"/>
+        <rect y="330" width="480" height="140" fill="#1C6E8C"/>
+        <rect y="470" width="480" height="250" fill="#D8CBB2"/>
+        <rect x="30" y="150" width="8" height="330" fill="#8A6E4B"/><rect x="440" y="150" width="8" height="330" fill="#8A6E4B"/>
+        <path d="M34 170 Q240 220 444 170" stroke="#F7F3EA" stroke-width="2" fill="none"/>
+        <g style="color:#C96A55" fill="#C96A55">
+          <use href="#octo" x="70" y="176" width="80" height="150"/>
+          <use href="#octo" x="190" y="192" width="88" height="166"/>
+          <use href="#octo" x="320" y="180" width="80" height="150"/>
+        </g>
+        <!-- table with plate -->
+        <rect x="60" y="560" width="360" height="12" fill="#6B5236"/><rect x="232" y="572" width="14" height="140" fill="#6B5236"/>
+        <use href="#plate" x="130" y="490" width="220" height="120"/>
+        <g transform="translate(360,470)"><path d="M6 4 H30 L26 86 H10 Z" fill="#EEF1F3" stroke="#1C6E8C" stroke-width="2"/><path d="M8 36 H28 L25 84 H11 Z" fill="#F4F1E8"/></g>
+      </svg>
+    </div>
+    <div style="padding:60px 76px 60px 64px;">
+      <div class="eyebrow">I · Prologue</div>
+      <h2 style="margin-top:14px;">Like strange, <em>beautiful laundry</em></h2>
+      <div class="rule"></div>
+      <p>You saw them hanging on a line like strange, beautiful laundry, drying in the relentless Greek sun — pegged up outside a harbourside taverna, swaying gently in the sea breeze.</p>
+      <p>Later, you sat at a table by the sea as a plate was placed before you: smoky, charred tentacles of octopus, glistening with olive oil and lemon, impossibly tender and flavourful. Perhaps a small glass of ouzo stood beside it, turning cloudy as you added water.</p>
+      <p>It is a delicacy — a perfect marriage of the sea’s wildness and the fire’s civilising touch.</p>
+      <p class="lead" style="margin-top:16px; color:var(--aegean); font-size:21px;">But have you ever asked how it gets that way?</p>
+    </div>
+  </div>
+  <div class="pno"><b>03</b> · Prologue</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 4. THE SECRET ============ -->
+<section class="page dark dense" style="background:var(--aegean);">
+  <div class="meander" style="top:40px"></div>
+  <svg width="1280" height="720" style="position:absolute;inset:0" viewBox="0 0 1280 720">
+    <use href="#rock" x="820" y="470" width="380" height="170" opacity=".9"/>
+    <g style="color:#C96A55" fill="#C96A55" transform="rotate(-24 1000 330)"><use href="#octo" x="940" y="240" width="110" height="200"/></g>
+    <g fill="none" stroke="#F2C766" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M900 470 l-30 -20"/><path d="M910 450 l-36 -6"/><path d="M1120 470 l30 -20"/><path d="M1110 450 l36 -6"/></g>
+  </svg>
+  <div style="position:absolute; inset:0; padding:92px 80px 70px; max-width:780px;">
+    <div class="eyebrow">II · The fisherman’s secret</div>
+    <h2 style="margin-top:14px; font-size:48px;">Before it is grilled, <em>it must be beaten</em></h2>
+    <div class="rule"></div>
+    <p>If you ask an old fisherman, he will tell you a secret that sounds like a myth. Before the octopus is grilled, before it is even cooked, it must be beaten. The traditional method is to thrash it against a rock — again and again.</p>
+    <p>This brutal, percussive act is not one of anger; it is one of culinary wisdom. The violence is what breaks down the tough, rubbery muscle fibres. <b style="color:var(--gold)">The hardship is precisely what makes the octopus tender.</b> Without the beating, it would be inedible.</p>
+    <div style="margin-top:22px; border:1px solid rgba(217,164,65,.45); border-radius:16px; padding:20px 24px; max-width:660px;">
+      <div class="eyebrow" style="font-size:11px;">A Greek saying</div>
+      <div style="font-family:var(--serif); font-size:24px; color:#fff; margin-top:8px;">Το χταπόδι, όσο το δέρνεις, τόσο μαλακώνει.</div>
+      <p class="quote" style="font-size:18px; color:var(--gold); margin-top:6px;">“The more you beat the octopus, the softer it becomes.”</p>
+    </div>
+  </div>
+  <div class="pno"><b>04</b> · The secret</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 5. THE LESSON ============ -->
+<section class="page dark dense" style="background:var(--deep);">
+  <div class="meander" style="top:40px; opacity:.6"></div>
+  <svg viewBox="0 0 220 120" width="330" height="180" style="position:absolute; right:70px; bottom:70px; opacity:.25"><use href="#plate"/></svg>
+  <div style="position:absolute; inset:0; padding:96px 80px 70px; max-width:1060px;">
+    <div class="eyebrow">III · The lesson</div>
+    <p class="quote" style="font-size:32px; line-height:1.38; color:#fff; margin-top:22px;">The challenges, the heartbreaks and the difficulties we try so desperately to avoid are often the necessary ingredients for a deeper, more compassionate, <span style="color:var(--gold)">more tender spirit.</span></p>
+    <div class="rule"></div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:50px; max-width:960px;">
+      <p>This is the Lesson of the Grilled Octopus, and it is one of the most profound and paradoxical truths about the human condition. It is a visceral, culinary metaphor for <b style="color:var(--gold)">resilience</b>.</p>
+      <p>It doesn’t deny that hardship hurts. The octopus is, after all, beaten. But it insists that pain is not the end of the story. What happens <i>after</i> the beating — how we let it change us — is where the meaning lies.</p>
+    </div>
+  </div>
+  <div class="pno"><b>05</b> · The lesson</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 6. FROM SEA TO TABLE ============ -->
+<section class="page dense" style="background:#fff;">
+  <div class="meander blue" style="top:0"></div>
+  <div style="padding:52px 72px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:40px;">
+      <div><div class="eyebrow">IV · A Greek island tradition</div><h2 style="margin-top:12px;">From sea <em>to table</em></h2></div>
+      <p style="max-width:500px; color:var(--muted);">The journey of a grilled octopus on a Greek island reads almost like a life story — and every stage has something to teach.</p>
+    </div>
+    <div style="position:relative; margin-top:40px;">
+      <div style="position:absolute; left:6%; right:6%; top:32px; height:2px; background:linear-gradient(90deg,var(--sea),var(--terra),var(--gold));"></div>
+      <div class="mini" style="display:grid; grid-template-columns:repeat(6,1fr); gap:18px; position:relative;">
+        <div class="step"><div class="c" style="background:var(--sea)">1</div><h3 style="margin-top:14px;">The catch</h3><p>Taken from the wild sea by a small-boat fisherman.</p></div>
+        <div class="step"><div class="c" style="background:#5A7A8C">2</div><h3 style="margin-top:14px;">The beating</h3><p>Thrashed against the rocks, again and again, to break the tough fibres.</p></div>
+        <div class="step"><div class="c" style="background:#8C6A6A">3</div><h3 style="margin-top:14px;">The washing</h3><p>Rinsed and rubbed in seawater until it softens and curls.</p></div>
+        <div class="step"><div class="c" style="background:var(--terra)">4</div><h3 style="margin-top:14px;">The sun</h3><p>Hung on a line to dry in the heat and the sea breeze.</p></div>
+        <div class="step"><div class="c" style="background:#D9773E">5</div><h3 style="margin-top:14px;">The fire</h3><p>Grilled over charcoal — <i>sta kárvouna</i> — until charred and smoky.</p></div>
+        <div class="step"><div class="c" style="background:var(--gold)">6</div><h3 style="margin-top:14px;">The table</h3><p>Dressed with olive oil, lemon and oregano. Shared.</p></div>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:40px;">
+      <div class="tip" style="display:flex; gap:16px; align-items:center;"><div style="font-family:var(--serif); font-size:30px; color:var(--terra); line-height:1;">✦</div><p style="font-size:14px;"><b>The parallel:</b> wildness, hardship, cleansing, time, fire — and finally, something tender enough to be shared with others.</p></div>
+      <div class="tip" style="display:flex; gap:16px; align-items:center;"><div style="font-family:var(--serif); font-size:30px; color:var(--terra); line-height:1;">✦</div><p style="font-size:14px;"><b>Good to know:</b> many modern kitchens now tenderise octopus by freezing it. But on the islands, the old fishermen still swear by the rock.</p></div>
+    </div>
+  </div>
+  <div class="pno"><b>06</b> · From sea to table</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 7. WHY IT MATTERS ============ -->
+<section class="page dense" style="background:#fff;">
+  <div class="split" style="grid-template-columns:1fr 470px;">
+    <div style="padding:58px 60px 60px 72px;">
+      <div class="eyebrow">V · Why it matters</div>
+      <h2 style="margin-top:14px;">Our instinct is <em>to harden</em></h2>
+      <div class="rule"></div>
+      <p>This lesson runs counter to our deepest instincts. Our natural response to hardship is to harden ourselves against it.</p>
+      <p>We build emotional calluses, create defensive armour, and become cynical or brittle to protect ourselves from future pain. We see our scars, our failures and our grief as signs of damage — as evidence of our brokenness.</p>
+      <p>We believe that an easy, untested life is the ideal, and that suffering is something to be overcome and then forgotten as quickly as possible. So we seal painful chapters away and never speak of them again.</p>
+      <div style="margin-top:20px; padding:18px 24px; border-left:4px solid var(--terra); background:var(--lime); border-radius:0 12px 12px 0;">
+        <p class="quote" style="font-size:20px; line-height:1.4; color:var(--aegean);">Armour protects us from pain — but it also keeps out love, connection and growth.</p>
+      </div>
+    </div>
+    <div style="background:var(--sand); padding:58px 48px; display:flex; flex-direction:column; justify-content:center;">
+      <div class="tag" style="align-self:flex-start; background:#fff;">Sound familiar?</div>
+      <p style="margin-top:14px; color:var(--muted); font-size:13.5px;">Tick the signs of a hardship that has made you “tough”:</p>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">A painful chapter you never talk about</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Avoiding risks you once loved taking</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Cynicism towards others’ optimism</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Quiet, lingering shame</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Keeping people at an emotional distance</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Seeing your past as a “black mark”</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>07</b> · Why it matters</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 8. TOUGH OR TENDER ============ -->
+<section class="page dense">
+  <div style="padding:56px 72px;">
+    <div class="eyebrow">VI · Two responses to hardship</div>
+    <h2 style="margin-top:12px;">Tough <em>or tender?</em></h2>
+    <p style="margin-top:12px; max-width:940px; color:var(--muted);">The same blow can produce two very different people. The octopus offers a different, more transformative perspective: our “beatings” do not have to make us tough and rubbery.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:26px;">
+      <div style="background:#EEF1F3; border-radius:20px; padding:28px 32px;">
+        <div style="font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); font-weight:600;">Tough · rubbery · brittle</div>
+        <div style="display:flex; flex-direction:column; gap:12px; margin-top:18px;">
+          <p style="color:var(--muted);">◦ &nbsp;Builds walls and emotional calluses</p>
+          <p style="color:var(--muted);">◦ &nbsp;Becomes cynical about others’ hopes</p>
+          <p style="color:var(--muted);">◦ &nbsp;Hides the scar in shame</p>
+          <p style="color:var(--muted);">◦ &nbsp;Rigid, defensive strength</p>
+          <p style="color:var(--muted);">◦ &nbsp;Warns others away from risk</p>
+          <p style="color:var(--muted);">◦ &nbsp;Keeps the pain private and bitter</p>
+        </div>
+        <p class="quote" style="font-size:19px; color:var(--muted); margin-top:20px;">Survives the beating — but stays hard.</p>
+      </div>
+      <div class="dark" style="background:var(--aegean); border-radius:20px; padding:28px 32px;">
+        <div style="font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); font-weight:600;">Tender · flexible · compassionate</div>
+        <div style="display:flex; flex-direction:column; gap:12px; margin-top:18px;">
+          <p>◦ &nbsp;Opens up a new capacity for empathy</p>
+          <p>◦ &nbsp;Understands the fragility of others</p>
+          <p>◦ &nbsp;Finds meaning in the wound</p>
+          <p>◦ &nbsp;Quiet, flexible, compassionate strength</p>
+          <p>◦ &nbsp;Encourages others through their own trials</p>
+          <p>◦ &nbsp;Shares the story to help someone else</p>
+        </div>
+        <p class="quote" style="font-size:19px; color:var(--gold); margin-top:20px;">Is transformed by the beating — and becomes tender.</p>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>08</b> · Tough or tender?</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 9. WHAT THE BEATING BREAKS ============ -->
+<section class="page dark dense" style="background:linear-gradient(135deg,#0B3C5D,#1C6E8C);">
+  <div style="position:relative; padding:62px 72px;">
+    <div class="eyebrow">VII · The tenderising of the soul</div>
+    <h2 style="margin-top:14px; font-size:48px; max-width:1060px;">What the beating breaks — <em>and what it creates</em></h2>
+    <div class="rule"></div>
+    <p style="max-width:1000px; font-size:15px;">Our struggles with loss, failure, disappointment and pain can, if we allow them, be the very process that tenderises our soul.</p>
+    <div style="display:grid; grid-template-columns:1fr 80px 1fr; gap:20px; align-items:center; margin-top:28px;">
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="eyebrow" style="font-size:11px; color:rgba(255,255,255,.7);">Breaks down</div>
+        <div style="background:rgba(255,255,255,.08); border-radius:14px; padding:16px 20px;"><h3 style="font-size:19px;">The rigid ego</h3><p style="font-size:13px; margin-top:4px;">The need to look strong, successful and in control.</p></div>
+        <div style="background:rgba(255,255,255,.08); border-radius:14px; padding:16px 20px;"><h3 style="font-size:19px;">False certainties</h3><p style="font-size:13px; margin-top:4px;">“Hard work always guarantees success.” “It won’t happen to me.”</p></div>
+        <div style="background:rgba(255,255,255,.08); border-radius:14px; padding:16px 20px;"><h3 style="font-size:19px;">Youthful arrogance</h3><p style="font-size:13px; margin-top:4px;">The quiet belief that we are somehow above struggle.</p></div>
+      </div>
+      <div style="text-align:center; font-family:var(--serif); font-size:46px; color:var(--gold);">→</div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="eyebrow" style="font-size:11px;">Creates</div>
+        <div style="background:var(--gold); border-radius:14px; padding:16px 20px;"><h3 style="font-size:19px; color:var(--deep);">Empathy</h3><p style="font-size:13px; margin-top:4px; color:var(--deep);">A new capacity to feel what others are going through.</p></div>
+        <div style="background:var(--gold); border-radius:14px; padding:16px 20px;"><h3 style="font-size:19px; color:var(--deep);">Understanding</h3><p style="font-size:13px; margin-top:4px; color:var(--deep);">A profound sense of the fragility of others.</p></div>
+        <div style="background:var(--gold); border-radius:14px; padding:16px 20px;"><h3 style="font-size:19px; color:var(--deep);">Quiet strength</h3><p style="font-size:13px; margin-top:4px; color:var(--deep);">Flexible and compassionate — not rigid and defensive.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>09</b> · What the beating breaks</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 10. INVITATION ============ -->
+<section class="page dense">
+  <div class="split" style="grid-template-columns:1fr 480px;">
+    <div style="padding:60px 56px 60px 72px;">
+      <div class="eyebrow">VIII · An invitation, not a demand</div>
+      <h2 style="margin-top:14px;">Not seeking suffering — <em>reframing it</em></h2>
+      <div class="rule"></div>
+      <p>This is <b>not</b> a call to seek out suffering. It is an invitation to reframe the suffering that life inevitably brings.</p>
+      <p>It is a way to find meaning in our wounds — to see them not as defects, but as the source of our deepest humanity.</p>
+      <p>It’s the understanding that the most compassionate people are rarely those who have had easy lives. They are the ones who have been “beaten against the rocks” — and have <b>chosen</b> to become tender, not tough.</p>
+      <p class="quote" style="font-size:21px; color:var(--aegean); margin-top:14px;">Think of the kindest person you know. Chances are, they have known real pain.</p>
+    </div>
+    <div style="background:var(--lime); padding:56px 46px; display:flex; flex-direction:column; justify-content:center; gap:16px;">
+      <div class="eyebrow">Before you begin</div>
+      <p>Part Two invites you to revisit a hardship. Go gently:</p>
+      <div class="chk"><span>1</span><p>Start with a <b>past</b> hardship you have already survived — not one that is still raw.</p></div>
+      <div class="chk"><span>2</span><p>Go at your own pace. You can stop at any time.</p></div>
+      <div class="chk"><span>3</span><p>Have a friend, partner or journal to turn to afterwards.</p></div>
+      <div class="tip" style="margin-top:6px;"><p><b>Please remember:</b> if a past experience still feels overwhelming, or involves trauma, it is wise and brave to explore it with the support of a counsellor or therapist.</p></div>
+    </div>
+  </div>
+  <div class="pno"><b>10</b> · An invitation</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 11. MINDSET SHIFT ============ -->
+<section class="page dense" style="background:#fff;">
+  <div class="meander blue" style="top:0"></div>
+  <div style="padding:56px 72px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:40px;">
+      <div><div class="eyebrow">IX · The mindset shift</div><h2 style="margin-top:12px;">From scar to <em>source of strength</em></h2></div>
+      <p style="max-width:330px; color:var(--muted);">Five reframes that turn the lead of hardship into the gold of wisdom.</p>
+    </div>
+    <div style="margin-top:28px; display:grid; grid-template-columns:290px 40px 330px 1fr; row-gap:10px; column-gap:14px; align-items:stretch;">
+      <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); font-weight:600; padding-left:20px;">Instead of…</div><div></div>
+      <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--terra); font-weight:600; padding-left:20px;">The octopus way…</div>
+      <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); font-weight:600;">Why it works</div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>“Why did I fail?”</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">“What did this create in me?”</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">Moves you from blame to growth.</p></div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>A permanent black mark</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">A chapter that shaped me</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">Your story gains meaning instead of shame.</p></div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>Sealed off and hidden</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">Faced with presence</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">Hidden pain keeps its power; faced pain loosens its grip.</p></div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>A cautionary tale</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">A story of survival</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">Others need hope, not warnings.</p></div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>Strength as armour</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">Strength as tenderness</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">Flexible strength bends without breaking.</p></div>
+    </div>
+  </div>
+  <div class="pno"><b>11</b> · Mindset</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 12. MICHAEL ============ -->
+<section class="page dense">
+  <div class="split" style="grid-template-columns:450px 1fr;">
+    <div class="dark" style="background:var(--terra); padding:64px 52px; position:relative;">
+      <div class="eyebrow" style="color:#FBE3C4;">Part two · Practise</div>
+      <h2 style="margin-top:14px; font-size:46px;">Bringing <em style="color:#FBE3C4">the lesson</em> home</h2>
+      <div class="rule" style="background:#FBE3C4"></div>
+      <p style="color:#fff;">This is not an intellectual exercise; it is a deep, emotional practice of <b>alchemy</b>. It is about taking the lead of your past hardships and learning to spin it into the gold of wisdom and compassion.</p>
+      <svg viewBox="0 0 220 120" width="220" height="120" style="position:absolute; left:52px; bottom:50px; opacity:.45"><use href="#plate"/></svg>
+    </div>
+    <div style="padding:58px 72px 60px 64px;">
+      <div class="tag">X · Case study · The “Before”</div>
+      <h2 style="margin-top:16px;">Meet <em>Michael</em></h2>
+      <div class="rule"></div>
+      <p>Michael went through a very difficult business failure five years ago. He lost his company, his savings, and a great deal of his self-worth. He has since rebuilt his career and is successful by all external measures — but the experience left him hardened.</p>
+      <p>He is cautious, risk-averse, and carries a deep, unspoken shame. He never talks about the failure. In his mind, it is a permanent black mark, a chapter to be sealed off and hidden. When he sees younger, more optimistic entrepreneurs, he feels a cynical urge to warn them of all the ways they will fail. <b>The hardship made him tough and brittle.</b></p>
+      <p>During a holiday on a Greek island, Michael is captivated by the octopus story a local restaurant owner tells him. The idea that the beating is what creates the tenderness resonates with a painful corner of his soul.</p>
+      <p style="color:var(--sea)"><b>He decides to apply this lesson to the great “beating” of his own life: his business failure.</b></p>
+    </div>
+  </div>
+  <div class="pno" style="color:rgba(255,255,255,.7)"><b style="color:#fff">12</b> · Michael’s story</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 13. STEP 1 ============ -->
+<section class="page dense" style="background:#fff;">
+  <div class="split" style="grid-template-columns:1fr 450px;">
+    <div style="padding:58px 56px 60px 72px;">
+      <div style="display:flex; align-items:baseline; gap:16px;"><div class="num" style="color:var(--terra); font-size:72px;">1</div><div class="eyebrow">XI · The octopus experiment</div></div>
+      <h2 style="margin-top:8px;">Taking the hardship <em>off the shelf</em></h2>
+      <div class="rule"></div>
+      <p>Back home, Michael undertakes a terrifying act. He digs out the old box from his garage containing the remnants of his failed company — old business plans, photos, a branded coffee mug. For years, this box has radiated a toxic shame.</p>
+      <p>He sits with it, allowing the painful feelings to surface <b>without judgement</b>. He is not trying to fix or forget; he is simply being present with the “beating.”</p>
+      <p>This is the moment the octopus is laid on the rock. It feels like the opposite of healing — and yet it is where healing begins. What we refuse to look at keeps its grip on us; what we sit with, slowly, begins to soften.</p>
+    </div>
+    <div style="background:var(--lime); padding:56px 44px; display:flex; flex-direction:column; justify-content:center; gap:14px;">
+      <div class="eyebrow">Find your “box”</div>
+      <p style="font-size:13.5px; color:var(--muted);">Your hardship may have its own box: an object, a place, a photo or a memory you avoid.</p>
+      <div class="chk"><span>1</span><p>Choose a quiet time and a safe place.</p></div>
+      <div class="chk"><span>2</span><p>Open the box — or simply let the memory come.</p></div>
+      <div class="chk"><span>3</span><p>Name the feelings: shame, grief, anger, fear. Don’t argue with them.</p></div>
+      <div class="chk"><span>4</span><p>Breathe. Stay for ten minutes. Then close it gently.</p></div>
+      <div class="tip" style="margin-top:6px;"><p><b>Remember:</b> you are not reliving it. You are looking at it from the shore — as the person who survived.</p></div>
+    </div>
+  </div>
+  <div class="pno"><b>13</b> · Step one</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 14. STEP 2 QUESTIONS ============ -->
+<section class="page dense">
+  <div style="padding:48px 72px;">
+    <div style="display:flex; align-items:baseline; gap:16px;"><div class="num" style="color:var(--terra); font-size:60px;">2</div><div class="eyebrow">XII · The alchemical questioning</div></div>
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:40px; margin-top:2px;">
+      <h2 style="font-size:36px;">The four <em>octopus questions</em></h2>
+      <p style="max-width:560px; color:var(--muted);">Instead of asking “Why did I fail?” or “Whose fault was it?”, Michael opens his journal and asks four new questions. Here are his answers — with space for yours.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:22px;">
+      <div class="q" style="background:var(--lime);">
+        <div class="ask">1 · How did this break down my arrogance? What false certainties did it shatter?</div>
+        <div class="ans"><b>Michael:</b> “I used to believe that hard work always guaranteed success.”</div>
+        <div class="blank" style="margin-top:6px;"></div><div class="blank"></div><div class="blank"></div>
+      </div>
+      <div class="q" style="background:var(--lime);">
+        <div class="ask">2 · What tough fibres in my character were broken?</div>
+        <div class="ans"><b>Michael:</b> “My need for control and my fear of vulnerability were relentlessly battered.”</div>
+        <div class="blank" style="margin-top:6px;"></div><div class="blank"></div><div class="blank"></div>
+      </div>
+      <div class="q dark" style="background:var(--aegean);">
+        <div class="ask" style="color:#fff;">3 · What tenderness was created in the process? <span style="font-size:13px; color:var(--gold);">(the hardest question)</span></div>
+        <div class="ans" style="color:rgba(255,255,255,.9);"><b style="color:var(--gold);">Michael:</b> “I became more empathetic to other people’s struggles. I learned what it’s like to ask for help. I learned that my self-worth is not my net worth.”</div>
+        <div style="border-bottom:1px dashed rgba(255,255,255,.4); height:26px; margin-top:4px;"></div><div style="border-bottom:1px dashed rgba(255,255,255,.4); height:26px;"></div>
+      </div>
+      <div class="q" style="background:var(--lime);">
+        <div class="ask">4 · What strength did I gain — not in spite of this, but because of it?</div>
+        <div class="ans"><b>Michael:</b> “My resilience — my ability to get back up. I would never have known I had it without the fall.”</div>
+        <div class="blank" style="margin-top:6px;"></div><div class="blank"></div><div class="blank"></div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>14</b> · Step two</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 15. STEP 3 SHARING ============ -->
+<section class="page dense" style="background:#fff;">
+  <div style="padding:52px 72px;">
+    <div style="display:flex; align-items:baseline; gap:16px;"><div class="num" style="color:var(--terra); font-size:64px;">3</div><div class="eyebrow">XIII · Sharing the tenderised self</div></div>
+    <div style="display:grid; grid-template-columns:420px 1fr; gap:48px; margin-top:4px;">
+      <div>
+        <h2 style="font-size:38px;">Using your scar <em>to soothe a wound</em></h2>
+        <div class="rule"></div>
+        <p>The final step is to bring this new perspective out into the world. A junior colleague at his new company comes to Michael, distraught over a project that is failing.</p>
+        <p>The “old Michael” would have given brisk, practical advice, keeping an emotional distance. The “tenderised Michael” does something different.</p>
+        <p>He shares his story — not as a cautionary tale, but as a story of survival and learning. He offers not just advice, but <b>empathy</b>. He uses his own scar to soothe someone else’s wound.</p>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+        <div style="background:#EEF1F3; border-radius:18px; padding:24px;">
+          <div style="font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); font-weight:600;">The old Michael · tough</div>
+          <p class="quote" style="font-size:18px; color:var(--muted); margin-top:16px; line-height:1.5;">“Right. Here’s what you need to do: cut scope, escalate the risks, and update the timeline by Friday.”</p>
+          <p style="font-size:13px; color:var(--muted); margin-top:16px;">Practical. Distant. The colleague leaves with a to-do list — and still feels alone.</p>
+        </div>
+        <div style="background:var(--lime); border-radius:18px; padding:24px; box-shadow:0 0 0 2px var(--gold);">
+          <div style="font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--terra); font-weight:600;">The tenderised Michael</div>
+          <p class="quote" style="font-size:18px; color:var(--aegean); margin-top:16px; line-height:1.5;">“Let’s get a coffee. This sounds really tough. You know, this reminds me of a time about five years ago when I lost everything. Let me tell you about it.”</p>
+          <p style="font-size:13px; margin-top:16px;">Warm. Human. The colleague leaves with perspective, hope — and a mentor.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>15</b> · Step three</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 16. OUTCOME ============ -->
+<section class="page dark dense" style="background:var(--deep);">
+  <div class="meander" style="top:40px; opacity:.5"></div>
+  <div style="padding:84px 72px 60px; position:relative;">
+    <div class="eyebrow">XIV · The outcome</div>
+    <h2 style="margin-top:14px; font-size:44px; max-width:1100px;">He didn’t just survive the beating — <em>he became tender</em></h2>
+    <p style="margin-top:16px; max-width:1060px;">Michael’s relationship with his own past is completely transformed. By reframing his greatest hardship, he unlocked his greatest strength.</p>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:26px;">
+      <div style="border-top:2px solid var(--gold); padding-top:16px;"><h3 style="font-size:19px">Shame → wisdom</h3><p style="font-size:13.5px; margin-top:8px">The shame has been replaced by a quiet wisdom.</p></div>
+      <div style="border-top:2px solid var(--gold); padding-top:16px;"><h3 style="font-size:19px">Bitterness → connection</h3><p style="font-size:13.5px; margin-top:8px">The failure is now a source of connection and compassion.</p></div>
+      <div style="border-top:2px solid var(--gold); padding-top:16px;"><h3 style="font-size:19px">A better mentor</h3><p style="font-size:13.5px; margin-top:8px">Younger colleagues find in him support, not cynicism.</p></div>
+      <div style="border-top:2px solid var(--gold); padding-top:16px;"><h3 style="font-size:19px">A kinder leader</h3><p style="font-size:13.5px; margin-top:8px">He leads with empathy — because he knows what it is to fall.</p></div>
+    </div>
+    <p class="quote" style="font-size:22px; line-height:1.45; margin-top:32px; max-width:1100px; color:#fff;">He learned that he didn’t just survive the beating; he was transformed by it. <span style="color:var(--gold)">He had become tender.</span></p>
+  </div>
+  <div class="pno"><b>16</b> · The outcome</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 17. TEN PRACTICES ============ -->
+<section class="page dense" style="background:#fff;">
+  <div style="padding:52px 72px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:40px;">
+      <div><div class="eyebrow">XV · Beyond Michael’s story</div><h2 style="margin-top:12px;">Ten everyday ways to <em>choose tenderness</em></h2></div>
+      <p style="max-width:380px; color:var(--muted);">Gentle practices for turning old wounds — and new ones — into compassion.</p>
+    </div>
+    <div class="mini" style="display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:28px;">
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">01</div><h3 style="margin-top:6px">Ask the right question</h3><p>When things go wrong, ask “What is this creating in me?” instead of “Why me?”</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">02</div><h3 style="margin-top:6px">Write the other story</h3><p>Rewrite a painful memory as a story of survival, not failure.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">03</div><h3 style="margin-top:6px">Lead with “me too”</h3><p>When someone is struggling, share a similar moment before offering advice.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">04</div><h3 style="margin-top:6px">Mentor someone</h3><p>Offer your hard-won lessons to someone a few steps behind you.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">05</div><h3 style="margin-top:6px">Ask for help</h3><p>Practise the vulnerability the octopus teaches. Let someone support you.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">06</div><h3 style="margin-top:6px">Notice cynicism</h3><p>When you feel the urge to warn or dismiss, pause — and encourage instead.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">07</div><h3 style="margin-top:6px">Honour your scars</h3><p>Keep one object from a hard time — not as a wound, but as a medal.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">08</div><h3 style="margin-top:6px">Gentle self-talk</h3><p>Speak to your past self as you would to a friend who had a hard year.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">09</div><h3 style="margin-top:6px">Look for tender people</h3><p>Notice the kind people around you — and ask what shaped them.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">10</div><h3 style="margin-top:6px">Cook the octopus</h3><p>Grill one with olive oil and lemon — and tell its story at the table.</p></div>
+    </div>
+  </div>
+  <div class="pno"><b>17</b> · Everyday practices</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 18. 7-DAY PLAN ============ -->
+<section class="page" style="background:#fff;">
+  <div class="pad" style="padding-top:56px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+      <div><div class="eyebrow">XVI · Your turn</div><h2 style="margin-top:14px;">A 7-day <em>octopus</em> starter plan</h2></div>
+      <p style="max-width:400px; font-size:14px; color:var(--muted); text-align:right;">A gentle week of reflection. Go at your own pace — skipping or repeating a day is fine.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:14px; margin-top:38px;">
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 1</div><h3 style="font-size:19px; margin-top:10px;">Choose</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Pick one past hardship you have survived — not one still raw.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 2</div><h3 style="font-size:19px; margin-top:10px;">Sit with it</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Ten minutes with the memory or its “box.” Name the feelings.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 3</div><h3 style="font-size:19px; margin-top:10px;">Questions 1 &amp; 2</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">What certainties did it shatter? What tough fibres broke?</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div class="dark" style="background:var(--aegean); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--gold); font-weight:700;">DAY 4</div><h3 style="font-size:19px; margin-top:10px;">Question 3</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">What tenderness was created? Take your time with this one.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 5</div><h3 style="font-size:19px; margin-top:10px;">Question 4</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">What strength did you gain because of it?</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 6</div><h3 style="font-size:19px; margin-top:10px;">Rewrite</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Write the experience as a short story of survival and learning.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 7</div><h3 style="font-size:19px; margin-top:10px;">Share</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">When someone is struggling, offer your story — with empathy.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+    </div>
+  </div>
+  <div class="pno"><b>18</b> · 7-day plan</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 19. POCKET GREEK + JOURNAL ============ -->
+<section class="page">
+  <div class="split" style="grid-template-columns:1fr 1fr;">
+    <div style="padding:56px 52px 60px 72px;">
+      <div class="eyebrow">Pocket Greek</div>
+      <h2 style="margin-top:12px; font-size:40px;">Words for <em>a tender heart</em></h2>
+      <div style="margin-top:22px; display:flex; flex-direction:column; gap:10px;">
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Chtapódi</h3><span class="gr" style="color:var(--sea); font-size:17px">χταπόδι</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">Octopus.</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Sta kárvouna</h3><span class="gr" style="color:var(--sea); font-size:17px">στα κάρβουνα</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">“On the charcoal” — grilled over the coals.</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Tryferós</h3><span class="gr" style="color:var(--sea); font-size:17px">τρυφερός</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">Tender — of food, and of a person’s heart.</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Pligí</h3><span class="gr" style="color:var(--sea); font-size:17px">πληγή</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">A wound.</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Ensynaísthisi</h3><span class="gr" style="color:var(--sea); font-size:17px">ενσυναίσθηση</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">Empathy — literally “feeling-with.”</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Anthektikótita</h3><span class="gr" style="color:var(--sea); font-size:17px">ανθεκτικότητα</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">Resilience — the strength to endure and recover.</p></div>
+      </div>
+    </div>
+    <div style="background:var(--sand); padding:56px 64px;">
+      <div class="eyebrow">Reflect</div>
+      <h2 style="margin-top:12px; font-size:40px;">Questions for <em>your journal</em></h2>
+      <div style="margin-top:22px; display:flex; flex-direction:column; gap:16px;">
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">1. Which hardship have I kept “on the shelf”?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">2. Did it make me tougher — or more tender?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">3. What do I understand now that I couldn’t before?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">4. Who could benefit from hearing my story?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">5. Who is the most tender person I know — and what shaped them?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">6. What would I say to my past self, in the hardest moment?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>19</b> · Pocket Greek</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 20. BACK COVER ============ -->
+<section class="page dark" style="background:linear-gradient(180deg,#082A42,#0B3C5D);">
+  <svg width="1280" height="720" style="position:absolute;inset:0" viewBox="0 0 1280 720">
+    <use href="#plate" x="540" y="560" width="200" height="110"/>
+  </svg>
+  <div class="meander" style="top:40px; left:60px; right:60px; width:auto;"></div>
+  <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; text-align:center; padding-top:100px;">
+    <div class="eyebrow">Remember</div>
+    <p class="quote" style="font-size:40px; line-height:1.3; color:#fff; margin-top:24px; max-width:1060px;">Life will beat you against the rocks.<br>You get to choose to become <span style="color:var(--gold)">tender, not tough.</span></p>
+    <div style="font-family:var(--serif); font-size:22px; color:var(--gold); margin-top:20px; font-style:italic;">Το χταπόδι, όσο το δέρνεις, τόσο μαλακώνει.</div>
+    <p style="margin-top:28px; font-size:13px; letter-spacing:.3em; text-transform:uppercase; color:rgba(255,255,255,.75)">Discover more Greek life lessons at</p>
+    <p style="font-family:var(--serif); font-size:28px; color:#fff; margin-top:8px;">www.GoGreekForADay.com</p>
+  </div>
+  <div class="site">www.GoGreekForADay.com</div>
+</section>
+
+</body>
+</html>
