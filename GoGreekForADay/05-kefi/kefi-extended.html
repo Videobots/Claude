@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cultivate Kefi (Extended Edition) — Go Greek For A Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,500;0,700;1,300;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="../shared/extended.css">
+<style>
+  .pl-row{ display:grid; grid-template-columns:28px 1fr 96px; gap:12px; align-items:center; padding:9px 0; border-bottom:1px solid rgba(255,255,255,.14); }
+  .pl-row .n{ font-family:var(--serif); color:var(--gold); font-size:18px; }
+  .pl-row .line{ border-bottom:1px dashed rgba(255,255,255,.35); height:18px; }
+  .pl-row .tg{ font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.6); }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- dancer: viewBox 0 0 40 90, arms raised to the sides -->
+    <symbol id="dancer" viewBox="0 0 40 90">
+      <circle cx="20" cy="10" r="8"/>
+      <path d="M12 22 H28 L30 54 H10 Z"/>
+      <path d="M12 24 L0 6 M28 24 L40 6" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M14 54 L8 88 M26 54 L34 86" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <!-- bouzouki: viewBox 0 0 260 90 -->
+    <symbol id="bouzouki" viewBox="0 0 260 90">
+      <ellipse cx="60" cy="45" rx="56" ry="40" fill="#B98A57"/>
+      <ellipse cx="60" cy="45" rx="56" ry="40" fill="none" stroke="#8A5A2E" stroke-width="3"/>
+      <g stroke="#8A5A2E" stroke-width="1.5" opacity=".6"><path d="M20 20 Q60 45 20 70"/><path d="M40 10 Q70 45 40 80"/></g>
+      <circle cx="78" cy="45" r="11" fill="#3B2A1E"/>
+      <rect x="104" y="38" width="130" height="14" rx="3" fill="#5A3D25"/>
+      <path d="M234 34 h22 l-4 22 h-18 z" fill="#5A3D25"/>
+      <g fill="#D9A441"><circle cx="240" cy="32" r="3"/><circle cx="250" cy="32" r="3"/><circle cx="240" cy="58" r="3"/><circle cx="250" cy="58" r="3"/></g>
+      <g stroke="#F7F3EA" stroke-width="1"><path d="M30 42 H252"/><path d="M30 46 H252"/><path d="M30 50 H252"/></g>
+      <rect x="28" y="38" width="6" height="16" fill="#3B2A1E"/>
+    </symbol>
+    <!-- string lights: viewBox 0 0 600 80 -->
+    <symbol id="lights" viewBox="0 0 600 80">
+      <path d="M0 10 Q300 90 600 10" fill="none" stroke="#D9A441" stroke-width="1.5" opacity=".7"/>
+      <g fill="#F6D27A"><circle cx="40" cy="22" r="6"/><circle cx="110" cy="38" r="6"/><circle cx="180" cy="48" r="6"/><circle cx="250" cy="53" r="6"/><circle cx="320" cy="54" r="6"/><circle cx="390" cy="50" r="6"/><circle cx="460" cy="41" r="6"/><circle cx="530" cy="28" r="6"/></g>
+      <g fill="#F6D27A" opacity=".2"><circle cx="110" cy="38" r="16"/><circle cx="250" cy="53" r="16"/><circle cx="390" cy="50" r="16"/><circle cx="530" cy="28" r="16"/></g>
+    </symbol>
+    <!-- petals scatter: viewBox 0 0 200 120 -->
+    <symbol id="petals" viewBox="0 0 200 120">
+      <g fill="#E0619A"><ellipse cx="20" cy="20" rx="7" ry="4" transform="rotate(30 20 20)"/><ellipse cx="70" cy="50" rx="7" ry="4" transform="rotate(-20 70 50)"/><ellipse cx="130" cy="18" rx="7" ry="4" transform="rotate(60 130 18)"/><ellipse cx="170" cy="70" rx="7" ry="4" transform="rotate(10 170 70)"/><ellipse cx="40" cy="96" rx="7" ry="4" transform="rotate(-40 40 96)"/><ellipse cx="110" cy="100" rx="7" ry="4" transform="rotate(50 110 100)"/></g>
+      <g fill="#C8553D"><ellipse cx="50" cy="30" rx="6" ry="3.5" transform="rotate(-10 50 30)"/><ellipse cx="100" cy="76" rx="6" ry="3.5" transform="rotate(40 100 76)"/><ellipse cx="150" cy="40" rx="6" ry="3.5" transform="rotate(-50 150 40)"/><ellipse cx="185" cy="105" rx="6" ry="3.5" transform="rotate(20 185 105)"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ 1. COVER ============ -->
+<section class="page dark" style="background:linear-gradient(180deg,#0E4A70 0%,#0B3C5D 55%,#082A42 100%);">
+  <svg width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0">
+    <defs><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F6D27A" stop-opacity=".9"/><stop offset="1" stop-color="#D9A441" stop-opacity="0"/></radialGradient></defs>
+    <use href="#lights" x="580" y="30" width="700" height="94"/>
+    <circle cx="940" cy="420" r="300" fill="url(#glow)" opacity=".3"/>
+    <ellipse cx="940" cy="600" rx="300" ry="40" fill="#06263C"/>
+    <g style="color:#F2C766" fill="#F2C766">
+      <use href="#dancer" x="700" y="440" width="56" height="126"/>
+      <use href="#dancer" x="760" y="430" width="56" height="126"/>
+      <use href="#dancer" x="820" y="424" width="56" height="126"/>
+      <use href="#dancer" x="880" y="420" width="56" height="126"/>
+      <use href="#dancer" x="940" y="420" width="56" height="126"/>
+      <use href="#dancer" x="1000" y="424" width="56" height="126"/>
+      <use href="#dancer" x="1060" y="430" width="56" height="126"/>
+      <use href="#dancer" x="1120" y="440" width="56" height="126"/>
+    </g>
+    <use href="#petals" x="760" y="250" width="360" height="200"/>
+    <use href="#bouzouki" x="1000" y="606" width="220" height="76"/>
+  </svg>
+  <div class="meander" style="top:28px; left:60px; right:60px; width:auto;"></div>
+  <div style="position:absolute; left:80px; top:110px; width:620px;">
+    <div class="eyebrow">Go Greek For A Day · Life Lesson Nº 5 · Extended Edition</div>
+    <h1 style="font-size:110px; margin-top:26px; letter-spacing:-.02em;">Ké<em>fi</em></h1>
+    <div style="font-family:var(--serif); font-size:30px; color:var(--gold); margin-top:8px; font-style:italic; font-weight:300;">κέφι · “the soul uncorked”</div>
+    <div class="rule" style="margin-top:30px"></div>
+    <p style="font-size:21px; font-family:var(--serif); font-weight:300; line-height:1.45; color:#fff; max-width:520px;">How to create the conditions for spontaneous joy — and bring the spirit of a Greek summer night into your everyday life.</p>
+  </div>
+  <div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 2. CONTENTS ============ -->
+<section class="page">
+  <div class="split" style="grid-template-columns:430px 1fr;">
+    <div class="dark" style="background:var(--aegean); padding:72px 56px; position:relative;">
+      <div class="eyebrow">Inside this guide</div>
+      <h2 style="margin-top:16px; font-size:50px;">Joy that <em>erupts</em></h2>
+      <div class="rule"></div>
+      <p style="font-size:15px;">Kefi is the wild, overflowing joy you may have glimpsed late one night in a Greek taverna. Part One explores what it is, where it lives, and why our carefully scheduled lives keep it away.</p>
+      <p style="font-size:15px;">Part Two follows one perfectionist host who learns to stop planning fun — and to start making room for it.</p>
+      <svg viewBox="0 0 260 90" width="200" height="70" style="position:absolute; left:56px; bottom:60px; opacity:.35"><use href="#bouzouki"/></svg>
+    </div>
+    <div style="padding:64px 76px 60px 64px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; column-gap:48px;">
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px;">Part one · Understand</div>
+          <div class="toc-row"><div class="n">I</div><div class="t">Late one night in a taverna</div><div class="pg">03</div></div>
+          <div class="toc-row"><div class="n">II</div><div class="t">The word: κέφι</div><div class="pg">04</div></div>
+          <div class="toc-row"><div class="n">III</div><div class="t">The soul uncorked</div><div class="pg">05</div></div>
+          <div class="toc-row"><div class="n">IV</div><div class="t">Where kefi erupts in Greece</div><div class="pg">06</div></div>
+          <div class="toc-row"><div class="n">V</div><div class="t">Why it matters</div><div class="pg">07</div></div>
+          <div class="toc-row"><div class="n">VI</div><div class="t">The spectator problem</div><div class="pg">08</div></div>
+          <div class="toc-row"><div class="n">VII</div><div class="t">The Greek alternative</div><div class="pg">09</div></div>
+          <div class="toc-row"><div class="n">VIII</div><div class="t">The joyful gardener</div><div class="pg">10</div></div>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px;">Part two · Practise</div>
+          <div class="toc-row"><div class="n">IX</div><div class="t">The mindset shift</div><div class="pg">11</div></div>
+          <div class="toc-row"><div class="n">X</div><div class="t">Chloe’s story</div><div class="pg">12</div></div>
+          <div class="toc-row"><div class="n">XI</div><div class="t">Change the soundtrack</div><div class="pg">13</div></div>
+          <div class="toc-row"><div class="n">XII</div><div class="t">Lower the stakes</div><div class="pg">14</div></div>
+          <div class="toc-row"><div class="n">XIII</div><div class="t">Lead with vulnerability</div><div class="pg">15</div></div>
+          <div class="toc-row"><div class="n">XIV</div><div class="t">The outcome</div><div class="pg">16</div></div>
+          <div class="toc-row"><div class="n">XV</div><div class="t">Ten everyday practices</div><div class="pg">17</div></div>
+          <div class="toc-row"><div class="n">XVI</div><div class="t">7-day plan · Greek · journal</div><div class="pg">18</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pno" style="color:rgba(255,255,255,.6)"><b style="color:var(--gold)">02</b> · Contents</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 3. PROLOGUE ============ -->
+<section class="page dense">
+  <div class="split" style="grid-template-columns:460px 1fr;">
+    <div style="position:relative;">
+      <svg viewBox="0 0 460 720" width="460" height="720" style="position:absolute;inset:0">
+        <rect width="460" height="720" fill="#0B3C5D"/>
+        <use href="#lights" x="-40" y="40" width="540" height="72"/>
+        <circle cx="230" cy="420" r="200" fill="#F2C766" opacity=".08"/>
+        <rect y="560" width="460" height="160" fill="#082A42"/>
+        <g style="color:#F7F3EA" fill="#F7F3EA">
+          <use href="#dancer" x="60" y="400" width="64" height="144"/>
+          <use href="#dancer" x="130" y="388" width="64" height="144"/>
+          <use href="#dancer" x="200" y="382" width="64" height="144"/>
+          <use href="#dancer" x="270" y="388" width="64" height="144"/>
+          <use href="#dancer" x="340" y="400" width="64" height="144"/>
+        </g>
+        <use href="#petals" x="90" y="230" width="300" height="180"/>
+        <use href="#bouzouki" x="120" y="580" width="240" height="84"/>
+      </svg>
+    </div>
+    <div style="padding:58px 76px 60px 64px;">
+      <div class="eyebrow">I · Prologue</div>
+      <h2 style="margin-top:14px;">Late one night <em>in a taverna</em></h2>
+      <div class="rule"></div>
+      <p>You were there. At that taverna, late in the evening. The meal was finished, the plates were cleared, but no one was leaving. The air was thick with the scent of oregano and sea salt.</p>
+      <p>And then, it started. A single, defiant note from a <b>bouzouki</b>, slicing through the gentle murmur of conversation. A man at a nearby table — a grandfather, perhaps — closed his eyes, nodded to the music, and slowly got to his feet. He began to dance, not for an audience, but for himself.</p>
+      <p>A moment later, his son joined him. Then a woman from another table. Soon, a swirling, imperfect circle of people — strangers, family, young, old — was dancing, clapping and laughing. The energy in the room shifted from pleasant to <b>electric</b>.</p>
+      <p>It wasn’t planned. It wasn’t a performance. It was a collective exhalation of pure, unadulterated joy.</p>
+      <p class="lead" style="margin-top:14px; color:var(--aegean); font-size:22px;">What you witnessed was <i>kefi</i>.</p>
+    </div>
+  </div>
+  <div class="pno" style="color:rgba(255,255,255,.6)"><b style="color:var(--gold)">03</b> · Prologue</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 4. THE WORD ============ -->
+<section class="page dark dense" style="background:var(--aegean);">
+  <div class="meander" style="top:40px"></div>
+  <div style="position:absolute; inset:0; padding:90px 80px 70px; display:grid; grid-template-columns:1fr 1fr; gap:70px;">
+    <div>
+      <div class="eyebrow">II · The word</div>
+      <div style="font-family:var(--serif); font-size:130px; color:#fff; font-weight:300; line-height:1; margin-top:22px;">κέφι</div>
+      <div style="margin-top:28px; font-size:13px; letter-spacing:.28em; text-transform:uppercase; color:var(--gold);">KEH-fee · noun</div>
+      <p style="margin-top:24px;">Kefi is another of those magnificent, untranslatable Greek words. We might try to define it as “high spirits,” “passion,” “fun” or “joy” — but none of these capture its wild, eruptive nature.</p>
+      <p>Kefi is not a gentle, smiling happiness. It is a powerful overflowing of the spirit: the moment when the weight of the world lifts and is replaced by an irrepressible urge to sing, to dance, to connect — to live fully and loudly in that single, glorious moment.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; justify-content:center; gap:16px;">
+      <div class="eyebrow" style="font-size:11px;">How Greeks use it</div>
+      <div style="border:1px solid rgba(217,164,65,.45); border-radius:16px; padding:18px 24px;">
+        <div style="font-family:var(--serif); font-size:24px; color:#fff;">Έχω κέφια!</div>
+        <p style="margin-top:4px;"><span style="color:var(--gold)">“I’m in high spirits!”</span> — said when the mood is rising and anything feels possible.</p>
+      </div>
+      <div style="border:1px solid rgba(217,164,65,.45); border-radius:16px; padding:18px 24px;">
+        <div style="font-family:var(--serif); font-size:24px; color:#fff;">Δεν έχω κέφι.</div>
+        <p style="margin-top:4px;"><span style="color:var(--gold)">“I’m not in the mood.”</span> — kefi is so central that its absence has its own phrase.</p>
+      </div>
+      <div style="border:1px solid rgba(217,164,65,.45); border-radius:16px; padding:18px 24px;">
+        <div style="font-family:var(--serif); font-size:24px; color:#fff;">Κεφάτος / κεφάτη</div>
+        <p style="margin-top:4px;"><span style="color:var(--gold)">“Full of kefi”</span> — a lively, cheerful person who lifts the room.</p>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>04</b> · The word</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 5. THE SOUL UNCORKED ============ -->
+<section class="page dense">
+  <div style="padding:56px 72px;">
+    <div style="display:grid; grid-template-columns:420px 1fr; gap:56px;">
+      <div>
+        <div class="eyebrow">III · What it is</div>
+        <h2 style="margin-top:14px;">The soul, <em>uncorked</em></h2>
+        <div class="rule"></div>
+        <p>Imagine shaking a bottle of sparkling wine and pulling the cork. That sudden, joyful rush — impossible to hold back, spilling over everyone nearby — is the closest image we have for kefi.</p>
+        <p>Happiness is a mood. Kefi is an <b>event</b>. Happiness can be quiet and private; kefi is loud, embodied and usually shared. You don’t think your way into kefi. It rises through the body: the foot that starts tapping, the hand that starts clapping, the voice that suddenly joins the chorus.</p>
+        <p class="quote" style="font-size:21px; color:var(--aegean); margin-top:14px;">It is the soul uncorked.</p>
+      </div>
+      <div class="mini" style="display:grid; grid-template-columns:1fr 1fr; gap:18px; align-content:start; margin-top:6px;">
+        <div class="card" style="padding:24px;"><div class="num" style="font-size:44px">01</div><h3 style="margin-top:8px">Eruptive</h3><p>It doesn’t trickle; it bursts. One moment the room is calm, the next it is on its feet.</p></div>
+        <div class="card" style="padding:24px;"><div class="num" style="font-size:44px">02</div><h3 style="margin-top:8px">Spontaneous</h3><p>It can’t be scheduled. It arrives when it wants to — usually when nobody is trying.</p></div>
+        <div class="card" style="padding:24px;"><div class="num" style="font-size:44px">03</div><h3 style="margin-top:8px">Participatory</h3><p>You can’t watch kefi from the sidelines. It only exists for those who join in.</p></div>
+        <div class="card" style="padding:24px;"><div class="num" style="font-size:44px">04</div><h3 style="margin-top:8px">Embodied</h3><p>It lives in movement, voice and touch — a reminder that we are not just thinking minds.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>05</b> · What it is</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 6. WHERE KEFI ERUPTS ============ -->
+<section class="page dense" style="background:#fff;">
+  <div class="meander blue" style="top:0"></div>
+  <div style="padding:52px 72px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:40px;">
+      <div><div class="eyebrow">IV · Kefi in Greece</div><h2 style="margin-top:12px;">Where kefi <em>erupts</em></h2></div>
+      <p style="max-width:500px; color:var(--muted);">Greek life is full of occasions built — consciously or not — to let kefi happen. Perhaps you stumbled into one of them on your holiday.</p>
+    </div>
+    <div class="mini" style="display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:30px;">
+      <div class="card" style="padding:0; overflow:hidden;">
+        <svg viewBox="0 0 240 120" width="100%" height="110" style="display:block"><rect width="240" height="120" fill="#0B3C5D"/><use href="#lights" x="-10" y="4" width="260" height="36"/><path d="M90 120 V70 L120 50 L150 70 V120 Z" fill="#F7F3EA"/><circle cx="120" cy="44" r="8" fill="#1C6E8C"/><g style="color:#F2C766" fill="#F2C766"><use href="#dancer" x="30" y="78" width="18" height="40"/><use href="#dancer" x="52" y="78" width="18" height="40"/><use href="#dancer" x="170" y="78" width="18" height="40"/><use href="#dancer" x="192" y="78" width="18" height="40"/></g></svg>
+        <div style="padding:16px 18px 20px;"><h3>The panigýri</h3><p>A village festival for a saint’s feast day: long tables, live music and dancing in the square until dawn.</p></div>
+      </div>
+      <div class="card" style="padding:0; overflow:hidden;">
+        <svg viewBox="0 0 240 120" width="100%" height="110" style="display:block"><rect width="240" height="120" fill="#F1E9DA"/><g style="color:#C8553D" fill="#C8553D"><use href="#dancer" x="40" y="30" width="30" height="68"/><use href="#dancer" x="70" y="26" width="30" height="68"/><use href="#dancer" x="100" y="24" width="30" height="68"/><use href="#dancer" x="130" y="26" width="30" height="68"/><use href="#dancer" x="160" y="30" width="30" height="68"/></g></svg>
+        <div style="padding:16px 18px 20px;"><h3>The circle dance</h3><p>In dances like the <i>syrtós</i> and <i>kalamatianós</i>, everyone holds hands and anyone can join the line.</p></div>
+      </div>
+      <div class="card" style="padding:0; overflow:hidden;">
+        <svg viewBox="0 0 240 120" width="100%" height="110" style="display:block"><rect width="240" height="120" fill="#1C6E8C"/><g style="color:#F7F3EA" fill="#F7F3EA"><use href="#dancer" x="104" y="20" width="34" height="78"/></g><g fill="#F2C766"><circle cx="60" cy="100" r="8"/><circle cx="180" cy="100" r="8"/></g><rect x="54" y="106" width="12" height="14" fill="#F2C766"/><rect x="174" y="106" width="12" height="14" fill="#F2C766"/></svg>
+        <div style="padding:16px 18px 20px;"><h3>The zeibékiko</h3><p>A solo, improvised dance of deep feeling. Friends kneel around the dancer and clap the rhythm.</p></div>
+      </div>
+      <div class="card" style="padding:0; overflow:hidden;">
+        <svg viewBox="0 0 240 120" width="100%" height="110" style="display:block"><rect width="240" height="120" fill="#082A42"/><use href="#petals" x="20" y="0" width="200" height="120"/><g style="color:#F7F3EA" fill="#F7F3EA"><use href="#dancer" x="104" y="34" width="30" height="70"/></g></svg>
+        <div style="padding:16px 18px 20px;"><h3>Showers of flowers</h3><p>Dancers are honoured by guests throwing flower petals — a joyful descendant of old plate-smashing.</p></div>
+      </div>
+      <div class="card" style="padding:0; overflow:hidden;">
+        <svg viewBox="0 0 240 120" width="100%" height="110" style="display:block"><rect width="240" height="120" fill="#F7F3EA"/><g><path d="M80 30 h30 l-4 64 h-22z" fill="#DCEBF2" stroke="#1C6E8C" stroke-width="2"/><path d="M130 30 h30 l-4 64 h-22z" fill="#DCEBF2" stroke="#1C6E8C" stroke-width="2"/><path d="M84 54 h22 l-2 38 h-18z" fill="#F4EBD0"/><path d="M134 54 h22 l-2 38 h-18z" fill="#F4EBD0"/></g><text x="120" y="20" text-anchor="middle" font-family="Noto Serif Display, serif" font-size="16" fill="#C8553D" font-style="italic">Γεια μας!</text></svg>
+        <div style="padding:16px 18px 20px;"><h3>The glénti</h3><p>Any feast that turns into a celebration — toasts of “Yia mas!” and songs everyone knows by heart.</p></div>
+      </div>
+    </div>
+    <div class="tip" style="margin-top:26px; display:flex; gap:18px; align-items:center; padding:18px 24px;">
+      <div style="font-family:var(--serif); font-size:34px; color:var(--terra); line-height:1;">✦</div>
+      <p style="font-size:14px;"><b>Notice the ingredients:</b> live music, shared food, mixed ages, no stage separating performers from audience — and an open invitation for anyone to join. <b>These are the conditions in which kefi grows.</b> Many of them can be recreated anywhere.</p>
+    </div>
+  </div>
+  <div class="pno"><b>06</b> · Kefi in Greece</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 7. WHY IT MATTERS ============ -->
+<section class="page dense" style="background:#fff;">
+  <div class="split" style="grid-template-columns:1fr 470px;">
+    <div style="padding:58px 60px 60px 72px;">
+      <div class="eyebrow">V · Why it matters</div>
+      <h2 style="margin-top:14px;">Joy, <em>scheduled and consumed</em></h2>
+      <div class="rule"></div>
+      <p>This concept is profoundly alien to many of us, because our culture treats joy as something to be scheduled, managed and consumed.</p>
+      <p>We plan “fun nights out” that come with an immense pressure to have fun. We buy tickets to “experiences.” We believe happiness is a goal to be achieved through the right job, the right partner or the right vacation — a destination always just over the horizon.</p>
+      <p>And when the moment for joy does come, we are often too self-conscious, too worried about how we look or sound, to truly let go.</p>
+      <div style="margin-top:20px; padding:18px 24px; border-left:4px solid var(--terra); background:var(--lime); border-radius:0 12px 12px 0;">
+        <p class="quote" style="font-size:20px; line-height:1.4; color:var(--aegean);">The harder we try to have fun, the further away it seems to go.</p>
+      </div>
+    </div>
+    <div style="background:var(--sand); padding:58px 48px; display:flex; flex-direction:column; justify-content:center;">
+      <div class="tag" style="align-self:flex-start; background:#fff;">Sound familiar?</div>
+      <p style="margin-top:14px; color:var(--muted); font-size:13.5px;">Tick the joy-blockers you recognise in yourself:</p>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Feeling pressure to have “the best night ever”</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Saying “I don’t dance” or “I can’t sing”</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Filming the moment instead of living it</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Worrying how you look while having fun</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Saving joy for holidays and weekends</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Hosting so perfectly that you can’t relax</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>07</b> · Why it matters</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 8. SPECTATOR PROBLEM ============ -->
+<section class="page dark dense" style="background:linear-gradient(135deg,#0B3C5D,#1C6E8C);">
+  <svg width="1280" height="720" style="position:absolute;inset:0" viewBox="0 0 1280 720">
+    <g style="color:#F2C766" fill="#F2C766" opacity=".9">
+      <use href="#dancer" x="820" y="200" width="50" height="112"/><use href="#dancer" x="880" y="192" width="50" height="112"/><use href="#dancer" x="940" y="188" width="50" height="112"/><use href="#dancer" x="1000" y="192" width="50" height="112"/><use href="#dancer" x="1060" y="200" width="50" height="112"/>
+    </g>
+    <!-- phones held up -->
+    <g>
+      <g transform="translate(800,420)"><rect width="56" height="96" rx="8" fill="#082A42" stroke="#fff" stroke-width="2"/><rect x="6" y="10" width="44" height="72" fill="#1C6E8C"/><circle cx="28" cy="46" r="8" fill="#C8553D"/><rect x="18" y="96" width="20" height="80" rx="8" fill="#F1E9DA"/></g>
+      <g transform="translate(920,400)"><rect width="56" height="96" rx="8" fill="#082A42" stroke="#fff" stroke-width="2"/><rect x="6" y="10" width="44" height="72" fill="#1C6E8C"/><circle cx="28" cy="46" r="8" fill="#C8553D"/><rect x="18" y="96" width="20" height="80" rx="8" fill="#F1E9DA"/></g>
+      <g transform="translate(1040,416)"><rect width="56" height="96" rx="8" fill="#082A42" stroke="#fff" stroke-width="2"/><rect x="6" y="10" width="44" height="72" fill="#1C6E8C"/><circle cx="28" cy="46" r="8" fill="#C8553D"/><rect x="18" y="96" width="20" height="80" rx="8" fill="#F1E9DA"/></g>
+      <g transform="translate(1150,430)"><rect width="56" height="96" rx="8" fill="#082A42" stroke="#fff" stroke-width="2"/><rect x="6" y="10" width="44" height="72" fill="#1C6E8C"/><circle cx="28" cy="46" r="8" fill="#C8553D"/><rect x="18" y="96" width="20" height="80" rx="8" fill="#F1E9DA"/></g>
+    </g>
+  </svg>
+  <div style="position:relative; padding:66px 72px; max-width:720px;">
+    <div class="eyebrow">VI · The spectator problem</div>
+    <h2 style="margin-top:14px; font-size:50px;">Filming the dance <em>instead of joining it</em></h2>
+    <div class="rule"></div>
+    <p style="font-size:15px;">We stand on the sidelines, filming the dance on our phones rather than daring to join in. We record the moment to prove we were there — and in doing so, we make sure we never really were.</p>
+    <p style="font-size:15px;">Modern life has turned many of us into an audience. We watch other people sing on screens, dance on screens, celebrate on screens. Joy has become something performed by others and consumed by us.</p>
+    <p style="font-size:15px;">But kefi has no audience. In the circle dance, there are no spectators — only dancers, and people who haven’t joined <i>yet</i>. The invitation is always open. The only thing standing between you and the circle is the fear of looking foolish.</p>
+    <p style="font-size:15px; color:var(--gold);"><b>Next time: put the phone down, and step in.</b></p>
+  </div>
+  <div class="pno"><b>08</b> · The spectator problem</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 9. THE GREEK ALTERNATIVE ============ -->
+<section class="page dense">
+  <div class="split" style="grid-template-columns:1fr 500px;">
+    <div style="padding:58px 56px 60px 72px;">
+      <div class="eyebrow">VII · The Greek alternative</div>
+      <h2 style="margin-top:14px;">Not a destination — <em>a wellspring</em></h2>
+      <div class="rule"></div>
+      <p>The Greek understanding of kefi offers a liberating alternative. It teaches that true joy is not a destination you arrive at, but a wellspring that erupts from within when the conditions are right.</p>
+      <p>In Greek culture, kefi is a vital <b>release valve</b> — a way for a passionate people to express emotion, shake off hardship and affirm life itself in a powerful, embodied way. Greeks have danced through wars, poverty and loss; the zeibékiko, for example, can carry sorrow as much as celebration. Kefi doesn’t deny life’s difficulties. It answers them.</p>
+      <p>It is a reminder that we are not just thinking minds, but <b>feeling, dancing, singing bodies</b>.</p>
+    </div>
+    <div class="dark" style="background:var(--aegean); padding:56px 46px; display:flex; flex-direction:column; justify-content:center;">
+      <div class="eyebrow">Three qualities of true joy</div>
+      <div style="margin-top:20px; display:flex; flex-direction:column; gap:14px;">
+        <div style="display:grid; grid-template-columns:1fr 34px 1fr; align-items:center; gap:8px; background:rgba(255,255,255,.07); border-radius:14px; padding:18px 20px;"><p style="text-align:right; color:rgba(255,255,255,.65);">not scheduled</p><div style="color:var(--gold); font-size:22px; text-align:center;">→</div><p style="font-family:var(--serif); font-size:22px; color:#fff;"><em style="color:var(--gold)">spontaneous</em></p></div>
+        <div style="display:grid; grid-template-columns:1fr 34px 1fr; align-items:center; gap:8px; background:rgba(255,255,255,.07); border-radius:14px; padding:18px 20px;"><p style="text-align:right; color:rgba(255,255,255,.65);">not passive</p><div style="color:var(--gold); font-size:22px; text-align:center;">→</div><p style="font-family:var(--serif); font-size:22px; color:#fff;"><em style="color:var(--gold)">participatory</em></p></div>
+        <div style="display:grid; grid-template-columns:1fr 34px 1fr; align-items:center; gap:8px; background:rgba(255,255,255,.07); border-radius:14px; padding:18px 20px;"><p style="text-align:right; color:rgba(255,255,255,.65);">not solitary</p><div style="color:var(--gold); font-size:22px; text-align:center;">→</div><p style="font-family:var(--serif); font-size:22px; color:#fff;"><em style="color:var(--gold)">communal</em></p></div>
+      </div>
+      <p style="margin-top:22px; font-size:13.5px;">Kefi is often a shared energy that <b style="color:var(--gold)">multiplies</b> as more people join in. Your joy feeds mine; mine feeds yours.</p>
+    </div>
+  </div>
+  <div class="pno"><b>09</b> · The Greek alternative</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 10. JOYFUL GARDENER ============ -->
+<section class="page dense marble" style="background:linear-gradient(135deg,#F7F3EA 0%,#EDE6D8 100%);">
+  <div class="split" style="grid-template-columns:480px 1fr;">
+    <div style="position:relative;">
+      <svg viewBox="0 0 480 720" width="480" height="720" style="position:absolute;inset:0">
+        <rect width="480" height="720" fill="#DCEBF2"/>
+        <circle cx="370" cy="130" r="54" fill="#F2C766"/>
+        <g stroke="#F2C766" stroke-width="3" opacity=".6"><path d="M370 50 V30 M440 130 H460 M420 80 L436 64 M420 180 L436 196"/></g>
+        <rect y="470" width="480" height="250" fill="#8A6E4B"/>
+        <rect y="470" width="480" height="18" fill="#6B5236"/>
+        <!-- drops -->
+        <g fill="#1C6E8C" opacity=".7"><path d="M120 220 q6 12 0 18 q-6 -6 0 -18z"/><path d="M150 260 q6 12 0 18 q-6 -6 0 -18z"/><path d="M100 300 q6 12 0 18 q-6 -6 0 -18z"/><path d="M140 340 q6 12 0 18 q-6 -6 0 -18z"/></g>
+        <!-- stems & flowers -->
+        <g stroke="#6B7F3A" stroke-width="5" fill="none"><path d="M200 470 V330"/><path d="M280 470 V300"/><path d="M360 470 V360"/></g>
+        <g fill="#6B7F3A"><ellipse cx="185" cy="400" rx="18" ry="7" transform="rotate(-30 185 400)"/><ellipse cx="296" cy="380" rx="18" ry="7" transform="rotate(30 296 380)"/><ellipse cx="346" cy="420" rx="18" ry="7" transform="rotate(-30 346 420)"/></g>
+        <g><circle cx="200" cy="320" r="26" fill="#E0619A"/><circle cx="200" cy="320" r="10" fill="#F2C766"/>
+           <circle cx="280" cy="288" r="30" fill="#C8553D"/><circle cx="280" cy="288" r="12" fill="#F2C766"/>
+           <circle cx="360" cy="350" r="22" fill="#E0619A"/><circle cx="360" cy="350" r="9" fill="#F2C766"/></g>
+        <g fill="#6B5236" font-family="Inter" font-size="13" letter-spacing="2" fill-opacity=".95"><text x="40" y="560" fill="#F7F3EA">SOIL · MUSIC</text><text x="40" y="590" fill="#F7F3EA">WATER · PEOPLE</text><text x="40" y="620" fill="#F7F3EA">SUN · PERMISSION</text></g>
+      </svg>
+    </div>
+    <div style="padding:58px 72px 60px 60px;">
+      <div class="eyebrow">VIII · Un-scheduling your soul</div>
+      <h2 style="margin-top:14px;">Become a <em>joyful gardener</em></h2>
+      <div class="rule"></div>
+      <p>Embracing kefi is a radical act of un-scheduling your soul. It’s about learning to stop curating your life for an imaginary audience, and start creating the space for authentic, messy, uninhibited joy to simply happen.</p>
+      <p>But here is the paradox: <b>you cannot force kefi</b>. Trying to “have kefi” is like trying to force yourself to fall asleep — it only pushes it further away.</p>
+      <p>Instead, you must become a <b>“joyful gardener.”</b> You can’t make the flower bloom on command, but you can tend the soil, provide the water and sun, and create the perfect conditions for it to burst forth on its own.</p>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px;">
+        <div class="card" style="padding:16px 18px;"><h3 style="font-size:17px;">The soil</h3><p style="font-size:13px; margin-top:4px;">Music, rhythm and food that make people want to move and share.</p></div>
+        <div class="card" style="padding:16px 18px;"><h3 style="font-size:17px;">The water</h3><p style="font-size:13px; margin-top:4px;">People — ideally of different ages — mixed together, not lined up.</p></div>
+        <div class="card" style="padding:16px 18px;"><h3 style="font-size:17px;">The sun</h3><p style="font-size:13px; margin-top:4px;">Permission: low stakes, no judgement, and someone brave enough to go first.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>10</b> · The joyful gardener</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 11. MINDSET SHIFT ============ -->
+<section class="page dense" style="background:#fff;">
+  <div class="meander blue" style="top:0"></div>
+  <div style="padding:56px 72px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:40px;">
+      <div><div class="eyebrow">IX · The mindset shift</div><h2 style="margin-top:12px;">From planning fun to <em>making room for joy</em></h2></div>
+      <p style="max-width:330px; color:var(--muted);">Five reframes that turn you from an architect of perfect evenings into a cultivator of joyful moments.</p>
+    </div>
+    <div style="margin-top:28px; display:grid; grid-template-columns:290px 40px 330px 1fr; row-gap:10px; column-gap:14px; align-items:stretch;">
+      <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); font-weight:600; padding-left:20px;">Instead of…</div><div></div>
+      <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--terra); font-weight:600; padding-left:20px;">With kefi…</div>
+      <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); font-weight:600;">Why it works</div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>Scheduling fun</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">Creating conditions for joy</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">Removing pressure is what lets joy appear on its own.</p></div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>A perfect outcome</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">A shared, messy process</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">Perfection is the enemy of spontaneity.</p></div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>Watching and filming</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">Joining in</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">Joy multiplies with participation, never with observation.</p></div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>“What will they think?”</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">“They’re waiting for permission”</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">Most people long to let go — and need someone to go first.</p></div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>Joy as a destination</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">Joy as a wellspring within</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">You don’t need the perfect life to feel kefi tonight.</p></div>
+    </div>
+  </div>
+  <div class="pno"><b>11</b> · Mindset</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 12. CHLOE ============ -->
+<section class="page dense">
+  <div class="split" style="grid-template-columns:450px 1fr;">
+    <div class="dark" style="background:var(--terra); padding:64px 52px; position:relative;">
+      <div class="eyebrow" style="color:#FBE3C4;">Part two · Practise</div>
+      <h2 style="margin-top:14px; font-size:46px;">Bringing <em style="color:#FBE3C4">kefi</em> home</h2>
+      <div class="rule" style="background:#FBE3C4"></div>
+      <p style="color:#fff;">You cannot force kefi. But you can become a joyful gardener — tending the soil, the water and the sun, and then stepping back to let joy bloom.</p>
+      <p style="color:#fff;">The story that follows shows exactly how.</p>
+      <svg viewBox="0 0 200 100" width="250" height="125" style="position:absolute; left:52px; bottom:50px;">
+        <g style="color:rgba(255,255,255,.25)" fill="rgba(255,255,255,.25)"><use href="#dancer" x="10" y="10" width="36" height="82"/><use href="#dancer" x="55" y="6" width="36" height="82"/><use href="#dancer" x="100" y="6" width="36" height="82"/><use href="#dancer" x="145" y="10" width="36" height="82"/></g>
+      </svg>
+    </div>
+    <div style="padding:58px 72px 60px 64px;">
+      <div class="tag">X · Case study · The “Before”</div>
+      <h2 style="margin-top:16px;">Meet <em>Chloe</em></h2>
+      <div class="rule"></div>
+      <p>Chloe is an event planner, and her perfectionism extends to her personal life. Her dinner parties are legendary: the food is exquisite, the décor is tasteful, the background music is sophisticated, low-volume jazz. Everything is beautiful and perfectly controlled.</p>
+      <p>But she often ends the night feeling exhausted and strangely hollow. Her guests have a pleasant time, but the atmosphere is always polite and restrained. There is no chaos, no loud laughter, no real abandon.</p>
+      <p>She remembers watching a village <b>panigýri</b> in Greece with a mix of fascination and fear — the raw, uninhibited joy of it felt like another universe compared to her own carefully managed life.</p>
+      <p style="color:var(--sea)"><b>Now she is hosting a small get-together for a friend’s birthday. Her first instinct is to plan a meticulously elegant dinner. But the memory of that panigýri sparks a different idea: she will not try to plan a fun party. Instead, she will try to create the conditions for kefi.</b></p>
+    </div>
+  </div>
+  <div class="pno" style="color:rgba(255,255,255,.7)"><b style="color:#fff">12</b> · Chloe’s story</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 13. STEP 1 SOUNDTRACK ============ -->
+<section class="page dense" style="background:#fff;">
+  <div class="split" style="grid-template-columns:1fr 470px;">
+    <div style="padding:58px 56px 60px 72px;">
+      <div style="display:flex; align-items:baseline; gap:16px;"><div class="num" style="color:var(--terra); font-size:72px;">1</div><div class="eyebrow">XI · The kefi experiment</div></div>
+      <h2 style="margin-top:8px;">Change <em>the soundtrack</em></h2>
+      <div class="rule"></div>
+      <p>Music is the fastest way to alter a room’s emotional chemistry. In Greece, it is almost always the spark: that first note of the bouzouki that pulls the grandfather to his feet.</p>
+      <p>Instead of her usual “tasteful” background jazz, Chloe creates what she calls a <b>“Shameless Joy Playlist.”</b> It’s filled with upbeat, nostalgic songs from her and her friends’ university days, Motown classics and irresistible pop hits — songs that are impossible not to sing along to.</p>
+      <p>The goal is not sophistication; it’s <b>emotional activation</b>. Songs people know by heart do something background music never can: they invite the room to join in.</p>
+      <p class="quote" style="font-size:21px; color:var(--aegean); margin-top:14px;">Choose songs for how they make people feel — not for how they make you look.</p>
+    </div>
+    <div class="dark" style="background:var(--aegean); padding:50px 44px; display:flex; flex-direction:column; justify-content:center;">
+      <div class="eyebrow">Your shameless joy playlist</div>
+      <p style="font-size:13px; margin-top:8px; color:rgba(255,255,255,.75);">Fill in songs that make you want to move — no guilty pleasures, only pleasures.</p>
+      <div style="margin-top:14px;">
+        <div class="pl-row"><div class="n">1</div><div class="line"></div><div class="tg">Nostalgia</div></div>
+        <div class="pl-row"><div class="n">2</div><div class="line"></div><div class="tg">Nostalgia</div></div>
+        <div class="pl-row"><div class="n">3</div><div class="line"></div><div class="tg">Sing-along</div></div>
+        <div class="pl-row"><div class="n">4</div><div class="line"></div><div class="tg">Sing-along</div></div>
+        <div class="pl-row"><div class="n">5</div><div class="line"></div><div class="tg">Dance</div></div>
+        <div class="pl-row"><div class="n">6</div><div class="line"></div><div class="tg">Dance</div></div>
+        <div class="pl-row"><div class="n">7</div><div class="line"></div><div class="tg">Cheesy</div></div>
+        <div class="pl-row"><div class="n">8</div><div class="line"></div><div class="tg">Greek!</div></div>
+      </div>
+      <p style="font-size:12.5px; margin-top:14px; color:rgba(255,255,255,.75);"><b style="color:var(--gold)">Tip:</b> add a Greek song or two from your holiday — instant memories of that taverna night.</p>
+    </div>
+  </div>
+  <div class="pno"><b>13</b> · Step one</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 14. STEP 2 LOWER STAKES ============ -->
+<section class="page dense">
+  <div style="padding:52px 72px;">
+    <div style="display:flex; align-items:baseline; gap:16px;"><div class="num" style="color:var(--terra); font-size:64px;">2</div><div class="eyebrow">XII · Lower the stakes &amp; invite participation</div></div>
+    <div style="display:grid; grid-template-columns:420px 1fr; gap:48px; margin-top:4px;">
+      <div>
+        <h2 style="font-size:38px;">From performance <em>to co-conspiracy</em></h2>
+        <div class="rule"></div>
+        <p>Perfection is the enemy of spontaneity. Instead of a formal, multi-course meal where she is a stressed performer, Chloe decides to do a <b>“make your own pizza” night</b>. She provides the dough and a huge array of toppings.</p>
+        <p>This immediately changes the dynamic. It’s messy. People are laughing, stealing each other’s olives, debating pineapple’s place on a pizza.</p>
+        <p>Chloe is no longer a host to be judged; she is a <b>co-conspirator</b> in a fun, slightly chaotic activity. The focus shifts from a perfect outcome to a shared, joyful process — just like a Greek kitchen before a feast, with everyone pitching in.</p>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:22px;">
+        <div style="background:#EEF1F3; border-radius:18px; padding:24px 24px;">
+          <div style="font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); font-weight:600;">The perfect dinner</div>
+          <div style="display:flex; flex-direction:column; gap:12px; margin-top:16px;">
+            <p style="color:var(--muted);">✕ Host in the kitchen, stressed</p>
+            <p style="color:var(--muted);">✕ Guests seated, waiting</p>
+            <p style="color:var(--muted);">✕ Outcome judged</p>
+            <p style="color:var(--muted);">✕ Polite conversation</p>
+            <p style="color:var(--muted);">✕ Quiet background music</p>
+            <p style="color:var(--muted);">✕ Everyone on best behaviour</p>
+          </div>
+          <p class="quote" style="font-size:18px; color:var(--muted); margin-top:22px;">Pleasant. Polished. Forgettable.</p>
+        </div>
+        <div style="background:var(--lime); border-radius:18px; padding:24px 24px; box-shadow:0 0 0 2px var(--gold);">
+          <div style="font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--terra); font-weight:600;">The kefi kitchen</div>
+          <div style="display:flex; flex-direction:column; gap:12px; margin-top:16px;">
+            <p>✓ Host among the guests</p>
+            <p>✓ Everyone’s hands busy</p>
+            <p>✓ Process enjoyed</p>
+            <p>✓ Laughter and friendly debate</p>
+            <p>✓ Sing-along music</p>
+            <p>✓ A little delicious chaos</p>
+          </div>
+          <p class="quote" style="font-size:18px; color:var(--aegean); margin-top:22px;">Messy. Lively. Unforgettable.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>14</b> · Step two</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 15. STEP 3 VULNERABILITY ============ -->
+<section class="page dense">
+  <div class="split" style="grid-template-columns:1fr 480px;">
+    <div style="padding:56px 50px 60px 72px;">
+      <div style="display:flex; align-items:baseline; gap:16px;"><div class="num" style="color:var(--terra); font-size:72px;">3</div><div class="eyebrow">XIII · Lead with vulnerability</div></div>
+      <h2 style="margin-top:8px;">Somebody has to <em>go first</em></h2>
+      <div class="rule"></div>
+      <p>The evening is going well. The music is playing, people are happy. But it’s still just “pleasant.” Chloe knows that for the energy to shift, someone has to take the first risk.</p>
+      <p>An old, beloved, slightly cheesy song comes on the playlist. Everyone is humming along. In a moment of conscious courage, Chloe abandons her post by the oven, grabs a <b>wooden spoon</b> as a microphone, and belts out the chorus — completely off-key.</p>
+      <p>For one terrifying second, everyone stares. Then her best friend laughs and joins in. A moment later, someone else does. The dam of self-consciousness breaks.</p>
+      <p class="quote" style="font-size:20px; color:var(--aegean); margin-top:10px;">The polite dinner party officially dies — and a moment of pure, unadulterated kefi is born.</p>
+    </div>
+    <div class="dark" style="background:var(--aegean); padding:50px 44px; display:flex; flex-direction:column; justify-content:center;">
+      <div class="eyebrow">How kefi spreads</div>
+      <svg viewBox="0 0 390 170" width="390" height="170" style="margin-top:16px;">
+        <g style="color:#F2C766" fill="#F2C766"><use href="#dancer" x="14" y="60" width="38" height="86"/></g>
+        <text x="33" y="166" text-anchor="middle" font-family="Inter" font-size="11" fill="#fff" letter-spacing="1">YOU</text>
+        <path d="M66 100 H100" stroke="#D9A441" stroke-width="2" stroke-dasharray="4 4"/>
+        <g style="color:#E0619A" fill="#E0619A"><use href="#dancer" x="110" y="60" width="38" height="86"/></g>
+        <text x="129" y="166" text-anchor="middle" font-family="Inter" font-size="11" fill="#fff" letter-spacing="1">A FRIEND</text>
+        <path d="M162 100 H196" stroke="#D9A441" stroke-width="2" stroke-dasharray="4 4"/>
+        <g style="color:#F7F3EA" fill="#F7F3EA"><use href="#dancer" x="206" y="64" width="32" height="74"/><use href="#dancer" x="244" y="60" width="32" height="74"/><use href="#dancer" x="282" y="56" width="32" height="74"/><use href="#dancer" x="320" y="60" width="32" height="74"/><use href="#dancer" x="354" y="64" width="32" height="74"/></g>
+        <text x="296" y="166" text-anchor="middle" font-family="Inter" font-size="11" fill="#fff" letter-spacing="1">EVERYONE</text>
+      </svg>
+      <div style="margin-top:18px; display:flex; flex-direction:column;">
+        <div style="display:flex; gap:16px; padding:11px 0; border-bottom:1px solid rgba(255,255,255,.15)"><div style="font-family:var(--serif); color:var(--gold); font-size:24px; width:26px;">i</div><p>Pick a song everyone knows.</p></div>
+        <div style="display:flex; gap:16px; padding:11px 0; border-bottom:1px solid rgba(255,255,255,.15)"><div style="font-family:var(--serif); color:var(--gold); font-size:24px; width:26px;">ii</div><p>Commit fully — half-hearted is more awkward.</p></div>
+        <div style="display:flex; gap:16px; padding:11px 0; border-bottom:1px solid rgba(255,255,255,.15)"><div style="font-family:var(--serif); color:var(--gold); font-size:24px; width:26px;">iii</div><p>Laugh at yourself first.</p></div>
+        <div style="display:flex; gap:16px; padding:11px 0;"><div style="font-family:var(--serif); color:var(--gold); font-size:24px; width:26px;">iv</div><p>Welcome the first person who joins you.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>15</b> · Step three</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 16. OUTCOME ============ -->
+<section class="page dark dense" style="background:var(--deep);">
+  <div class="meander" style="top:40px; opacity:.5"></div>
+  <svg viewBox="0 0 200 120" width="220" height="132" style="position:absolute; right:50px; top:70px; opacity:.35"><use href="#petals"/></svg>
+  <div style="padding:86px 72px 60px; position:relative;">
+    <div class="eyebrow">XIV · The outcome</div>
+    <h2 style="margin-top:14px; font-size:46px; max-width:1000px;">Not elegant, not perfect — <em>alive</em></h2>
+    <p style="margin-top:18px; max-width:1000px;">The party is a roaring success, but in a way Chloe has never experienced before. It wasn’t elegant or perfect, but it was alive.</p>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:30px;">
+      <div style="border-top:2px solid var(--gold); padding-top:16px;"><h3 style="font-size:19px">People stayed late</h3><p style="font-size:13.5px; margin-top:8px">Nobody wanted to leave — just like that night in the taverna.</p></div>
+      <div style="border-top:2px solid var(--gold); padding-top:16px;"><h3 style="font-size:19px">Tears of laughter</h3><p style="font-size:13.5px; margin-top:8px">Stories, jokes and laughing until they cried.</p></div>
+      <div style="border-top:2px solid var(--gold); padding-top:16px;"><h3 style="font-size:19px">A living-room dance</h3><p style="font-size:13.5px; margin-top:8px">An impromptu, ridiculous dance party broke out.</p></div>
+      <div style="border-top:2px solid var(--gold); padding-top:16px;"><h3 style="font-size:19px">Closer than ever</h3><p style="font-size:13.5px; margin-top:8px">Chloe felt more connected to her friends than ever before.</p></div>
+    </div>
+    <p class="quote" style="font-size:22px; line-height:1.45; margin-top:34px; max-width:1100px; color:#fff;">She learned the most important lesson about joy: it doesn’t live in the perfectly presented main course. It lives in the moment you risk looking silly — and discover everyone else was waiting for permission to do the same. <span style="color:var(--gold)">She stopped being an architect of perfect evenings, and became a cultivator of joyful moments.</span></p>
+  </div>
+  <div class="pno"><b>16</b> · The outcome</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 17. TEN PRACTICES ============ -->
+<section class="page dense" style="background:#fff;">
+  <div style="padding:52px 72px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:40px;">
+      <div><div class="eyebrow">XV · Beyond Chloe’s story</div><h2 style="margin-top:12px;">Ten everyday ways to <em>tend your kefi</em></h2></div>
+      <p style="max-width:380px; color:var(--muted);">You can’t force the flower to bloom — but you can tend the garden every day.</p>
+    </div>
+    <div class="mini" style="display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:28px;">
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">01</div><h3 style="margin-top:6px">Kitchen dancing</h3><p>Put on one song while you cook and move to it. No one is watching.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">02</div><h3 style="margin-top:6px">Sing in the car</h3><p>Loudly. Badly. With the windows down if you dare.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">03</div><h3 style="margin-top:6px">Learn a Greek dance</h3><p>Find a local class or video and learn the steps of the syrtós.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">04</div><h3 style="margin-top:6px">Live music</h3><p>Seek out small gigs and local bands, where the audience is part of the night.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">05</div><h3 style="margin-top:6px">Phones in a basket</h3><p>At your next gathering, invite everyone to put their phones away.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">06</div><h3 style="margin-top:6px">Cook together</h3><p>Host hands-on meals: pizzas, dumplings, Greek pies — messy is the point.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">07</div><h3 style="margin-top:6px">Mix the ages</h3><p>Invite children, parents and grandparents. Kefi loves a mixed crowd.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">08</div><h3 style="margin-top:6px">Say yes</h3><p>When someone pulls you onto the dance floor, don’t refuse. Join the circle.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">09</div><h3 style="margin-top:6px">Leave space</h3><p>Don’t fill every evening with a plan. Leave room for something to happen.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">10</div><h3 style="margin-top:6px">Shout “Ópa!”</h3><p>When the moment rises, let it out. A little Greek exuberance is contagious.</p></div>
+    </div>
+  </div>
+  <div class="pno"><b>17</b> · Everyday practices</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 18. 7-DAY PLAN ============ -->
+<section class="page" style="background:#fff;">
+  <div class="pad" style="padding-top:56px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+      <div><div class="eyebrow">XVI · Your turn</div><h2 style="margin-top:14px;">A 7-day <em>kefi</em> starter plan</h2></div>
+      <p style="max-width:400px; font-size:14px; color:var(--muted); text-align:right;">Seven small ways to tend the soil — ending with a gathering of your own.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:14px; margin-top:38px;">
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 1</div><h3 style="font-size:19px; margin-top:10px;">The playlist</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Create your own “Shameless Joy Playlist.” At least ten songs.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 2</div><h3 style="font-size:19px; margin-top:10px;">One song</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Dance to one full song alone at home. Notice how you feel.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 3</div><h3 style="font-size:19px; margin-top:10px;">No filming</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Live one fun moment without recording it.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div class="dark" style="background:var(--aegean); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--gold); font-weight:700;">DAY 4</div><h3 style="font-size:19px; margin-top:10px;">Sing out</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Sing along loudly somewhere — the car, the shower, the kitchen.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 5</div><h3 style="font-size:19px; margin-top:10px;">Invite</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Invite a few friends for a low-stakes, hands-on evening this weekend.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 6</div><h3 style="font-size:19px; margin-top:10px;">Say yes</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Accept one spontaneous invitation you’d normally decline.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 7</div><h3 style="font-size:19px; margin-top:10px;">Go first</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">At your gathering, be the first to sing or dance. Then watch.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+    </div>
+  </div>
+  <div class="pno"><b>18</b> · 7-day plan</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 19. POCKET GREEK + JOURNAL ============ -->
+<section class="page">
+  <div class="split" style="grid-template-columns:1fr 1fr;">
+    <div style="padding:56px 52px 60px 72px;">
+      <div class="eyebrow">Pocket Greek</div>
+      <h2 style="margin-top:12px; font-size:40px;">Words for <em>joy</em></h2>
+      <div style="margin-top:22px; display:flex; flex-direction:column; gap:10px;">
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Kéfi</h3><span class="gr" style="color:var(--sea); font-size:17px">κέφι</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">Overflowing, spontaneous joy — the soul uncorked.</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Kefátos</h3><span class="gr" style="color:var(--sea); font-size:17px">κεφάτος</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">Full of kefi — a lively, cheerful person.</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Glénti</h3><span class="gr" style="color:var(--sea); font-size:17px">γλέντι</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">A lively celebration, with music, food and dancing.</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Panigýri</h3><span class="gr" style="color:var(--sea); font-size:17px">πανηγύρι</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">A village festival for a saint’s feast day.</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Yiá mas!</h3><span class="gr" style="color:var(--sea); font-size:17px">γεια μας!</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">“To our health!” — the Greek toast.</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Ópa!</h3><span class="gr" style="color:var(--sea); font-size:17px">ώπα!</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">An exclamation of high spirits — often heard on the dance floor.</p></div>
+      </div>
+    </div>
+    <div style="background:var(--sand); padding:56px 64px;">
+      <div class="eyebrow">Reflect</div>
+      <h2 style="margin-top:12px; font-size:40px;">Questions for <em>your journal</em></h2>
+      <div style="margin-top:22px; display:flex; flex-direction:column; gap:16px;">
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">1. When did I last feel true kefi?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">2. What stops me from joining in?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">3. Which songs make me want to move?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">4. Where am I trying too hard to “have fun”?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">5. Who brings out my kefi?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">6. What would happen if I went first?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>19</b> · Pocket Greek</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 20. BACK COVER ============ -->
+<section class="page dark" style="background:linear-gradient(180deg,#082A42,#0B3C5D);">
+  <svg width="1280" height="720" style="position:absolute;inset:0" viewBox="0 0 1280 720">
+    <ellipse cx="640" cy="672" rx="220" ry="20" fill="#06263C"/>
+    <g style="color:#F2C766" fill="#F2C766">
+      <use href="#dancer" x="500" y="560" width="44" height="100"/><use href="#dancer" x="550" y="554" width="44" height="100"/><use href="#dancer" x="600" y="550" width="44" height="100"/><use href="#dancer" x="650" y="550" width="44" height="100"/><use href="#dancer" x="700" y="554" width="44" height="100"/><use href="#dancer" x="750" y="560" width="44" height="100"/>
+    </g>
+  </svg>
+  <div class="meander" style="top:40px; left:60px; right:60px; width:auto;"></div>
+  <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; text-align:center; padding-top:100px;">
+    <div class="eyebrow">Remember</div>
+    <p class="quote" style="font-size:40px; line-height:1.3; color:#fff; margin-top:24px; max-width:1060px;">Joy lives in the moment you risk looking silly —<br>and find everyone was <span style="color:var(--gold)">waiting to join you.</span></p>
+    <div style="font-family:var(--serif); font-size:24px; color:var(--gold); margin-top:20px; font-style:italic;">Ώπα!</div>
+    <p style="margin-top:28px; font-size:13px; letter-spacing:.3em; text-transform:uppercase; color:rgba(255,255,255,.75)">Discover more Greek life lessons at</p>
+    <p style="font-family:var(--serif); font-size:28px; color:#fff; margin-top:8px;">www.GoGreekForADay.com</p>
+  </div>
+  <div class="site">www.GoGreekForADay.com</div>
+</section>
+
+</body>
+</html>
