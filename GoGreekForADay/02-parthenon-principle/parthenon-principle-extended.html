@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Parthenon Principle (Extended Edition) — Go Greek For A Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,500;0,700;1,300;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="../shared/extended.css">
+<style>
+  .marble{ background:linear-gradient(135deg,#F7F3EA 0%,#EDE6D8 100%); }
+  .tl-dot{ width:16px; height:16px; border-radius:50%; background:var(--gold); border:3px solid #fff; box-shadow:0 0 0 2px var(--gold); }
+  .tlbig h3{ font-size:20px; } .tlbig p{ font-size:14px; line-height:1.6; }
+  .wk-line{ border-bottom:1px dashed #B9A988; height:26px; }
+</style>
+</head>
+<body>
+
+<!-- Reusable illustrations -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- Parthenon: viewBox 0 0 420 210 -->
+    <symbol id="parthenon" viewBox="0 0 420 210">
+      <!-- steps -->
+      <rect x="10" y="186" width="400" height="12"/>
+      <rect x="22" y="174" width="376" height="12"/>
+      <rect x="34" y="164" width="352" height="10"/>
+      <!-- columns -->
+      <g>
+        <rect x="46"  y="70" width="22" height="94"/><rect x="88"  y="70" width="22" height="94"/>
+        <rect x="130" y="70" width="22" height="94"/><rect x="172" y="70" width="22" height="94"/>
+        <rect x="214" y="70" width="22" height="94"/><rect x="256" y="70" width="22" height="94"/>
+        <rect x="298" y="86" width="22" height="78"/><rect x="340" y="104" width="22" height="60"/>
+      </g>
+      <!-- capitals -->
+      <g><rect x="42" y="64" width="30" height="6"/><rect x="84" y="64" width="30" height="6"/><rect x="126" y="64" width="30" height="6"/><rect x="168" y="64" width="30" height="6"/><rect x="210" y="64" width="30" height="6"/><rect x="252" y="64" width="30" height="6"/></g>
+      <!-- broken entablature -->
+      <path d="M34 40 H286 L292 52 L280 64 H34 Z"/>
+      <!-- broken pediment -->
+      <path d="M34 40 L160 6 L210 20 L224 14 L236 28 L250 30 L256 40 Z"/>
+      <!-- fallen drums -->
+      <rect x="360" y="190" width="26" height="8" rx="2"/><rect x="330" y="192" width="20" height="6" rx="2"/>
+    </symbol>
+    <!-- Scaffolding: viewBox 0 0 120 200 -->
+    <symbol id="scaffold" viewBox="0 0 120 200">
+      <g fill="none" stroke-width="3">
+        <path d="M10 200 V20 M60 200 V20 M110 200 V20"/>
+        <path d="M6 40 H114 M6 90 H114 M6 140 H114 M6 190 H114"/>
+        <path d="M10 40 L60 90 M60 40 L110 90 M10 90 L60 140 M60 90 L110 140 M10 140 L60 190 M60 140 L110 190" stroke-width="1.5"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ 1. COVER ============ -->
+<section class="page dark" style="background:linear-gradient(180deg,#0E4A70 0%,#0B3C5D 50%,#082A42 100%);">
+  <svg width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0">
+    <defs>
+      <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#F6D27A" stop-opacity=".9"/><stop offset="1" stop-color="#D9A441" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="930" cy="330" r="300" fill="url(#glow)" opacity=".35"/>
+    <circle cx="1000" cy="250" r="70" fill="#F2C766" opacity=".9"/>
+    <!-- hill -->
+    <path d="M560 720 V520 C640 500,700 470,760 462 H1120 C1170 470,1220 500,1280 520 V720 Z" fill="#06263C"/>
+    <path d="M560 720 V560 C700 540,900 545,1280 560 V720 Z" fill="#082A42"/>
+    <!-- Parthenon -->
+    <use href="#parthenon" x="720" y="262" width="420" height="210" fill="#F2C766"/>
+    <use href="#scaffold" x="1050" y="300" width="70" height="164" stroke="#D9A441" opacity=".85"/>
+    <!-- crane -->
+    <g stroke="#D9A441" stroke-width="3" fill="none" opacity=".7"><path d="M1160 462 V170 M1060 180 H1200 M1160 170 L1100 180 M1080 180 V230"/></g>
+  </svg>
+  <div class="meander" style="top:28px; left:60px; right:60px; width:auto;"></div>
+  <div style="position:absolute; left:80px; top:110px; width:620px;">
+    <div class="eyebrow">Go Greek For A Day · Life Lesson Nº 2 · Extended Edition</div>
+    <h1 style="font-size:84px; margin-top:26px; letter-spacing:-.02em; line-height:1.02;">The Parthenon <em>Principle</em></h1>
+    <div style="font-family:var(--serif); font-size:26px; color:var(--gold); margin-top:14px; font-style:italic; font-weight:300;">Η αρχή του Παρθενώνα</div>
+    <div class="rule" style="margin-top:28px"></div>
+    <p style="font-size:21px; font-family:var(--serif); font-weight:300; line-height:1.45; color:#fff; max-width:540px;">Finding power in your enduring imperfections — what a 2,500-year-old survivor can teach you about failure, courage and self-worth.</p>
+  </div>
+  <div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 2. CONTENTS ============ -->
+<section class="page">
+  <div class="split" style="grid-template-columns:430px 1fr;">
+    <div class="dark" style="background:var(--aegean); padding:72px 56px; position:relative;">
+      <div class="eyebrow">Inside this guide</div>
+      <h2 style="margin-top:16px; font-size:50px;">Beautiful <em>because</em> it endured</h2>
+      <div class="rule"></div>
+      <p style="font-size:15px;">This guide takes the most famous ruin in the world and turns it into a mirror. Part One explores what the Parthenon reveals about imperfection, and why our culture finds it so hard to accept.</p>
+      <p style="font-size:15px;">Part Two follows one woman as she brings the Parthenon Principle home — and shows you how to do the same.</p>
+      <svg viewBox="0 0 420 210" width="300" height="150" style="position:absolute; left:56px; bottom:56px;"><use href="#parthenon" fill="rgba(255,255,255,.1)"/></svg>
+    </div>
+    <div style="padding:64px 76px 60px 64px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; column-gap:48px;">
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px;">Part one · Understand</div>
+          <div class="toc-row"><div class="n">I</div><div class="t">Standing on the Acropolis</div><div class="pg">03</div></div>
+          <div class="toc-row"><div class="n">II</div><div class="t">2,500 years of survival</div><div class="pg">04</div></div>
+          <div class="toc-row"><div class="n">III</div><div class="t">Scars, gaps &amp; scaffolding</div><div class="pg">05</div></div>
+          <div class="toc-row"><div class="n">IV</div><div class="t">The principle</div><div class="pg">06</div></div>
+          <div class="toc-row"><div class="n">V</div><div class="t">Even perfection was curved</div><div class="pg">07</div></div>
+          <div class="toc-row"><div class="n">VI</div><div class="t">The false idol of perfection</div><div class="pg">08</div></div>
+          <div class="toc-row"><div class="n">VII</div><div class="t">The hidden cost</div><div class="pg">09</div></div>
+          <div class="toc-row"><div class="n">VIII</div><div class="t">A quiet defiance</div><div class="pg">10</div></div>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px;">Part two · Practise</div>
+          <div class="toc-row"><div class="n">IX</div><div class="t">The mindset shift</div><div class="pg">11</div></div>
+          <div class="toc-row"><div class="n">X</div><div class="t">Anna’s story</div><div class="pg">12</div></div>
+          <div class="toc-row"><div class="n">XI</div><div class="t">The ‘scar’ inventory</div><div class="pg">13</div></div>
+          <div class="toc-row"><div class="n">XII</div><div class="t">Embracing the scaffolding</div><div class="pg">14</div></div>
+          <div class="toc-row"><div class="n">XIII</div><div class="t">Revealing the imperfections</div><div class="pg">15</div></div>
+          <div class="toc-row"><div class="n">XIV</div><div class="t">The outcome</div><div class="pg">16</div></div>
+          <div class="toc-row"><div class="n">XV</div><div class="t">Ten everyday practices</div><div class="pg">17</div></div>
+          <div class="toc-row"><div class="n">XVI</div><div class="t">7-day plan · Greek · journal</div><div class="pg">18</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pno" style="color:rgba(255,255,255,.6)"><b style="color:var(--gold)">02</b> · Contents</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 3. PROLOGUE ============ -->
+<section class="page dense">
+  <div class="split" style="grid-template-columns:460px 1fr;">
+    <div style="position:relative; background:#BFDCEA;">
+      <svg viewBox="0 0 460 720" width="460" height="720" style="position:absolute;inset:0">
+        <defs><linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CCBE3"/><stop offset="1" stop-color="#DCEBF2"/></linearGradient></defs>
+        <rect width="460" height="720" fill="url(#sky3)"/>
+        <circle cx="360" cy="110" r="44" fill="#F2C766"/>
+        <path d="M0 720 V470 C80 450,140 430,200 426 H420 C440 430,450 440,460 446 V720 Z" fill="#C9B99A"/>
+        <path d="M0 720 V540 C150 520,300 525,460 540 V720 Z" fill="#B8A27D"/>
+        <use href="#parthenon" x="20" y="250" width="380" height="190" fill="#F7F3EA"/>
+        <use href="#scaffold" x="320" y="280" width="64" height="150" stroke="#8A6E4B"/>
+        <g fill="#0B3C5D" opacity=".55"><circle cx="120" cy="560" r="6"/><rect x="115" y="566" width="10" height="26" rx="4"/><circle cx="150" cy="566" r="5"/><rect x="146" y="571" width="8" height="22" rx="3"/></g>
+      </svg>
+    </div>
+    <div style="padding:62px 76px 60px 64px;">
+      <div class="eyebrow">I · Prologue</div>
+      <h2 style="margin-top:14px;">Standing on <em>the Acropolis</em></h2>
+      <div class="rule"></div>
+      <p>Let’s go back for a moment. Picture yourself standing on the Acropolis, the Attic sun warming your skin, the marble underfoot polished smooth by millions of footsteps. Before you is the Parthenon.</p>
+      <p>Take a real, honest look at what you saw. It wasn’t a pristine, perfect temple from a history-book illustration. It was a magnificent ruin. It was scarred by millennia of weather, pitted by pollution, and silenced by a catastrophic explosion that blew its roof off centuries ago. It is famously incomplete — many of its most sacred sculptures reside in a museum thousands of miles away. And it is perpetually under construction, draped in the scaffolding of restoration, a crane rising beside its columns.</p>
+      <p>And yet, as you stood there, what did you feel? A sense of disappointment? Or did you feel an overwhelming sense of <b>awe</b>?</p>
+      <p class="lead" style="margin-top:18px; color:var(--aegean); font-size:19px;">Almost everyone feels the same thing: not “what a shame it’s broken,” but “how is it possible that it is still here?”</p>
+    </div>
+  </div>
+  <div class="pno"><b>03</b> · Prologue</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 4. TIMELINE ============ -->
+<section class="page dense" style="background:#fff;">
+  <div class="meander blue" style="top:0"></div>
+  <div style="padding:58px 72px 0;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:40px;">
+      <div><div class="eyebrow">II · A survivor’s story</div><h2 style="margin-top:14px;">2,500 years of <em>enduring</em></h2></div>
+      <p style="max-width:500px; color:var(--muted);">Every crack in the Parthenon has a date and a story. Read its life like a biography, and the scars stop looking like damage — they start looking like proof.</p>
+    </div>
+    <div style="position:relative; margin-top:64px;">
+      <div style="position:absolute; left:0; right:0; top:7px; height:2px; background:linear-gradient(90deg,var(--gold),var(--terra),var(--aegean));"></div>
+      <div class="mini tlbig" style="display:grid; grid-template-columns:repeat(6,1fr); gap:20px; position:relative;">
+        <div><div class="tl-dot"></div><div style="font-family:var(--serif); font-size:26px; color:var(--terra); margin-top:16px;">447 BC</div><h3 style="margin-top:4px">A temple rises</h3><p>Built in the golden age of Athens and dedicated to the goddess Athena, it takes around fifteen years to complete.</p></div>
+        <div><div class="tl-dot"></div><div style="font-family:var(--serif); font-size:26px; color:var(--terra); margin-top:16px;">c. 6th c. AD</div><h3 style="margin-top:4px">A church</h3><p>The temple is converted into a Christian church. Its sculptures and interior are altered to suit a new faith.</p></div>
+        <div><div class="tl-dot"></div><div style="font-family:var(--serif); font-size:26px; color:var(--terra); margin-top:16px;">15th c.</div><h3 style="margin-top:4px">A mosque</h3><p>Under Ottoman rule, it becomes a mosque. Once again, it adapts — and survives.</p></div>
+        <div><div class="tl-dot" style="background:var(--terra); box-shadow:0 0 0 2px var(--terra);"></div><div style="font-family:var(--serif); font-size:26px; color:var(--terra); margin-top:16px;">1687</div><h3 style="margin-top:4px">The explosion</h3><p>During a siege, gunpowder stored inside is struck by a shell. The blast tears out the roof and much of the walls.</p></div>
+        <div><div class="tl-dot"></div><div style="font-family:var(--serif); font-size:26px; color:var(--terra); margin-top:16px;">Early 1800s</div><h3 style="margin-top:4px">The great absence</h3><p>Many of its finest sculptures are removed and shipped abroad, where a large part of them remains today.</p></div>
+        <div><div class="tl-dot" style="background:var(--aegean); box-shadow:0 0 0 2px var(--aegean);"></div><div style="font-family:var(--serif); font-size:26px; color:var(--terra); margin-top:16px;">1975 – today</div><h3 style="margin-top:4px">The scaffolding</h3><p>A long, careful restoration begins — and continues still. A story not yet finished.</p></div>
+      </div>
+    </div>
+    <div class="tip" style="margin-top:64px; display:flex; gap:18px; align-items:center; padding:22px 26px;">
+      <div style="font-family:var(--serif); font-size:34px; color:var(--terra); line-height:1;">✦</div>
+      <p style="font-size:15px;"><b>Think about it:</b> war, religious conversion, an explosion, plunder, pollution and the slow grind of time itself — and still it stands on its hill, the symbol of a whole civilisation. <b>Nothing that happened to it managed to erase what it is.</b></p>
+    </div>
+  </div>
+  <div class="pno"><b>04</b> · Timeline</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 5. SCARS, GAPS, SCAFFOLDING ============ -->
+<section class="page dense">
+  <div style="padding:56px 72px;">
+    <div style="display:grid; grid-template-columns:400px 1fr; gap:52px;">
+      <div>
+        <div class="eyebrow">III · Not in spite of — because of</div>
+        <h2 style="margin-top:14px;">Its power is <em>interwoven</em> with its flaws</h2>
+        <div class="rule"></div>
+        <p>The power of the Parthenon does not exist <i>in spite of</i> its imperfections. Its power is deeply interwoven with them.</p>
+        <p>Imagine, for a moment, a perfect replica — gleaming, complete, freshly built. It might be impressive. But would it move you to silence? Would people travel across the world to stand before it?</p>
+        <p class="quote" style="font-size:21px; color:var(--aegean); margin-top:16px;">You weren’t looking at a static monument. You were witnessing a survivor.</p>
+      </div>
+      <div class="mini" style="display:flex; flex-direction:column; gap:16px;">
+        <div class="card" style="padding:22px 26px; display:grid; grid-template-columns:90px 1fr; gap:22px; align-items:center;">
+          <svg viewBox="0 0 90 90" width="90" height="90"><rect x="20" y="10" width="50" height="76" rx="3" fill="#EDE6D8"/><path d="M38 10 l6 18 l-8 12 l10 16 l-4 14 l6 16" stroke="#C8553D" stroke-width="2.5" fill="none"/></svg>
+          <div><h3>The scars</h3><p>Not just damage, but a testament to its story — its incredible endurance through war, religious conversion and the slow grind of time itself. Each mark records something it lived through.</p></div>
+        </div>
+        <div class="card" style="padding:22px 26px; display:grid; grid-template-columns:90px 1fr; gap:22px; align-items:center;">
+          <svg viewBox="0 0 90 90" width="90" height="90"><rect x="6" y="30" width="78" height="40" fill="#EDE6D8"/><rect x="30" y="30" width="26" height="40" fill="none" stroke="#C8553D" stroke-width="2" stroke-dasharray="4 3"/></svg>
+          <div><h3>The missing pieces</h3><p>The gaps evoke a sense of profound history and loss that a whole building never could. What is absent makes us imagine, wonder and feel — absence has its own eloquence.</p></div>
+        </div>
+        <div class="card" style="padding:22px 26px; display:grid; grid-template-columns:90px 1fr; gap:22px; align-items:center;">
+          <svg viewBox="0 0 120 200" width="90" height="90" preserveAspectRatio="xMidYMid meet"><use href="#scaffold" stroke="#1C6E8C"/></svg>
+          <div><h3>The scaffolding</h3><p>A symbol of ongoing care, of a story that is not yet over. Someone still believes this building is worth the effort — and so it keeps being lovingly repaired.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>05</b> · Three symbols</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 6. THE PRINCIPLE ============ -->
+<section class="page dark dense" style="background:var(--aegean);">
+  <div class="meander" style="top:40px"></div>
+  <svg viewBox="0 0 420 210" width="400" height="200" style="position:absolute; left:70px; bottom:56px;"><use href="#parthenon" fill="rgba(255,255,255,.07)"/></svg>
+  <div style="position:absolute; inset:0; padding:96px 80px 70px; display:grid; grid-template-columns:1.15fr 1fr; gap:64px;">
+    <div>
+      <div class="eyebrow">IV · The principle</div>
+      <p class="quote" style="font-size:31px; line-height:1.38; color:#fff; margin-top:22px;">True beauty, strength and power are not found in flawless perfection, but in <span style="color:var(--gold)">resilient, enduring imperfection.</span></p>
+      <div class="rule"></div>
+      <p>This is the Parthenon Principle. It is the understanding that our “scars” — our failures, our heartbreaks, our mistakes and our vulnerabilities — are not signs of weakness to be hidden in shame.</p>
+      <p>They are the very source of our character, our depth and our unique, human story.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; justify-content:center; gap:20px;">
+      <div style="border:1px solid rgba(217,164,65,.45); border-radius:18px; padding:28px 30px;">
+        <div class="eyebrow" style="font-size:11px;">A Greek saying</div>
+        <div style="font-family:var(--serif); font-size:30px; color:#fff; margin-top:12px;">Παθήματα μαθήματα.</div>
+        <div style="font-size:12px; letter-spacing:.24em; text-transform:uppercase; color:rgba(255,255,255,.6); margin-top:6px;">pathímata mathímata</div>
+        <p class="quote" style="font-size:19px; color:var(--gold); margin-top:12px;">“Sufferings are lessons.”</p>
+        <p style="margin-top:10px;">Greeks say it with a sigh and a nod after something goes wrong. Pain is not wasted; it becomes wisdom. The idea is ancient — the playwright Aeschylus wrote of <i>páthei máthos</i>, “learning through suffering,” nearly 2,500 years ago.</p>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>06</b> · The principle</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 7. EVEN PERFECTION WAS CURVED ============ -->
+<section class="page dense marble">
+  <div class="split" style="grid-template-columns:1fr 520px;">
+    <div style="padding:58px 56px 60px 72px;">
+      <div class="eyebrow">V · A secret in the stone</div>
+      <h2 style="margin-top:14px;">Even its “perfection” was <em>beautifully imperfect</em></h2>
+      <div class="rule"></div>
+      <p>Here is something most visitors never notice. Even when it was brand new, the Parthenon was not built with perfect straight lines. Its architects deliberately built in subtle “imperfections.”</p>
+      <p>The great platform it stands on curves gently upward in the middle. Its columns swell slightly as they rise — a refinement called <b>entasis</b> — and they lean very slightly inward. The corner columns are a little thicker than the rest. Hardly a single line in the building is truly straight.</p>
+      <p>Why? Because the ancient builders understood that the human eye does not see geometry; it sees <b>life</b>. Perfectly straight lines, viewed from a distance, can look sagging, stiff and lifeless. The gentle curves make the temple look balanced, upright — almost as if it is breathing.</p>
+      <p class="quote" style="font-size:21px; color:var(--aegean); margin-top:16px;">The lesson? Even the masterpiece of classical perfection was designed to be human, not flawless.</p>
+    </div>
+    <div style="background:var(--aegean); position:relative; display:flex; flex-direction:column; justify-content:center; padding:50px 48px;" class="dark">
+      <svg viewBox="0 0 420 260" width="424" height="262">
+        <g stroke="#D9A441" stroke-width="2" fill="none">
+          <path d="M20 230 Q210 214 400 230"/>
+          <path d="M60 222 Q58 140 66 60"/><path d="M60 222 Q72 140 66 60" opacity=".35"/>
+          <path d="M150 218 Q146 140 152 60"/><path d="M180 218 Q186 140 180 60"/>
+          <path d="M240 218 Q236 140 242 60"/><path d="M270 218 Q276 140 270 60"/>
+          <path d="M354 222 Q350 140 346 60"/>
+          <path d="M40 56 H380"/>
+        </g>
+        <g fill="#fff" font-family="Inter" font-size="11" letter-spacing="1.5">
+          <text x="140" y="252">THE CURVED PLATFORM</text>
+          <text x="150" y="44">COLUMNS LEAN INWARD</text>
+        </g>
+      </svg>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-top:22px;">
+        <div class="chk"><span style="background:var(--gold)">1</span><p style="font-size:13.5px">A gently arched platform, never flat</p></div>
+        <div class="chk"><span style="background:var(--gold)">2</span><p style="font-size:13.5px">Columns that swell and lean, never rigid</p></div>
+        <div class="chk"><span style="background:var(--gold)">3</span><p style="font-size:13.5px">Thicker corners, to stand strong against the light</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>07</b> · A secret in the stone</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 8. FALSE IDOL ============ -->
+<section class="page dense" style="background:#fff;">
+  <div class="split" style="grid-template-columns:1fr 470px;">
+    <div style="padding:58px 60px 60px 72px;">
+      <div class="eyebrow">VI · Why it matters</div>
+      <h2 style="margin-top:14px;">A world that worships <em>a false idol</em></h2>
+      <div class="rule"></div>
+      <p>Why is this lesson so vital, so revolutionary for us today? Because we live in a world that worships a false idol of perfection.</p>
+      <p>We scroll through social media feeds that are meticulously curated highlight reels, erasing any trace of struggle or failure. We are bombarded with images of flawless bodies, effortless success and perfectly harmonious families. We apply filters to our photos — and to our lives — terrified of revealing the messy, unedited truth.</p>
+      <p>The ancient Greeks had a word for excellence: <b><i>aretí</i></b> (αρετή). But it never meant flawlessness. It meant living up to your full potential — courage, wisdom and character, forged through real effort and real struggle. Somewhere along the way, we confused excellence with perfection.</p>
+      <div style="margin-top:20px; padding:18px 24px; border-left:4px solid var(--terra); background:var(--lime); border-radius:0 12px 12px 0;">
+        <p class="quote" style="font-size:20px; line-height:1.4; color:var(--aegean);">We compare our behind-the-scenes with everyone else’s highlight reel.</p>
+      </div>
+    </div>
+    <div style="background:var(--sand); padding:58px 48px; display:flex; flex-direction:column; justify-content:center;">
+      <div class="tag" style="align-self:flex-start; background:#fff;">Sound familiar?</div>
+      <p style="margin-top:14px; color:var(--muted); font-size:13.5px;">Tick the perfectionist habits you recognise in yourself:</p>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Rewriting a simple email five times</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Only posting your “best” moments online</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Replaying one mistake for days</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Not starting something unless you can do it well</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Hiding struggles, even from close friends</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Feeling like a fraud despite your successes</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>08</b> · Why it matters</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 9. HIDDEN COST ============ -->
+<section class="page dark dense" style="background:linear-gradient(135deg,#0B3C5D,#1C6E8C);">
+  <svg width="1280" height="720" style="position:absolute;inset:0" viewBox="0 0 1280 720">
+    <circle cx="1120" cy="140" r="220" fill="none" stroke="#D9A441" stroke-opacity=".25" stroke-width="1.5"/>
+    <circle cx="1120" cy="140" r="160" fill="none" stroke="#D9A441" stroke-opacity=".2" stroke-width="1.5"/>
+  </svg>
+  <div style="position:relative; padding:66px 72px;">
+    <div class="eyebrow">VII · The hidden cost</div>
+    <h2 style="margin-top:14px; font-size:52px; max-width:980px;">The pursuit of perfection <em>is exhausting</em></h2>
+    <div class="rule"></div>
+    <p style="max-width:960px; font-size:15px;">This relentless pursuit of an unattainable ideal drains us. Worse, it slowly convinces us that our own “imperfect” lives — with all their struggles and setbacks — are somehow less valuable than everyone else’s.</p>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:40px; margin-top:30px;">
+      <div style="border-top:2px solid var(--gold); padding-top:18px;">
+        <h3 style="font-size:21px; color:var(--gold);">Anxiety</h3>
+        <p style="margin-top:10px;">When anything less than flawless feels like failure, every task becomes a test — and every test a source of dread. The mind never rests, because there is always something that could be better.</p>
+      </div>
+      <div style="border-top:2px solid var(--gold); padding-top:18px;">
+        <h3 style="font-size:21px; color:var(--gold);">Impostor syndrome</h3>
+        <p style="margin-top:10px;">Because we only see others’ polished surfaces, our own inner doubts feel unique and shameful. We feel like frauds, waiting to be “found out” — even when we are doing perfectly well.</p>
+      </div>
+      <div style="border-top:2px solid var(--gold); padding-top:18px;">
+        <h3 style="font-size:21px; color:var(--gold);">Fear of trying</h3>
+        <p style="margin-top:10px;">Perhaps the greatest cost of all: a deep-seated fear of trying anything new, lest we fail publicly. The hobby never started, the idea never shared, the dream left untouched in a corner.</p>
+      </div>
+    </div>
+    <div style="margin-top:44px; display:flex; gap:26px; align-items:center; background:rgba(255,255,255,.08); border-radius:18px; padding:24px 30px;">
+      <svg viewBox="0 0 420 210" width="120" height="60" style="flex:none"><use href="#parthenon" fill="#F2C766"/></svg>
+      <p style="font-size:16px;"><b style="color:var(--gold)">The Parthenon’s answer:</b> no one has ever refused to visit it because it isn’t perfect. Millions climb the hill every year precisely <i>because</i> of what it has lived through. Your worth, too, was never in your flawlessness.</p>
+    </div>
+  </div>
+  <div class="pno"><b>09</b> · The hidden cost</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 10. QUIET DEFIANCE ============ -->
+<section class="page dense">
+  <div class="split" style="grid-template-columns:520px 1fr;">
+    <div style="position:relative;">
+      <svg viewBox="0 0 520 720" width="520" height="720" style="position:absolute;inset:0">
+        <defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B3C5D"/><stop offset=".55" stop-color="#C8553D"/><stop offset="1" stop-color="#F2C766"/></linearGradient></defs>
+        <rect width="520" height="720" fill="url(#dusk)"/>
+        <circle cx="260" cy="470" r="90" fill="#F6D27A" opacity=".9"/>
+        <path d="M0 720 V520 C100 500,180 480,240 478 H470 C490 482,505 490,520 498 V720 Z" fill="#082A42"/>
+        <use href="#parthenon" x="40" y="300" width="400" height="200" fill="#082A42"/>
+        <use href="#scaffold" x="372" y="342" width="58" height="140" stroke="#082A42"/>
+        <g fill="#fff" opacity=".8"><circle cx="80" cy="90" r="1.5"/><circle cx="200" cy="60" r="1.2"/><circle cx="400" cy="110" r="1.5"/><circle cx="460" cy="50" r="1"/><circle cx="320" cy="160" r="1"/></g>
+      </svg>
+    </div>
+    <div style="padding:66px 72px 60px 64px;">
+      <div class="eyebrow">VIII · A quiet defiance</div>
+      <h2 style="margin-top:14px;">It stands <em>majestically</em> against it all</h2>
+      <div class="rule"></div>
+      <p>The Parthenon stands in quiet, majestic defiance of our culture of perfection. Every evening, as the sun sets over Athens, it glows gold above the city — not despite its broken pediments and missing columns, but with them.</p>
+      <div style="margin-top:22px; display:flex; flex-direction:column; gap:14px;">
+        <div style="display:flex; gap:18px; align-items:baseline;"><div class="num" style="font-size:34px; color:var(--terra)">i</div><p style="font-size:17px; font-family:var(--serif); color:var(--aegean);">To be scarred is to have <b>survived</b>.</p></div>
+        <div style="display:flex; gap:18px; align-items:baseline;"><div class="num" style="font-size:34px; color:var(--terra)">ii</div><p style="font-size:17px; font-family:var(--serif); color:var(--aegean);">To be incomplete is to be part of a <b>longer story</b>.</p></div>
+        <div style="display:flex; gap:18px; align-items:baseline;"><div class="num" style="font-size:34px; color:var(--terra)">iii</div><p style="font-size:17px; font-family:var(--serif); color:var(--aegean);">To be a “work in progress” is to be <b>alive</b>.</p></div>
+      </div>
+      <p style="margin-top:22px;">The Parthenon Principle gives us permission to stop hiding our humanity and, instead, to see it as the source of our deepest strength. It is an invitation to see ourselves not as flawed products, but as <b>enduring works of art</b> — made more beautiful by the very things we thought diminished us.</p>
+    </div>
+  </div>
+  <div class="pno" style="color:rgba(255,255,255,.7)"><b style="color:var(--gold)">10</b> · A quiet defiance</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 11. MINDSET SHIFT ============ -->
+<section class="page dense" style="background:#fff;">
+  <div class="meander blue" style="top:0"></div>
+  <div style="padding:56px 72px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:40px;">
+      <div><div class="eyebrow">IX · The mindset shift</div><h2 style="margin-top:12px;">From flawless product to <em>enduring art</em></h2></div>
+      <p style="max-width:340px; color:var(--muted);">Integrating the Parthenon Principle is not about abandoning your standards or embracing mediocrity. It is about changing your relationship with failure.</p>
+    </div>
+    <div style="margin-top:28px; display:grid; grid-template-columns:290px 40px 330px 1fr; row-gap:10px; column-gap:14px; align-items:stretch;">
+      <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); font-weight:600; padding-left:20px;">Instead of…</div><div></div>
+      <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--terra); font-weight:600; padding-left:20px;">The Parthenon way…</div>
+      <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); font-weight:600;">Why it works</div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>“My mistakes define me”</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">“My mistakes taught me”</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">A failure becomes data and experience, rather than a verdict on who you are.</p></div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>Hiding scars in shame</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">Seeing scars as proof of survival</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">Shame thrives in secrecy; it fades when a story is understood.</p></div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>Waiting until it’s perfect</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">Starting with scaffolding</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">Everything worthwhile is built in stages. Momentum beats perfection.</p></div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>Sharing only the highlight reel</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">Sharing the honest story</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">People connect through vulnerability, not through polish.</p></div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>Self as a product to fix</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">Self as a work of art in progress</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">Art is never “finished” — and that is exactly what keeps it alive.</p></div>
+    </div>
+  </div>
+  <div class="pno"><b>11</b> · Mindset</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 12. BRINGING IT HOME / ANNA ============ -->
+<section class="page dense">
+  <div class="split" style="grid-template-columns:450px 1fr;">
+    <div class="dark" style="background:var(--terra); padding:64px 52px; position:relative;">
+      <div class="eyebrow" style="color:#FBE3C4;">Part two · Practise</div>
+      <h2 style="margin-top:14px; font-size:46px;">Bringing <em style="color:#FBE3C4">the Parthenon</em> home</h2>
+      <div class="rule" style="background:#FBE3C4"></div>
+      <p style="color:#fff;">Integrating the Parthenon Principle is not about abandoning your standards or embracing mediocrity. The Parthenon was built by master craftsmen, after all.</p>
+      <p style="color:#fff;">It is about fundamentally changing your relationship with failure and imperfection. It is an act of profound <b>self-compassion</b> — and of real <b>courage</b>.</p>
+      <svg viewBox="0 0 420 210" width="300" height="150" style="position:absolute; left:52px; bottom:50px;"><use href="#parthenon" fill="rgba(255,255,255,.16)"/></svg>
+    </div>
+    <div style="padding:60px 72px 60px 64px;">
+      <div class="tag">X · Case study · The “Before”</div>
+      <h2 style="margin-top:16px;">Meet <em>Anna</em></h2>
+      <div class="rule"></div>
+      <p>Anna is a talented graphic designer. Her work is clean, precise and technically excellent. But she is also paralysed by perfectionism. She spends hours agonising over tiny details that no one else would ever notice.</p>
+      <p>She has a deep passion for painting, but a stack of blank canvases sits in her studio, untouched for years, because she’s terrified the work won’t be “perfect.” Her social media is a polished portfolio of her best, finished work, revealing none of the messy process.</p>
+      <p>When a past project received critical feedback, she buried it in shame, viewing it as a permanent stain on her record. She still flinches when anyone mentions it.</p>
+      <p>On a trip to Athens, she climbed the Acropolis and was deeply moved by the Parthenon’s beauty — but she hadn’t yet connected its brokenness to her own internal struggle.</p>
+      <p style="color:var(--sea)"><b>Returning home, the familiar creative anxiety sets in. But the image of the scarred, stunning temple keeps coming back to her. She decides to apply its wisdom to her own life.</b></p>
+    </div>
+  </div>
+  <div class="pno" style="color:rgba(255,255,255,.7)"><b style="color:#fff">12</b> · Anna’s story</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 13. STEP 1 SCAR INVENTORY ============ -->
+<section class="page dense" style="background:#fff;">
+  <div class="split" style="grid-template-columns:1fr 470px;">
+    <div style="padding:56px 56px 60px 72px;">
+      <div style="display:flex; align-items:baseline; gap:16px;"><div class="num" style="color:var(--terra); font-size:72px;">1</div><div class="eyebrow">XI · The Parthenon experiment</div></div>
+      <h2 style="margin-top:8px;">The <em>‘Scar’</em> Inventory</h2>
+      <div class="rule"></div>
+      <p>Anna takes out her journal. Instead of avoiding the memory of the “failed” project, she decides to face it head-on. She writes down the name of the project and, next to it, lists all the feelings of shame and embarrassment it still brings up.</p>
+      <p>Then, on a new page, she writes the heading: <b>“What this Scar Taught Me.”</b> She forces herself to write the story of that project’s endurance within her own career:</p>
+      <div style="display:flex; flex-direction:column; gap:8px; margin:12px 0 4px;">
+        <div class="chk"><span>✓</span><p>She learned how to handle difficult client feedback.</p></div>
+        <div class="chk"><span>✓</span><p>She learned a new software technique to solve a problem.</p></div>
+        <div class="chk"><span>✓</span><p>She learned to build more buffer time into her project plans.</p></div>
+      </div>
+      <p>She realises the “failure” was actually a crucial, if painful, part of her professional education. <b>The scar wasn’t a mark of shame; it was a mark of growth.</b></p>
+    </div>
+    <div style="background:var(--lime); padding:52px 44px;">
+      <div class="eyebrow">Your worksheet</div>
+      <h3 style="margin-top:10px; font-size:24px;">My scar inventory</h3>
+      <div style="margin-top:18px;">
+        <p style="font-weight:600; color:var(--aegean); font-size:13.5px;">The “scar” (a failure or setback I still avoid):</p>
+        <div class="wk-line"></div><div class="wk-line"></div>
+        <p style="font-weight:600; color:var(--aegean); font-size:13.5px; margin-top:16px;">How it made me feel then:</p>
+        <div class="wk-line"></div><div class="wk-line"></div>
+        <p style="font-weight:600; color:var(--aegean); font-size:13.5px; margin-top:16px;">What this scar taught me:</p>
+        <div class="wk-line"></div><div class="wk-line"></div><div class="wk-line"></div>
+      </div>
+      <div class="tip" style="margin-top:20px;"><p><b>Tip:</b> start with a small, “low-stakes” scar. As you get used to the exercise, work up to the bigger ones.</p></div>
+    </div>
+  </div>
+  <div class="pno"><b>13</b> · Step one</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 14. STEP 2 SCAFFOLDING ============ -->
+<section class="page dense">
+  <div class="split" style="grid-template-columns:440px 1fr;">
+    <div class="dark" style="background:var(--aegean); padding:56px 48px; display:flex; flex-direction:column; justify-content:center; gap:16px; position:relative;">
+      <div class="eyebrow">Projects that deserve scaffolding</div>
+      <div style="display:flex; flex-direction:column;">
+        <div style="padding:13px 0; border-bottom:1px solid rgba(255,255,255,.15)"><h3 style="font-size:18px">The hobby you abandoned</h3><p style="font-size:13px; margin-top:4px;">Painting, music, writing, a language — start again, badly, on purpose.</p></div>
+        <div style="padding:13px 0; border-bottom:1px solid rgba(255,255,255,.15)"><h3 style="font-size:18px">The idea you never shared</h3><p style="font-size:13px; margin-top:4px;">Share a rough version. A sketch is allowed to be a sketch.</p></div>
+        <div style="padding:13px 0; border-bottom:1px solid rgba(255,255,255,.15)"><h3 style="font-size:18px">Your home</h3><p style="font-size:13px; margin-top:4px;">Invite friends round before it is “ready.” It never will be.</p></div>
+        <div style="padding:13px 0; border-bottom:1px solid rgba(255,255,255,.15)"><h3 style="font-size:18px">Your health or fitness</h3><p style="font-size:13px; margin-top:4px;">A ten-minute walk counts. Progress, not perfection.</p></div>
+        <div style="padding:13px 0;"><h3 style="font-size:18px">Yourself</h3><p style="font-size:13px; margin-top:4px;">You are allowed to be unfinished. Everyone is.</p></div>
+      </div>
+    </div>
+    <div style="padding:56px 72px 60px 60px;">
+      <div style="display:flex; align-items:baseline; gap:16px;"><div class="num" style="color:var(--terra); font-size:72px;">2</div><div class="eyebrow">XII · The Parthenon experiment</div></div>
+      <h2 style="margin-top:8px;">Embracing <em>the scaffolding</em></h2>
+      <div class="rule"></div>
+      <p>Looking at her blank canvases, Anna makes a new rule inspired by the Parthenon. She tells herself:</p>
+      <p class="quote" style="font-size:21px; color:var(--aegean); margin:12px 0;">“This project is allowed to be a work in progress, forever. It is allowed to have scaffolding.”</p>
+      <p>She gives herself permission to make a “bad” painting. Her goal is not to create a masterpiece, but simply to make a mark. She takes out a canvas and just starts mixing colours, putting down strokes without a grand plan.</p>
+      <p>She decides to document the process, taking photos of the messy palettes, the awkward early stages, the “mistakes.” For the first time, she is <b>embracing the process, not just the polished outcome</b>.</p>
+      <p>Think of the restorers on the Acropolis: they have been working for decades, stone by stone, and no one considers their work a failure because it isn’t finished. The scaffolding itself has become part of the Parthenon’s story.</p>
+    </div>
+  </div>
+  <div class="pno" style="color:rgba(255,255,255,.6)"><b style="color:var(--gold)">14</b> · Step two</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 15. STEP 3 REVEALING ============ -->
+<section class="page dense">
+  <div class="split" style="grid-template-columns:1fr 470px;">
+    <div style="padding:56px 56px 60px 72px;">
+      <div style="display:flex; align-items:baseline; gap:16px;"><div class="num" style="color:var(--terra); font-size:72px;">3</div><div class="eyebrow">XIII · The most courageous step</div></div>
+      <h2 style="margin-top:8px;">Revealing <em>the imperfections</em></h2>
+      <div class="rule"></div>
+      <p>During a coffee with a trusted colleague, the conversation turns to current projects. Instead of presenting a polished front, Anna decides to practise the Parthenon Principle. She says:</p>
+      <p class="quote" style="font-size:19px; color:var(--aegean); margin:12px 0; line-height:1.45;">“I’m actually trying to get back into painting, but I’ve been terrified of it not being good enough. It reminds me of that project from a few years ago, which was really hard for me.”</p>
+      <p>To her surprise, her colleague doesn’t recoil. Instead, she leans in. “Oh my god, I have a story like that too,” she says — and shares her own tale of a project that went wrong.</p>
+      <p>In that moment, the shame evaporates, replaced by a powerful feeling of shared humanity and connection. <b>They weren’t comparing highlight reels; they were connecting over their authentic, imperfect stories.</b></p>
+    </div>
+    <div class="dark" style="background:var(--aegean); padding:54px 46px; display:flex; flex-direction:column; justify-content:center;">
+      <div class="eyebrow">How to share a scar safely</div>
+      <div style="margin-top:14px; display:flex; flex-direction:column;">
+        <div style="display:flex; gap:18px; padding:13px 0; border-bottom:1px solid rgba(255,255,255,.15)"><div style="font-family:var(--serif); color:var(--gold); font-size:26px; width:30px;">i</div><p>Choose someone <b>trustworthy</b> — a friend who has earned the right to hear your story.</p></div>
+        <div style="display:flex; gap:18px; padding:13px 0; border-bottom:1px solid rgba(255,255,255,.15)"><div style="font-family:var(--serif); color:var(--gold); font-size:26px; width:30px;">ii</div><p>Start small: a hesitation, a fear, a past stumble.</p></div>
+        <div style="display:flex; gap:18px; padding:13px 0; border-bottom:1px solid rgba(255,255,255,.15)"><div style="font-family:var(--serif); color:var(--gold); font-size:26px; width:30px;">iii</div><p>Share what it <b>taught</b> you, not just what went wrong.</p></div>
+        <div style="display:flex; gap:18px; padding:13px 0;"><div style="font-family:var(--serif); color:var(--gold); font-size:26px; width:30px;">iv</div><p>Listen in return. Vulnerability invites vulnerability.</p></div>
+      </div>
+      <div style="margin-top:14px; background:rgba(255,255,255,.08); border-radius:12px; padding:14px 18px;"><p style="font-size:13px;"><b style="color:var(--gold)">Remember:</b> the Parthenon doesn’t hide its scars from visitors — yet it doesn’t need to shout about them either. Quiet honesty is enough.</p></div>
+    </div>
+  </div>
+  <div class="pno"><b>15</b> · Step three</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 16. OUTCOME ============ -->
+<section class="page dark dense" style="background:var(--deep);">
+  <div class="meander" style="top:40px; opacity:.5"></div>
+  <svg viewBox="0 0 420 210" width="460" height="230" style="position:absolute; right:40px; bottom:40px;"><use href="#parthenon" fill="rgba(255,255,255,.05)"/></svg>
+  <div style="padding:86px 72px 60px; position:relative;">
+    <div class="eyebrow">XIV · The outcome</div>
+    <h2 style="margin-top:14px; font-size:44px; max-width:1140px;">Standing with <em>the quiet confidence</em> of the Parthenon</h2>
+    <p style="margin-top:18px; max-width:980px;">Anna feels a profound sense of liberation. Nothing dramatic happened — she simply stopped fighting her own imperfection, and started working with it.</p>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:30px;">
+      <div style="border-top:2px solid var(--gold); padding-top:16px;"><h3 style="font-size:19px">The block dissolves</h3><p style="font-size:13.5px; margin-top:8px">The creative block that held her captive for years begins to melt away.</p></div>
+      <div style="border-top:2px solid var(--gold); padding-top:16px;"><h3 style="font-size:19px">Joy in the act</h3><p style="font-size:13.5px; margin-top:8px">She paints regularly, finding joy in the doing — not in the imagined judgement of the final piece.</p></div>
+      <div style="border-top:2px solid var(--gold); padding-top:16px;"><h3 style="font-size:19px">Braver work</h3><p style="font-size:13.5px; margin-top:8px">Her design work becomes more confident and creative, because she is less afraid to take risks.</p></div>
+      <div style="border-top:2px solid var(--gold); padding-top:16px;"><h3 style="font-size:19px">A kinder mirror</h3><p style="font-size:13.5px; margin-top:8px">Most importantly, her relationship with herself has changed at its foundations.</p></div>
+    </div>
+    <p class="quote" style="font-size:22px; line-height:1.45; margin-top:34px; max-width:1080px; color:#fff;">When she looks in the mirror, she no longer sees a collection of flaws to be fixed. She sees a person who has endured, who has learned, who is still growing. She sees her own <span style="color:var(--gold)">enduring, imperfect and powerful beauty.</span></p>
+  </div>
+  <div class="pno"><b>16</b> · The outcome</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 17. TEN PRACTICES ============ -->
+<section class="page dense" style="background:#fff;">
+  <div style="padding:52px 72px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:40px;">
+      <div><div class="eyebrow">XV · Beyond Anna’s story</div><h2 style="margin-top:12px;">Ten everyday ways to <em>live the principle</em></h2></div>
+      <p style="max-width:400px; color:var(--muted);">Pick one or two to start. And if you forget, or do them imperfectly? That is rather the point.</p>
+    </div>
+    <div class="mini" style="display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:28px;">
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">01</div><h3 style="margin-top:6px">“Good enough” deadline</h3><p>Decide in advance when a task is finished — and stop there.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">02</div><h3 style="margin-top:6px">Post the process</h3><p>Share a work-in-progress photo or a “before,” not only the polished “after.”</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">03</div><h3 style="margin-top:6px">The lesson log</h3><p>Each week, write one mistake and one thing it taught you.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">04</div><h3 style="margin-top:6px">Begin badly</h3><p>Try something new where you are a total beginner. Enjoy being bad at it.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">05</div><h3 style="margin-top:6px">Unfilter one photo</h3><p>Share a picture of yourself as you really are, without edits.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">06</div><h3 style="margin-top:6px">Speak like a friend</h3><p>When you make a mistake, talk to yourself as you would to someone you love.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">07</div><h3 style="margin-top:6px">Say “I don’t know”</h3><p>Admit uncertainty out loud. It builds trust far faster than pretending.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">08</div><h3 style="margin-top:6px">Curate your feed</h3><p>Unfollow accounts that leave you feeling “less than.” Follow honest ones.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">09</div><h3 style="margin-top:6px">Keep a souvenir</h3><p>A photo of the Parthenon on your desk, as a daily reminder of beautiful endurance.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">10</div><h3 style="margin-top:6px">Say it out loud</h3><p>When shame rises, whisper “pathímata mathímata” — sufferings are lessons.</p></div>
+    </div>
+  </div>
+  <div class="pno"><b>17</b> · Everyday practices</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 18. 7-DAY PLAN ============ -->
+<section class="page" style="background:#fff;">
+  <div class="pad" style="padding-top:56px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+      <div><div class="eyebrow">XVI · Your turn</div><h2 style="margin-top:14px;">A 7-day <em>Parthenon</em> starter plan</h2></div>
+      <p style="max-width:400px; font-size:14px; color:var(--muted); text-align:right;">One small act of courage a day. Skip a day? Your plan now has a scar — carry on anyway.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:14px; margin-top:38px;">
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 1</div><h3 style="font-size:19px; margin-top:10px;">Name a scar</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Write down one past “failure” you still avoid thinking about.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 2</div><h3 style="font-size:19px; margin-top:10px;">Its lessons</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Under “What this scar taught me,” list at least three things.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 3</div><h3 style="font-size:19px; margin-top:10px;">Make a mark</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Start a project you’ve been avoiding. Aim for messy, not masterful.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div class="dark" style="background:var(--aegean); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--gold); font-weight:700;">DAY 4</div><h3 style="font-size:19px; margin-top:10px;">Good enough</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Finish one task at “good enough” and send it — without the final polish.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 5</div><h3 style="font-size:19px; margin-top:10px;">Document</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Photograph your project’s messy middle. Keep the picture.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 6</div><h3 style="font-size:19px; margin-top:10px;">Share a story</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Tell a trusted friend about one struggle — and what it taught you.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 7</div><h3 style="font-size:19px; margin-top:10px;">The mirror</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Look at yourself and name three things you have survived. Say “thank you.”</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+    </div>
+  </div>
+  <div class="pno"><b>18</b> · 7-day plan</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 19. POCKET GREEK + JOURNAL ============ -->
+<section class="page">
+  <div class="split" style="grid-template-columns:1fr 1fr;">
+    <div style="padding:56px 52px 60px 72px;">
+      <div class="eyebrow">Pocket Greek</div>
+      <h2 style="margin-top:12px; font-size:40px;">Words for <em>enduring beauty</em></h2>
+      <div style="margin-top:22px; display:flex; flex-direction:column; gap:10px;">
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Pathímata mathímata</h3><span class="gr" style="color:var(--sea); font-size:17px">παθήματα μαθήματα</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">“Sufferings are lessons” — pain turned into wisdom.</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Aretí</h3><span class="gr" style="color:var(--sea); font-size:17px">αρετή</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">Excellence of character — not flawlessness.</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Antochí</h3><span class="gr" style="color:var(--sea); font-size:17px">αντοχή</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">Endurance, resilience — the strength to last.</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Oulí</h3><span class="gr" style="color:var(--sea); font-size:17px">ουλή</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">A scar — the mark of a wound that has healed.</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Entasis</h3><span class="gr" style="color:var(--sea); font-size:17px">ἔντασις</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">The gentle swelling of a column — a built-in “imperfection.”</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Akrópoli</h3><span class="gr" style="color:var(--sea); font-size:17px">Ακρόπολη</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">“The high city” — the rock where the Parthenon stands.</p></div>
+      </div>
+    </div>
+    <div style="background:var(--sand); padding:56px 64px;">
+      <div class="eyebrow">Reflect</div>
+      <h2 style="margin-top:12px; font-size:40px;">Questions for <em>your journal</em></h2>
+      <div style="margin-top:22px; display:flex; flex-direction:column; gap:16px;">
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">1. What did I feel standing before the Parthenon?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">2. Which of my “scars” am I still hiding?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">3. What has a past failure taught me?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">4. What “blank canvas” am I afraid to start?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">5. Who could I share an honest story with?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">6. What have I survived that I rarely give myself credit for?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>19</b> · Pocket Greek</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 20. BACK COVER ============ -->
+<section class="page dark" style="background:linear-gradient(180deg,#082A42,#0B3C5D);">
+  <svg width="1280" height="720" style="position:absolute;inset:0" viewBox="0 0 1280 720">
+    <path d="M300 720 V640 C420 610,520 596,600 594 H900 C960 600,1000 615,1020 640 V720 Z" fill="#06263C"/>
+    <use href="#parthenon" x="530" y="478" width="230" height="115" fill="#F2C766" opacity=".9"/>
+    <use href="#scaffold" x="712" y="500" width="34" height="90" stroke="#D9A441" opacity=".8"/>
+  </svg>
+  <div class="meander" style="top:40px; left:60px; right:60px; width:auto;"></div>
+  <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; text-align:center; padding-top:110px;">
+    <div class="eyebrow">Remember</div>
+    <p class="quote" style="font-size:42px; line-height:1.3; color:#fff; margin-top:24px; max-width:1000px;">To be scarred is to have survived.<br>To be a work in progress is to be <span style="color:var(--gold)">alive.</span></p>
+    <div style="font-family:var(--serif); font-size:24px; color:var(--gold); margin-top:20px; font-style:italic;">Παθήματα μαθήματα.</div>
+    <p style="margin-top:30px; font-size:13px; letter-spacing:.3em; text-transform:uppercase; color:rgba(255,255,255,.75)">Discover more Greek life lessons at</p>
+    <p style="font-family:var(--serif); font-size:28px; color:#fff; margin-top:8px;">www.GoGreekForADay.com</p>
+  </div>
+  <div class="site">www.GoGreekForADay.com</div>
+</section>
+
+</body>
+</html>
