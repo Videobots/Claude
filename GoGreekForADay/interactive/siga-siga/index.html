@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Siga-Siga Café</title>
+<meta name="claude:search" content="An interactive Greek seaside café where the challenge is to do nothing for sixty seconds while tempting notifications drift past, a boat crosses the bay and the ice melts in a freddo espresso. It also has a short quiz that finds your pace of life, a guided one-minute breathing break and a seven-day slow-living plan to tick off. Illustrated in Aegean blue, whitewash and sunset gold, like a mindful anti-game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#071f33);--ink:light-dark(#0c2b40,#eaf3f8);--soft:light-dark(#4b6475,#a9c2d1);
+  --sea:#0f5f8c;--deep:#082a42;--sun:#f4c542;--pink:#d6336c;--white:light-dark(#f6f9fb,#0c2c45);--line:light-dark(#d8e4ec,#1d4462)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif Display",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:21px}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+button{font:600 16px/1 Inter,sans-serif;min-height:46px;padding:0 22px;border-radius:999px;border:0;cursor:pointer;background:var(--sea);color:#fff}
+button.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.lede{font-size:17px;color:var(--soft);max-width:62ch;margin-top:12px}
+.gr{font-family:"Noto Serif Display",serif;font-style:italic}
+
+/* top */
+header{background:var(--deep);color:#fff;padding:14px max(5vw,16px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header b{font-family:"Noto Serif Display",serif;font-weight:600;font-size:18px}
+header nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+header nav a{text-decoration:none;opacity:.85}
+
+/* hero */
+#hero{background:var(--deep);color:#fff;padding-bottom:0}
+#hero .intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end}
+#hero .lede{color:#bcd3e2}
+.rules{font-size:15px;color:#d7e6ef;display:grid;gap:6px}
+.rules span{display:flex;gap:10px}.rules i{font-style:normal;color:var(--sun)}
+@media(max-width:760px){#hero .intro{grid-template-columns:1fr}}
+.stage{position:relative;margin-top:26px;border-radius:22px 22px 0 0;overflow:hidden;height:clamp(420px,62vh,600px);background:#9ccbe4;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;left:16px;right:16px;top:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
+.hud>*{pointer-events:auto}
+.clock{display:flex;align-items:center;gap:10px;background:rgba(8,42,66,.72);color:#fff;padding:8px 14px 8px 8px;border-radius:999px;font-size:14px}
+.clock svg{position:static;width:40px;height:40px}
+#status{font-weight:500}
+.note{position:absolute;max-width:260px;background:#fff;color:#0c2b40;border-radius:14px;padding:10px 14px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center;transition:opacity 1.2s,transform 1.2s;cursor:pointer}
+.note b{display:block;font-size:12px;color:#7890a0;font-weight:600}
+.note .dot{width:30px;height:30px;border-radius:8px;flex:none;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
+.note.gone{opacity:0;transform:translateY(-14px)}
+.say{position:absolute;left:9%;top:30%;background:#fff;color:#0c2b40;padding:10px 14px;border-radius:14px 14px 14px 4px;font-family:"Noto Serif Display",serif;font-style:italic;font-size:18px;box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;transition:opacity .4s;pointer-events:none;max-width:220px}
+.say.on{opacity:1}
+.cover{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,42,66,.55);padding:16px}
+.cover[hidden]{display:none}
+.card{background:#fff;color:#0c2b40;border-radius:20px;padding:26px 26px;max-width:460px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.card h3{font-size:26px}
+.card p{margin-top:10px;color:#4b6475}
+.card .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.card ul{text-align:left;margin:14px 0 0;padding-left:20px;color:#4b6475;font-size:15px}
+.stats{display:flex;justify-content:center;gap:22px;margin-top:14px}
+.stats div{font-size:13px;color:#4b6475}.stats strong{display:block;font-family:"Noto Serif Display",serif;font-size:30px;color:var(--sea)}
+#drops circle{animation:drip 7s linear infinite}
+@keyframes drip{0%{transform:translateY(0);opacity:0}10%{opacity:.9}90%{opacity:.9}100%{transform:translateY(120px);opacity:0}}
+#waves path{animation:sway 9s ease-in-out infinite alternate}
+@keyframes sway{to{transform:translateX(-40px)}}
+@media(prefers-reduced-motion:reduce){#drops circle,#waves path{animation:none}.note{transition:none}}
+
+/* quiz */
+#pace{background:var(--white)}
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px}
+@media(max-width:820px){.quiz{grid-template-columns:1fr}}
+.qbox{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px}
+.prog{display:flex;gap:6px;margin-bottom:18px}.prog i{flex:1;height:6px;border-radius:3px;background:var(--line)}.prog i.on{background:var(--sea)}
+.qbox h3{font-size:22px}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opts button{background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:14px;text-align:left;padding:14px 16px;min-height:52px;font-weight:500;line-height:1.35}
+.opts button:hover{border-color:var(--sea)}
+.opts button.pick{background:var(--sea);color:#fff;border-color:var(--sea)}
+.qnav{display:flex;justify-content:space-between;margin-top:16px;gap:10px}
+.scale{display:grid;gap:10px;align-content:start}
+.tier{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;padding:14px 16px;border-radius:16px;border:1px solid var(--line)}
+.tier.you{background:var(--deep);color:#fff;border-color:var(--deep)}
+.tier.you p{color:#bcd3e2}
+.tier strong{font-family:"Noto Serif Display",serif;font-size:19px}
+.tier p{font-size:14px;color:var(--soft)}
+.bar{height:10px;border-radius:5px;background:linear-gradient(90deg,#e4572e,var(--sun),#3fa7d6,var(--sea))}
+.result{margin-top:16px;padding:18px;border-radius:16px;background:var(--white)}
+.result ul{margin:10px 0 0;padding-left:20px}
+
+/* volta */
+#volta{background:var(--sea);color:#fff}
+#volta .lede{color:#cfe4f1}
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:center}
+@media(max-width:820px){.vgrid{grid-template-columns:1fr}}
+.steps{display:grid;gap:10px}
+.steps div{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.08);transition:background .4s}
+.steps div.on{background:#fff;color:#0c2b40}
+.steps b{font-family:"Noto Serif Display",serif;font-size:22px;width:28px;color:var(--sun)}
+.steps div.on b{color:var(--pink)}
+.breath{display:grid;place-items:center;aspect-ratio:1;max-width:380px;width:100%;margin:0 auto;position:relative}
+.breath .ring{position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(255,255,255,.35)}
+.breath .orb{width:42%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a6,var(--sun) 55%,#e0a521);box-shadow:0 0 80px rgba(244,197,66,.5);transition:width 4s ease-in-out}
+.breath .lab{position:absolute;bottom:-6px;left:0;right:0;text-align:center;font-family:"Noto Serif Display",serif;font-size:24px}
+.vbtn{display:flex;gap:10px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+#volta button{background:#fff;color:var(--sea)}
+
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:28px}
+@media(max-width:900px){.plan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.day{border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;position:relative;background:var(--bg)}
+.day input{position:absolute;opacity:0;pointer-events:none}
+.day small{font-weight:600;color:var(--pink);font-size:13px}
+.day strong{font-family:"Noto Serif Display",serif;font-size:19px;line-height:1.15}
+.day span{font-size:14px;color:var(--soft)}
+.day em{margin-top:auto;font-style:normal;font-size:13px;display:flex;align-items:center;gap:8px;color:var(--soft)}
+.day em::before{content:"";width:20px;height:20px;border-radius:50%;border:2px solid var(--line)}
+.day:has(input:checked){background:var(--deep);color:#fff;border-color:var(--deep)}
+.day:has(input:checked) span{color:#bcd3e2}
+.day:has(input:checked) em{color:var(--sun)}
+.day:has(input:checked) em::before{background:var(--sun);border-color:var(--sun)}
+.day:has(input:focus-visible){outline:3px solid var(--sun);outline-offset:3px}
+.beads{display:flex;align-items:center;gap:6px;margin-top:22px;flex-wrap:wrap}
+.beads i{width:22px;height:22px;border-radius:50%;background:var(--line)}
+.beads i.on{background:var(--sun);box-shadow:inset -3px -3px 0 rgba(0,0,0,.12)}
+.beads span{margin-left:10px;color:var(--soft);font-size:15px}
+
+/* words + footer */
+#words{background:var(--white)}
+.words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+@media(max-width:820px){.words{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.word{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:left;color:var(--ink);min-height:150px;display:flex;flex-direction:column;gap:6px;font-weight:400;line-height:1.4}
+.word .g{font-family:"Noto Serif Display",serif;font-size:28px;color:var(--sea)}
+.word .t{font-weight:600}
+.word .m{color:var(--soft);font-size:14px;display:none}
+.word.open .m{display:block}
+.word .h{color:var(--soft);font-size:13px;margin-top:auto}
+.word.open .h{display:none}
+footer{background:var(--deep);color:#fff}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+footer p{color:#bcd3e2;margin-top:10px}
+footer a.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--sun);color:#082a42;text-decoration:none;font-weight:600}
+footer small{display:block;margin-top:14px;color:#8fb0c4;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+  <b>Go Greek For A Day</b>
+  <nav><a href="#cafe">The café</a><a href="#pace">Your pace</a><a href="#volta">The volta</a><a href="#plan">7-day plan</a></nav>
+</header>
+
+<section id="hero" class="band">
+  <div class="wrap">
+    <div class="intro" id="cafe">
+      <div>
+        <h1>The Siga-Siga Café</h1>
+        <p class="lede">You’ve finished your freddo espresso. No one has brought the bill. The waiter is chatting with a fisherman. Can you sit here for sixty seconds — and do absolutely nothing?</p>
+      </div>
+      <div class="rules">
+        <span><i>i</i> Take a seat, then don’t click, tap or press anything.</span>
+        <span><i>ii</i> Notifications will appear. Let them drift away.</span>
+        <span><i>iii</i> Look around. The café rewards those who notice.</span>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-label="A seaside café in Greece at the end of the afternoon">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0" stop-color="#6fb4dc"/><stop id="s2" offset="1" stop-color="#cfe8f3"/></linearGradient>
+          <linearGradient id="seag" x1="0" y1="0" x2="0" y2="1"><stop id="w1" offset="0" stop-color="#2a86b8"/><stop offset="1" stop-color="#0f5f8c"/></linearGradient>
+          <linearGradient id="glassg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></linearGradient>
+          <linearGradient id="coffee" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6a45"/><stop offset="1" stop-color="#5e3a22"/></linearGradient>
+        </defs>
+        <rect width="1200" height="600" fill="url(#sky)"/>
+        <circle id="sun" cx="860" cy="120" r="46" fill="#fbe08a"/>
+        <circle id="sunglow" cx="860" cy="120" r="110" fill="#fbe08a" opacity=".25"/>
+        <!-- far islands -->
+        <path d="M520 312 C580 280 640 270 700 290 C760 268 820 276 880 312 Z" fill="#7fa9c0" opacity=".8"/>
+        <path d="M900 312 C960 296 1040 290 1120 312 Z" fill="#8fb6cb" opacity=".7"/>
+        <!-- sea -->
+        <rect y="310" width="1200" height="290" fill="url(#seag)"/>
+        <g id="glitter" stroke="#fde9a8" stroke-linecap="round" opacity=".7"><path d="M800 330 H920" stroke-width="3"/><path d="M820 350 H900" stroke-width="3"/><path d="M835 370 H885" stroke-width="2"/></g>
+        <g id="waves" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"><path d="M0 400 q40 -10 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/><path d="M-40 440 q40 -10 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/></g>
+        <!-- boat -->
+        <g id="boat" transform="translate(-260,300)">
+          <path d="M0 24 Q10 44 34 46 H120 Q140 44 148 22 Z" fill="#fff"/>
+          <path d="M4 32 Q16 44 34 44 H120 Q136 44 144 32" fill="none" stroke="#0f5f8c" stroke-width="5"/>
+          <rect x="0" y="20" width="150" height="5" fill="#f4c542"/>
+          <rect x="80" y="2" width="34" height="20" rx="2" fill="#fff"/><rect x="80" y="0" width="34" height="4" fill="#0f5f8c"/>
+          <path d="M50 20 V-14" stroke="#8a6e4b" stroke-width="3"/>
+        </g>
+        <!-- gull -->
+        <path id="gull" d="M0 0 q10 -10 20 0 q10 -10 20 0" fill="none" stroke="#173a52" stroke-width="3" stroke-linecap="round" transform="translate(1300,160)"/>
+        <!-- café wall left with door -->
+        <rect x="0" y="40" width="250" height="460" fill="#f6f1e6"/>
+        <path d="M70 500 V250 Q125 190 180 250 V500 Z" fill="#0f5f8c"/>
+        <path d="M70 500 V250 Q125 190 180 250 V500 Z" fill="#082a42" opacity=".2" transform="translate(4,0)"/>
+        <g fill="#d6336c"><circle cx="230" cy="70" r="24"/><circle cx="200" cy="50" r="20"/><circle cx="246" cy="104" r="18"/><circle cx="168" cy="36" r="14"/></g>
+        <g fill="#5f7d3a"><ellipse cx="214" cy="86" rx="12" ry="6"/><ellipse cx="182" cy="62" rx="10" ry="5"/></g>
+        <!-- waiter in doorway -->
+        <g id="waiter" transform="translate(98,300)">
+          <circle cx="30" cy="16" r="15" fill="#c99a70"/>
+          <path d="M14 10 Q16 -4 30 -2 Q46 0 46 14 Z" fill="#2b2b2b"/>
+          <path d="M12 34 H48 L52 150 H8 Z" fill="#fff"/>
+          <path d="M12 34 H48 L46 60 H14 Z" fill="#082a42"/>
+          <rect x="14" y="98" width="36" height="52" fill="#082a42"/>
+          <path d="M8 150 L6 200 H22 L26 150 M34 150 L38 200 H54 L52 150" fill="#082a42"/>
+          <path d="M48 40 Q70 60 62 90" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <circle id="smoke" cx="66" cy="70" r="0"/>
+        </g>
+        <!-- awning -->
+        <g><rect x="0" y="0" width="1200" height="40" fill="#fff"/>
+          <g fill="#0f5f8c"><rect x="0" width="50" height="40"/><rect x="100" width="50" height="40"/><rect x="200" width="50" height="40"/><rect x="300" width="50" height="40"/><rect x="400" width="50" height="40"/><rect x="500" width="50" height="40"/><rect x="600" width="50" height="40"/><rect x="700" width="50" height="40"/><rect x="800" width="50" height="40"/><rect x="900" width="50" height="40"/><rect x="1000" width="50" height="40"/><rect x="1100" width="50" height="40"/></g>
+          <path d="M0 40 q25 18 50 0 q25 18 50 0 q25 18 50 0 q25 18 50 0 q25 18 50 0 q25 18 50 0 q25 18 50 0 q25 18 50 0 q25 18 50 0 q25 18 50 0 q25 18 50 0 q25 18 50 0 q25 18 50 0 q25 18 50 0 q25 18 50 0 q25 18 50 0 q25 18 50 0 q25 18 50 0 q25 18 50 0 q25 18 50 0 q25 18 50 0 q25 18 50 0 q25 18 50 0 q25 18 50 0" fill="#fff"/>
+        </g>
+        <!-- quay -->
+        <rect y="500" width="1200" height="100" fill="#d9c9a8"/>
+        <rect y="500" width="1200" height="8" fill="#c4b18c"/>
+        <!-- cat -->
+        <g id="cat" transform="translate(1300,470)">
+          <ellipse cx="30" cy="22" rx="28" ry="14" fill="#e8913a"/>
+          <circle cx="58" cy="10" r="11" fill="#e8913a"/>
+          <path d="M51 2 L54 -9 L60 0 Z M60 0 L66 -8 L67 4 Z" fill="#e8913a"/>
+          <path d="M4 18 Q-12 4 -6 -10" stroke="#e8913a" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M12 32 V40 M24 34 V42 M40 34 V42 M50 30 V40" stroke="#c97424" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <!-- table + glass -->
+        <ellipse cx="860" cy="560" rx="300" ry="62" fill="#ffffff"/>
+        <ellipse cx="860" cy="556" rx="300" ry="56" fill="#f6f1e6"/>
+        <g transform="translate(800,330)">
+          <ellipse cx="60" cy="222" rx="58" ry="10" fill="#000" opacity=".12"/>
+          <path d="M4 0 H116 L104 220 H16 Z" fill="url(#glassg)" stroke="#fff" stroke-width="2.5"/>
+          <path id="liquid" d="M14 70 H106 L98 214 H22 Z" fill="url(#coffee)"/>
+          <path id="foam" d="M12 46 H108 L106 72 H14 Z" fill="#e9d6b8"/>
+          <g id="ice" fill="#ffffff" fill-opacity=".75" stroke="#fff">
+            <rect id="ice1" x="24" y="80" width="34" height="30" rx="6" transform="rotate(-12 41 95)"/>
+            <rect id="ice2" x="60" y="96" width="32" height="28" rx="6" transform="rotate(10 76 110)"/>
+            <rect id="ice3" x="38" y="128" width="30" height="26" rx="6" transform="rotate(-4 53 141)"/>
+          </g>
+          <rect x="74" y="-70" width="8" height="160" rx="3" fill="#d6336c" transform="rotate(10 78 10)"/>
+          <g id="drops" fill="#ffffff">
+            <circle cx="10" cy="60" r="3" style="animation-delay:0s"/><circle cx="110" cy="40" r="2.6" style="animation-delay:2s"/><circle cx="20" cy="110" r="2.4" style="animation-delay:4.5s"/><circle cx="104" cy="90" r="3" style="animation-delay:1.2s"/>
+          </g>
+        </g>
+        <!-- phone face down -->
+        <g transform="translate(1000,520)"><rect width="90" height="44" rx="10" fill="#1d2b36" transform="skewX(-20)"/></g>
+      </svg>
+
+      <div class="hud">
+        <div class="clock">
+          <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="4"/><circle id="ring" cx="20" cy="20" r="16" fill="none" stroke="#f4c542" stroke-width="4" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="100.5" transform="rotate(-90 20 20)"/></svg>
+          <span id="status">Take a seat to begin</span>
+        </div>
+      </div>
+      <div class="say" id="say">Siga-siga…</div>
+      <div id="notes"></div>
+
+      <div class="cover" id="start">
+        <div class="card">
+          <h3>Sit down. Stay a minute.</h3>
+          <p>For sixty seconds, don’t click or tap anything. Every impatient tap sends the clock back a little. Phones down, shoulders down.</p>
+          <div class="row"><button id="go">Take a seat</button></div>
+        </div>
+      </div>
+      <div class="cover" id="end" hidden>
+        <div class="card">
+          <h3>Sixty seconds. Nothing happened — and everything did.</h3>
+          <div class="stats">
+            <div><strong id="letgo">0</strong>notifications let go</div>
+            <div><strong id="taps">0</strong>impatient taps</div>
+          </div>
+          <p>While you sat still, a fishing boat crossed the bay, a cat found its way along the quay, the sun slipped lower and the ice in your glass slowly melted.</p>
+          <p class="gr" style="color:#0f5f8c;font-size:19px;margin-top:12px">You didn’t lose a minute. You created one.</p>
+          <div class="row"><button id="stay">Stay a little longer</button><button id="again" class="ghost" style="color:#0f5f8c">Sit down again</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pace" class="band">
+  <div class="wrap">
+    <h2>What’s your pace?</h2>
+    <p class="lede">Six quick questions. Somewhere between a sprint and an island afternoon, there is your pace — and a few Greek habits to bring it home.</p>
+    <div class="quiz">
+      <div class="qbox" id="qbox"></div>
+      <div class="scale" id="scale"></div>
+    </div>
+  </div>
+</section>
+
+<section id="volta" class="band">
+  <div class="wrap">
+    <h2>Take a one-minute volta</h2>
+    <p class="lede">A <span class="gr">vólta</span> is a Greek stroll taken for its own sake. Between two tasks or two meetings, give yourself this tiny one — close the last “tab” before you open the next.</p>
+    <div class="vgrid">
+      <div class="steps" id="steps"></div>
+      <div>
+        <div class="breath"><div class="ring"></div><div class="orb" id="orb"></div><div class="lab" id="blab">Ready when you are</div></div>
+        <div class="vbtn"><button id="vgo">Start the volta</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="plan" class="band">
+  <div class="wrap">
+    <h2>Your 7-day siga-siga plan</h2>
+    <p class="lede">One small practice a day. Keep each one as you add the next. Tap a day when you’ve done it — this browser remembers your beads.</p>
+    <div class="plan" id="days"></div>
+    <div class="beads" id="beads"></div>
+  </div>
+</section>
+
+<section id="words" class="band">
+  <div class="wrap">
+    <h2>Pocket Greek for slow living</h2>
+    <p class="lede">Tap a word to reveal its meaning.</p>
+    <div class="words" id="wordlist"></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <h2>Life is not a race to be won, but a journey to be savoured.</h2>
+      <p>The full illustrated guide <span class="gr">The Wisdom of Siga-Siga</span> takes you deeper: the rhythm of a Greek day, Mark’s story step by step, ten everyday practices and journal pages.</p>
+    </div>
+    <div>
+      <a class="cta" href="https://www.GoGreekForADay.com">Visit www.GoGreekForADay.com</a>
+      <small>Σιγά-σιγά — slowly, slowly.</small>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const saved=(()=>{try{return JSON.parse(localStorage.getItem('ggfad-siga')||'{}')}catch(e){return{}}})();
+const S={answers:saved.answers||[],q:saved.q||0,days:saved.days||[]};
+const store=()=>{try{localStorage.setItem('ggfad-siga',JSON.stringify(S))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>S);
+
+/* ---------- café ---------- */
+const GOAL=60, PENALTY=8;
+const notes=[
+  {t:5,c:'#e4572e',a:'Mail',b:'3 new emails',m:'“Quick question about Friday…”',x:62,y:20},
+  {t:13,c:'#3f7bd6',a:'Calendar',b:'Meeting in 10 minutes',m:'Weekly sync — join now?',x:8,y:58},
+  {t:21,c:'#d6336c',a:'Social',b:'You have 12 new likes',m:'See who liked your photo',x:60,y:62},
+  {t:30,c:'#5b8c3a',a:'Chat',b:'“u there??”',m:'Tap to reply',x:30,y:16},
+  {t:39,c:'#7a5bd6',a:'News',b:'Breaking: something happened',m:'Read the full story',x:64,y:34},
+  {t:50,c:'#e0a521',a:'Reminder',b:'Don’t forget to be productive',m:'Tap to see your to-do list',x:12,y:30}
+];
+const lines=['Siga-siga…','Where are you rushing to?','The sea isn’t going anywhere.','Relax — the bill can wait.','Sit. Look at the sea.','Avrio, avrio… tomorrow.'];
+let t=0,running=false,bonus=false,last=0,taps=0,letgo=0,shown=new Set(),sayT;
+const stage=$('stage'),ring=$('ring'),status=$('status');
+let visible=true;
+new IntersectionObserver(e=>{visible=e[0].isIntersecting},{threshold:.35}).observe(stage);
+
+const mix=(a,b,k)=>{const p=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));const A=p(a),B=p(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*k).toString(16).padStart(2,'0')).join('')};
+const ease=k=>k<0?0:k>1?1:k;
+function paint(){
+  const k=ease(t/GOAL);
+  $('s1').setAttribute('stop-color',mix('#6fb4dc','#e6875a',k));
+  $('s2').setAttribute('stop-color',mix('#cfe8f3','#fbd38d',k));
+  $('w1').setAttribute('stop-color',mix('#2a86b8','#c07a6a',k*.7));
+  const cy=120+k*170,cx=860-k*40;
+  ['sun','sunglow'].forEach(i=>{$(i).setAttribute('cy',cy);$(i).setAttribute('cx',cx)});
+  $('sun').setAttribute('fill',mix('#fbe08a','#f59f4a',k));
+  $('glitter').setAttribute('opacity',.4+k*.5);
+  // boat crosses 12s → 44s
+  const bk=ease((t-12)/32);$('boat').setAttribute('transform',`translate(${-260+bk*1600},${300})`);
+  // gull 4 → 20
+  const gk=ease((t-4)/16);$('gull').setAttribute('transform',`translate(${1300-gk*1500},${160-Math.sin(gk*6)*20})`);
+  // cat 28 → 50 walks to sit at 640
+  const ck=ease((t-28)/18);$('cat').setAttribute('transform',`translate(${1300-ck*700},470)`);
+  // ice melts
+  const ik=1-ease(t/GOAL)*.65;['ice1','ice2','ice3'].forEach((i,n)=>{const r=$(i);r.style.transformBox='fill-box';r.style.transformOrigin='center';r.style.transform=`scale(${Math.max(.2,ik-n*.08)})`});
+  $('foam').setAttribute('opacity',1-ease(t/GOAL)*.6);
+  ring.setAttribute('stroke-dashoffset',100.5*(1-ease(t/GOAL)));
+}
+function say(){
+  const s=$('say');s.textContent=lines[Math.floor(Math.random()*lines.length)];s.classList.add('on');
+  clearTimeout(sayT);sayT=setTimeout(()=>s.classList.remove('on'),2200);
+}
+function popNote(n,i){
+  const el=document.createElement('div');el.className='note';el.style.left=n.x+'%';el.style.top=n.y+'%';
+  el.innerHTML=`<div class="dot" style="background:${n.c}">${n.a[0]}</div><div><b>${n.a}</b>${n.b}<br><span style="color:#7890a0;font-size:13px">${n.m}</span></div>`;
+  $('notes').appendChild(el);
+  let touched=false;
+  el.addEventListener('pointerdown',()=>{touched=true});
+  setTimeout(()=>{el.classList.add('gone');if(!touched&&running)letgo++;setTimeout(()=>el.remove(),1300)},6500);
+}
+function impatient(e){
+  if(!running||bonus)return;
+  if(e.target.closest('header,#start,#end'))return;
+  if(!stage.contains(e.target)&&e.type!=='keydown')return;
+  taps++;t=Math.max(0,t-PENALTY);say();
+  shown=new Set([...shown].filter(i=>notes[i].t<=t));
+}
+stage.addEventListener('pointerdown',impatient);
+document.addEventListener('keydown',e=>{if(visible&&!['Tab','Shift'].includes(e.key))impatient(e)});
+
+function frame(now){
+  const dt=Math.min(.25,(now-last)/1000);last=now;
+  if(running&&visible&&!document.hidden){
+    t+=dt;
+    notes.forEach((n,i)=>{if(!bonus&&t>=n.t&&!shown.has(i)){shown.add(i);popNote(n,i)}});
+    status.textContent=bonus?'Just sitting. No clock.':`${Math.floor(t)} of ${GOAL} seconds of stillness`;
+    if(!bonus&&t>=GOAL)finish();
+  }else if(running&&!bonus){status.textContent='Paused — the café waits for you'}
+  paint();requestAnimationFrame(frame);
+}
+function begin(){t=0;taps=0;letgo=0;shown=new Set();bonus=false;$('notes').innerHTML='';$('start').hidden=true;$('end').hidden=true;running=true;status.textContent='Sit still…'}
+function finish(){running=false;$('taps').textContent=taps;$('letgo').textContent=letgo;$('end').hidden=false;status.textContent='The waiter still hasn’t brought the bill.'}
+$('go').addEventListener('click',begin);
+$('again').addEventListener('click',begin);
+$('stay').addEventListener('click',()=>{$('end').hidden=true;bonus=true;running=true});
+const svg=stage.querySelector('svg');const fit=()=>svg.setAttribute('preserveAspectRatio',stage.clientWidth/stage.clientHeight<1.3?'xMaxYMid slice':'xMidYMid slice');const ro=new ResizeObserver(fit);ro.observe(stage);
+paint();requestAnimationFrame(n=>{last=n;requestAnimationFrame(frame)});
+
+/* ---------- quiz ---------- */
+const Q=[
+  ['Your alarm goes off. What’s the first thing you do?',['Check emails and messages in bed','Jump up and get going','Lie still a moment, then coffee by the window']],
+  ['Lunch usually happens…',['At my desk, typing with one hand','Quickly, somewhere nearby','At a table, away from work']],
+  ['Between two meetings, you…',['Click straight into the next one','Check messages','Stand up, drink water, take a breath']],
+  ['A friend suggests an unplanned coffee today.',['“Can we find a slot next month?”','“I can squeeze in 30 minutes”','“I’ll be there”']],
+  ['Twenty minutes after your coffee, still no bill.',['Wave the waiter over, a little annoyed','Fill the time on your phone','Order another and look at the sea']],
+  ['Ten minutes of doing nothing makes you feel…',['Guilty','Restless','Rested']]
+];
+const T=[
+  {n:'The Sprinter',r:[0,3],d:'You live at a sprinter’s pace, every single day — mind three steps ahead, always “on”.',p:['Make your first ten minutes awake screen-free','Drink one coffee a day with no phone and no plans','Put a one-minute volta between meetings']},
+  {n:'The Commuter',r:[4,6],d:'You move efficiently from A to B, but rarely notice the journey in between.',p:['Take a proper 20-minute lunch away from your desk','Mono-task one daily ritual — coffee, shower or a walk','Leave five minutes earlier and let the commute be quiet']},
+  {n:'The Stroller',r:[7,9],d:'You already know how to slow down — when you remember to.',p:['Add an evening volta after dinner','Linger at the table once a week; let the dishes wait','Protect one unplanned morning a week']},
+  {n:'The Islander',r:[10,12],d:'You have the siga-siga spirit. The challenge is keeping it when life speeds up.',p:['Teach someone else the café moment','Host a long, unhurried dinner with no end time','Notice when you start to rush — and say “siga-siga”']}
+];
+const score=()=>S.answers.reduce((a,b)=>a+(b??0),0);
+const tier=s=>T.findIndex(x=>s>=x.r[0]&&s<=x.r[1]);
+function drawQuiz(){
+  const done=S.answers.length===Q.length&&S.answers.every(a=>a!=null);
+  const qb=$('qbox');
+  if(done&&S.q>=Q.length){
+    const k=tier(score()),x=T[k];
+    qb.innerHTML=`<div class="prog">${Q.map(()=>'<i class="on"></i>').join('')}</div><h3>You are ${x.n}</h3><p style="margin-top:10px;color:var(--soft)">${x.d}</p><div class="result"><strong>Try this week</strong><ul>${x.p.map(p=>`<li>${p}</li>`).join('')}</ul></div><div class="qnav"><button class="ghost" id="qre">Retake the quiz</button><a href="#volta" style="align-self:center">Try a volta now →</a></div>`;
+    $('qre').onclick=()=>{S.answers=[];S.q=0;store();drawQuiz()};
+  }else{
+    const i=Math.min(S.q,Q.length-1),[q,o]=Q[i];
+    qb.innerHTML=`<div class="prog">${Q.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div><p style="color:var(--soft);font-size:14px">Question ${i+1} of ${Q.length}</p><h3 style="margin-top:6px">${q}</h3><div class="opts">${o.map((a,j)=>`<button data-j="${j}" class="${S.answers[i]===j?'pick':''}">${a}</button>`).join('')}</div><div class="qnav"><button class="ghost" id="qback" ${i===0?'disabled style="opacity:.4"':''}>Back</button></div>`;
+    qb.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{S.answers[i]=+b.dataset.j;S.q=i+1;store();drawQuiz()});
+    $('qback').onclick=()=>{if(i>0){S.q=i-1;drawQuiz()}};
+  }
+  const k=done&&S.q>=Q.length?tier(score()):-1;
+  $('scale').innerHTML='<div class="bar"></div>'+T.map((x,j)=>`<div class="tier ${j===k?'you':''}"><strong>${x.n}</strong><p>${x.d}</p></div>`).join('');
+}
+drawQuiz();
+
+/* ---------- volta ---------- */
+const V=[['Close the laptop','Physically end the last task.',5],['Stand up and walk','To a window, the kitchen, a doorway.',8],['Pour a glass of water','And drink it slowly.',7],['Three deep breaths','Follow the sun: in as it grows, out as it shrinks.',36],['Begin again','Arrive freshly at whatever comes next.',4]];
+$('steps').innerHTML=V.map((v,i)=>`<div id="st${i}"><b>${['i','ii','iii','iv','v'][i]}</b><span><strong>${v[0]}</strong><br><span style="font-size:14px;opacity:.85">${v[1]}</span></span></div>`).join('');
+let vt=null;
+function volta(){
+  clearTimeout(vt);const orb=$('orb'),lab=$('blab');let i=0;
+  const step=()=>{
+    V.forEach((_,j)=>$('st'+j).classList.toggle('on',j===i));
+    if(i===3){let b=0;const breathe=()=>{if(b>=3){i++;step();return}
+        lab.textContent='Breathe in…';orb.style.width='88%';
+        vt=setTimeout(()=>{lab.textContent='Hold…';vt=setTimeout(()=>{lab.textContent='Breathe out…';orb.style.transitionDuration='6s';orb.style.width='42%';vt=setTimeout(()=>{orb.style.transitionDuration='4s';b++;breathe()},6000)},2000)},4000)};
+      breathe();return}
+    lab.textContent=i===4?'Welcome back':V[i][0];
+    if(i>=V.length-1){vt=setTimeout(()=>{V.forEach((_,j)=>$('st'+j).classList.remove('on'));lab.textContent='Ready when you are';$('vgo').textContent='Another volta'},V[i][2]*1000);return}
+    vt=setTimeout(()=>{i++;step()},V[i][2]*1000);
+  };
+  $('vgo').textContent='Restart';step();
+}
+$('vgo').addEventListener('click',volta);
+
+/* ---------- plan ---------- */
+const D=[['The café moment','Ten screen-free minutes after waking. Coffee, window, nothing else.'],['One thing at a time','Give one daily ritual your whole attention.'],['The volta','A one-minute stroll and three breaths between tasks.'],['A Greek lunch','Twenty minutes, away from the desk. Taste every bite.'],['Linger','Coffee with a friend, no end time.'],['Cook with meraki','One slow meal from scratch.'],['Do nothing','Thirty unscheduled minutes. Watch the sky like it’s the sea.']];
+function drawPlan(){
+  $('days').innerHTML=D.map((d,i)=>`<label class="day"><input type="checkbox" id="day${i}" ${S.days[i]?'checked':''}><small>Day ${i+1}</small><strong>${d[0]}</strong><span>${d[1]}</span><em>${S.days[i]?'Done':'Tap when done'}</em></label>`).join('');
+  const n=S.days.filter(Boolean).length;
+  $('beads').innerHTML=D.map((_,i)=>`<i class="${S.days[i]?'on':''}"></i>`).join('')+`<span>${n===7?'Seven beads. You’ve found your Greek rhythm.':n+' of 7 days'}</span>`;
+  D.forEach((_,i)=>$('day'+i).addEventListener('change',e=>{S.days[i]=e.target.checked;store();drawPlan()}));
+}
+drawPlan();
+
+/* ---------- words ---------- */
+const W=[['σιγά-σιγά','Siga-siga','Slowly, slowly — life at a human pace.'],['βόλτα','Vólta','A leisurely stroll, taken for its own sake.'],['μεράκι','Meráki','Putting your soul and love into what you do.'],['μεσημέρι','Mesiméri','Midday — the slow, quiet heart of the Greek day.']];
+$('wordlist').innerHTML=W.map((w,i)=>`<button class="word" id="w${i}" aria-expanded="false"><span class="g">${w[0]}</span><span class="t">${w[1]}</span><span class="m">${w[2]}</span><span class="h">Tap to reveal</span></button>`).join('');
+W.forEach((_,i)=>$('w'+i).addEventListener('click',e=>{const b=e.currentTarget;b.classList.toggle('open');b.setAttribute('aria-expanded',b.classList.contains('open'))}));
+
+window.claude?.hot?.ready?.(d=>{if(d&&d.answers){Object.assign(S,d);drawQuiz();drawPlan()}});
+}
+</script>
+</body>
+</html>
