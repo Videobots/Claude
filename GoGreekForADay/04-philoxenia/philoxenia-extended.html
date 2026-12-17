@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Practice Philoxenia (Extended Edition) — Go Greek For A Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,500;0,700;1,300;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="../shared/extended.css">
+<style>
+  .bubble{ border-radius:16px; padding:12px 16px; font-size:14px; line-height:1.5; max-width:88%; }
+  .bubble.me{ background:var(--aegean); color:#fff; align-self:flex-end; border-bottom-right-radius:4px; }
+  .bubble.them{ background:#fff; color:var(--ink); align-self:flex-start; border-bottom-left-radius:4px; box-shadow:0 3px 12px rgba(11,60,93,.08); }
+  .bubble.mute{ background:#E6ECEF; color:var(--muted); }
+  .who{ font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- small spirit glass: viewBox 0 0 60 100 -->
+    <symbol id="glass" viewBox="0 0 60 100">
+      <path d="M6 6 H54 L46 94 H14 Z" fill="#fff" opacity=".55" stroke="#fff" stroke-width="2"/>
+      <path d="M10 40 H50 L45 90 H15 Z" fill="#F4EBD0"/>
+      <path d="M12 40 H48" stroke="#fff" stroke-width="2" opacity=".9"/>
+    </symbol>
+    <!-- watermelon slice: viewBox 0 0 120 70 -->
+    <symbol id="melon" viewBox="0 0 120 70">
+      <path d="M4 6 Q60 120 116 6 Z" fill="#6B7F3A"/>
+      <path d="M12 6 Q60 104 108 6 Z" fill="#F1E9DA"/>
+      <path d="M18 6 Q60 92 102 6 Z" fill="#D9534F"/>
+      <g fill="#1E2A33"><ellipse cx="44" cy="22" rx="2.4" ry="4"/><ellipse cx="60" cy="34" rx="2.4" ry="4"/><ellipse cx="76" cy="22" rx="2.4" ry="4"/><ellipse cx="52" cy="14" rx="2" ry="3.4"/><ellipse cx="68" cy="14" rx="2" ry="3.4"/></g>
+    </symbol>
+    <!-- blue door with bougainvillea: viewBox 0 0 200 300 -->
+    <symbol id="door" viewBox="0 0 200 300">
+      <rect width="200" height="300" fill="#F7F3EA"/>
+      <path d="M40 300 V110 Q100 40 160 110 V300 Z" fill="#1C6E8C"/>
+      <path d="M100 300 V60" stroke="#0B3C5D" stroke-width="3"/>
+      <g fill="#0B3C5D" opacity=".35"><rect x="52" y="130" width="38" height="70" rx="3"/><rect x="110" y="130" width="38" height="70" rx="3"/><rect x="52" y="214" width="38" height="70" rx="3"/><rect x="110" y="214" width="38" height="70" rx="3"/></g>
+      <circle cx="90" cy="200" r="4" fill="#D9A441"/><circle cx="110" cy="200" r="4" fill="#D9A441"/>
+      <g fill="#C2367A"><circle cx="30" cy="70" r="16"/><circle cx="52" cy="50" r="14"/><circle cx="20" cy="100" r="12"/><circle cx="74" cy="36" r="11"/><circle cx="14" cy="130" r="10"/></g>
+      <g fill="#E0619A"><circle cx="40" cy="60" r="8"/><circle cx="24" cy="86" r="7"/><circle cx="62" cy="42" r="6"/></g>
+      <g fill="#6B7F3A"><ellipse cx="46" cy="76" rx="8" ry="4"/><ellipse cx="84" cy="44" rx="8" ry="4"/></g>
+      <rect x="150" y="250" width="36" height="50" fill="#C8553D"/><g fill="#6B7F3A"><circle cx="160" cy="246" r="9"/><circle cx="176" cy="242" r="10"/><circle cx="168" cy="234" r="8"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ 1. COVER ============ -->
+<section class="page dark" style="background:linear-gradient(180deg,#0E4A70 0%,#0B3C5D 55%,#082A42 100%);">
+  <svg width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0">
+    <!-- string lights -->
+    <path d="M600 60 Q850 150 1280 70" fill="none" stroke="#D9A441" stroke-width="1.5" opacity=".6"/>
+    <g fill="#F6D27A"><circle cx="650" cy="80" r="6"/><circle cx="720" cy="102" r="6"/><circle cx="790" cy="118" r="6"/><circle cx="860" cy="126" r="6"/><circle cx="930" cy="126" r="6"/><circle cx="1000" cy="118" r="6"/><circle cx="1070" cy="106" r="6"/><circle cx="1140" cy="92" r="6"/><circle cx="1210" cy="80" r="6"/></g>
+    <g fill="#F6D27A" opacity=".18"><circle cx="720" cy="102" r="18"/><circle cx="860" cy="126" r="18"/><circle cx="1000" cy="118" r="18"/><circle cx="1140" cy="92" r="18"/></g>
+    <!-- table -->
+    <ellipse cx="940" cy="520" rx="330" ry="80" fill="#F7F3EA"/>
+    <path d="M610 520 Q940 640 1270 520 V560 Q940 690 610 560 Z" fill="#E6DCC6"/>
+    <g fill="none" stroke="#1C6E8C" stroke-width="3" opacity=".5"><path d="M640 500 H1240"/><path d="M700 470 H1180"/><path d="M660 540 H1220"/></g>
+    <!-- plate with watermelon -->
+    <ellipse cx="1010" cy="500" rx="110" ry="30" fill="#fff"/>
+    <use href="#melon" x="950" y="440" width="120" height="70"/>
+    <!-- glasses -->
+    <use href="#glass" x="820" y="390" width="60" height="100"/>
+    <use href="#glass" x="890" y="400" width="60" height="100"/>
+  </svg>
+  <div class="meander" style="top:28px; left:60px; right:60px; width:auto;"></div>
+  <div style="position:absolute; left:80px; top:110px; width:620px;">
+    <div class="eyebrow">Go Greek For A Day · Life Lesson Nº 4 · Extended Edition</div>
+    <h1 style="font-size:96px; margin-top:26px; letter-spacing:-.02em;">Philo<em>xenia</em></h1>
+    <div style="font-family:var(--serif); font-size:30px; color:var(--gold); margin-top:8px; font-style:italic; font-weight:300;">φιλοξενία · “love of strangers”</div>
+    <div class="rule" style="margin-top:30px"></div>
+    <p style="font-size:21px; font-family:var(--serif); font-weight:300; line-height:1.45; color:#fff; max-width:520px;">The art of treating everyone like a cherished guest — and how to bring Greek warmth into a cold, busy world.</p>
+  </div>
+  <div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 2. CONTENTS ============ -->
+<section class="page">
+  <div class="split" style="grid-template-columns:430px 1fr;">
+    <div class="dark" style="background:var(--aegean); padding:72px 56px; position:relative;">
+      <div class="eyebrow">Inside this guide</div>
+      <h2 style="margin-top:16px; font-size:50px;">Every stranger, <em>a guest</em></h2>
+      <div class="rule"></div>
+      <p style="font-size:15px;">Philoxenia is one of the oldest and most sacred Greek values. Part One explores where it comes from, how it lives on in Greece today, and why our modern lives so badly need it.</p>
+      <p style="font-size:15px;">Part Two follows one city dweller who rediscovers it — starting with nothing more than a cup of coffee.</p>
+      <svg viewBox="0 0 200 300" width="84" height="126" style="position:absolute; right:56px; bottom:56px; opacity:.25"><use href="#door"/></svg>
+    </div>
+    <div style="padding:64px 76px 60px 64px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; column-gap:48px;">
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px;">Part one · Understand</div>
+          <div class="toc-row"><div class="n">I</div><div class="t">“From me”</div><div class="pg">03</div></div>
+          <div class="toc-row"><div class="n">II</div><div class="t">The word: φιλοξενία</div><div class="pg">04</div></div>
+          <div class="toc-row"><div class="n">III</div><div class="t">A sacred, ancient duty</div><div class="pg">05</div></div>
+          <div class="toc-row"><div class="n">IV</div><div class="t">Philoxenia in Greece today</div><div class="pg">06</div></div>
+          <div class="toc-row"><div class="n">V</div><div class="t">Beyond hospitality</div><div class="pg">07</div></div>
+          <div class="toc-row"><div class="n">VI</div><div class="t">Why it matters</div><div class="pg">08</div></div>
+          <div class="toc-row"><div class="n">VII</div><div class="t">The lonely crowd</div><div class="pg">09</div></div>
+          <div class="toc-row"><div class="n">VIII</div><div class="t">The antidote</div><div class="pg">10</div></div>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px;">Part two · Practise</div>
+          <div class="toc-row"><div class="n">IX</div><div class="t">The mindset shift</div><div class="pg">11</div></div>
+          <div class="toc-row"><div class="n">X</div><div class="t">David’s story</div><div class="pg">12</div></div>
+          <div class="toc-row"><div class="n">XI</div><div class="t">Dismantling the armour</div><div class="pg">13</div></div>
+          <div class="toc-row"><div class="n">XII</div><div class="t">The human-to-human interface</div><div class="pg">14</div></div>
+          <div class="toc-row"><div class="n">XIII</div><div class="t">Creating a ripple</div><div class="pg">15</div></div>
+          <div class="toc-row"><div class="n">XIV</div><div class="t">The outcome</div><div class="pg">16</div></div>
+          <div class="toc-row"><div class="n">XV</div><div class="t">Ten everyday practices</div><div class="pg">17</div></div>
+          <div class="toc-row"><div class="n">XVI</div><div class="t">7-day plan · Greek · journal</div><div class="pg">18</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pno" style="color:rgba(255,255,255,.6)"><b style="color:var(--gold)">02</b> · Contents</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 3. PROLOGUE ============ -->
+<section class="page dense">
+  <div class="split" style="grid-template-columns:460px 1fr;">
+    <div style="position:relative;">
+      <svg viewBox="0 0 460 720" width="460" height="720" style="position:absolute;inset:0">
+        <rect width="460" height="720" fill="#0B3C5D"/>
+        <path d="M0 80 Q230 170 460 90" fill="none" stroke="#D9A441" stroke-width="1.5" opacity=".6"/>
+        <g fill="#F6D27A"><circle cx="40" cy="96" r="6"/><circle cx="110" cy="118" r="6"/><circle cx="180" cy="130" r="6"/><circle cx="250" cy="132" r="6"/><circle cx="320" cy="124" r="6"/><circle cx="390" cy="108" r="6"/></g>
+        <rect y="430" width="460" height="290" fill="#F7F3EA"/>
+        <g stroke="#1C6E8C" stroke-width="3" opacity=".45"><path d="M0 470 H460 M0 520 H460 M0 570 H460 M0 620 H460 M0 670 H460"/><path d="M60 430 V720 M160 430 V720 M260 430 V720 M360 430 V720"/></g>
+        <ellipse cx="280" cy="520" rx="120" ry="30" fill="#fff"/>
+        <use href="#melon" x="215" y="460" width="130" height="76"/>
+        <use href="#glass" x="90" y="400" width="60" height="100"/>
+        <use href="#glass" x="150" y="410" width="60" height="100"/>
+        <ellipse cx="160" cy="640" rx="80" ry="22" fill="#fff"/>
+        <ellipse cx="160" cy="632" rx="56" ry="16" fill="#D9A441"/>
+      </svg>
+    </div>
+    <div style="padding:62px 76px 60px 64px;">
+      <div class="eyebrow">I · Prologue</div>
+      <h2 style="margin-top:14px;">“From <em>me</em>”</h2>
+      <div class="rule"></div>
+      <p>Do you remember that moment? The meal was over, you were full and happy, and you asked for the bill. But instead of the bill, the taverna owner brought over two small, chilled glasses of a potent, fragrant spirit — <b>mastiha</b> or <b>tsipouro</b> — and a small plate with slices of watermelon or a simple semolina halva.</p>
+      <p>“From me,” he said with a simple nod, before leaving you to savour it.</p>
+      <p>This wasn’t on the menu. You didn’t order it. It wasn’t a marketing tactic to get a better review. It was a <b>gesture</b> — a moment of grace that transformed a simple transaction into a human connection. Greeks call such a treat a <i>kérasma</i> (κέρασμα), and it is offered thousands of times a day, in every corner of the country, without anyone thinking it remarkable.</p>
+      <p class="lead" style="margin-top:18px; color:var(--aegean); font-size:22px;">What you experienced was the essence of <i>philoxenia</i>.</p>
+    </div>
+  </div>
+  <div class="pno" style="color:rgba(255,255,255,.6)"><b style="color:var(--gold)">03</b> · Prologue</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 4. THE WORD ============ -->
+<section class="page dark dense" style="background:var(--aegean);">
+  <div class="meander" style="top:40px"></div>
+  <div style="position:absolute; inset:0; padding:90px 80px 70px;">
+    <div class="eyebrow">II · The word</div>
+    <div style="display:flex; align-items:flex-end; gap:40px; margin-top:20px;">
+      <div style="font-family:var(--serif); font-size:110px; color:#fff; font-weight:300; line-height:1;">φιλοξενία</div>
+      <div style="font-size:13px; letter-spacing:.28em; text-transform:uppercase; color:var(--gold); padding-bottom:16px;">fee-lo-kse-NEE-a · noun</div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 60px 1fr 60px 1.2fr; align-items:center; gap:10px; margin-top:40px;">
+      <div style="border:1px solid rgba(217,164,65,.5); border-radius:16px; padding:20px 22px; text-align:center;"><div style="font-family:var(--serif); font-size:36px; color:#fff;">φίλος</div><div style="font-size:12px; letter-spacing:.2em; color:var(--gold); margin-top:4px;">PHÍLOS</div><p style="margin-top:6px;">love · friend</p></div>
+      <div style="font-family:var(--serif); font-size:40px; color:var(--gold); text-align:center;">+</div>
+      <div style="border:1px solid rgba(217,164,65,.5); border-radius:16px; padding:20px 22px; text-align:center;"><div style="font-family:var(--serif); font-size:36px; color:#fff;">ξένος</div><div style="font-size:12px; letter-spacing:.2em; color:var(--gold); margin-top:4px;">XÉNOS</div><p style="margin-top:6px;">stranger · guest · foreigner</p></div>
+      <div style="font-family:var(--serif); font-size:40px; color:var(--gold); text-align:center;">=</div>
+      <div style="background:var(--gold); border-radius:16px; padding:20px 22px; text-align:center;"><div style="font-family:var(--serif); font-size:34px; color:var(--deep);">love of strangers</div><p style="margin-top:6px; color:var(--deep);">the art of making a stranger feel cherished</p></div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:56px; margin-top:38px;">
+      <p>The word literally translates to “love of strangers.” It is one of the most sacred and deeply held values in Greek culture — the belief that a stranger is not a threat to be feared, but a potential friend, or even a god in disguise, to be welcomed with generosity and respect.</p>
+      <p>Notice something beautiful: in Greek, the same word — <i>xénos</i> — means both “stranger” and “guest.” The language itself makes no distinction. Philoxenia is the art of making a guest, especially one far from their own home, feel not just welcome, but <b style="color:var(--gold)">cherished</b>.</p>
+    </div>
+  </div>
+  <div class="pno"><b>04</b> · The word</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 5. ANCIENT DUTY ============ -->
+<section class="page dense marble" style="background:linear-gradient(135deg,#F7F3EA 0%,#EDE6D8 100%);">
+  <div style="padding:56px 72px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:40px;">
+      <div><div class="eyebrow">III · An ancient virtue</div><h2 style="margin-top:12px;">A sacred, <em>ancient duty</em></h2></div>
+      <p style="max-width:520px; color:var(--muted);">Philoxenia is an ancient virtue that predates even the Olympian gods, woven into Greek religion and storytelling for thousands of years. To the ancient Greeks, how you treated a stranger was a measure of your character — and a matter of divine concern.</p>
+    </div>
+    <div class="mini" style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:40px;">
+      <div class="card" style="padding:34px 32px; min-height:290px;">
+        <div class="num" style="font-size:40px;">Ζ</div>
+        <h3 style="margin-top:12px; font-size:23px;">Zeus Xenios</h3>
+        <p style="font-size:15.5px; line-height:1.65;">The king of the gods himself carried the title <i>Xenios</i> — protector of strangers and guests. To mistreat a traveller was not merely rude; it was an offence against Zeus.</p>
+      </div>
+      <div class="card" style="padding:34px 32px; min-height:290px;">
+        <div class="num" style="font-size:40px;">Ω</div>
+        <h3 style="margin-top:12px; font-size:23px;">The Odyssey</h3>
+        <p style="font-size:15.5px; line-height:1.65;">Homer’s epic is full of philoxenia. When ragged Odysseus arrives at the hut of the swineherd Eumaeus, he is fed and sheltered <i>before</i> anyone asks who he is. A guest’s needs came first; questions could wait.</p>
+      </div>
+      <div class="card" style="padding:34px 32px; min-height:290px;">
+        <div class="num" style="font-size:40px;">✦</div>
+        <h3 style="margin-top:12px; font-size:23px;">The god at the door</h3>
+        <p style="font-size:15.5px; line-height:1.65;">Ancient tales tell of gods wandering the earth disguised as poor travellers, testing how people would treat them. The humble couple who share their last food are blessed; the proud who turn them away are punished.</p>
+      </div>
+    </div>
+    <div class="tip" style="margin-top:36px; display:flex; gap:18px; align-items:center; padding:22px 28px;">
+      <div style="font-family:var(--serif); font-size:34px; color:var(--terra); line-height:1;">✦</div>
+      <p style="font-size:14.5px;"><b>The lesson that survived 3,000 years:</b> you never really know who is standing at your door. So treat every stranger as if they might be someone extraordinary — because, in their own life, <b>they are</b>.</p>
+    </div>
+  </div>
+  <div class="pno"><b>05</b> · An ancient duty</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 6. PHILOXENIA TODAY ============ -->
+<section class="page dense" style="background:#fff;">
+  <div class="meander blue" style="top:0"></div>
+  <div style="padding:52px 72px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:40px;">
+      <div><div class="eyebrow">IV · Philoxenia in Greece today</div><h2 style="margin-top:12px;">You’ve probably <em>already felt it</em></h2></div>
+      <p style="max-width:500px; color:var(--muted);">The ancient virtue is alive and well. Here are a few of the everyday ways Greeks still welcome the stranger — perhaps you were on the receiving end of one.</p>
+    </div>
+    <div class="mini" style="display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:30px;">
+      <div class="card" style="padding:0; overflow:hidden;">
+        <svg viewBox="0 0 240 120" width="100%" height="110" style="display:block"><rect width="240" height="120" fill="#0B3C5D"/><use href="#glass" x="80" y="20" width="44" height="74"/><use href="#glass" x="124" y="26" width="44" height="74"/></svg>
+        <div style="padding:16px 18px 20px;"><h3>The kérasma</h3><p>A drink, a dessert or a plate of fruit “from the house” — given, never sold.</p></div>
+      </div>
+      <div class="card" style="padding:0; overflow:hidden;">
+        <svg viewBox="0 0 240 120" width="100%" height="110" style="display:block"><rect width="240" height="120" fill="#F1E9DA"/><ellipse cx="100" cy="92" rx="56" ry="12" fill="#fff"/><path d="M72 86 h56" stroke="#C8553D" stroke-width="10" stroke-linecap="round"/><circle cx="100" cy="80" r="10" fill="#C8553D"/><path d="M150 40 h30 l-4 56 h-22z" fill="#DCEBF2" stroke="#fff" stroke-width="2"/></svg>
+        <div style="padding:16px 18px 20px;"><h3>Sweet &amp; water</h3><p>Visit a Greek home and you may be offered a <i>spoon sweet</i> with a cold glass of water.</p></div>
+      </div>
+      <div class="card" style="padding:0; overflow:hidden;">
+        <svg viewBox="0 0 240 120" width="100%" height="110" style="display:block"><rect width="240" height="120" fill="#DCEBF2"/><path d="M60 120 V60 Q60 30 90 30" stroke="#8A6E4B" stroke-width="8" fill="none"/><g fill="#6B7F3A"><ellipse cx="100" cy="34" rx="30" ry="18"/><ellipse cx="140" cy="44" rx="30" ry="18"/><ellipse cx="70" cy="50" rx="24" ry="14"/></g><g fill="#6A3D6A"><circle cx="104" cy="52" r="7"/><circle cx="130" cy="60" r="7"/><circle cx="150" cy="50" r="6"/></g></svg>
+        <div style="padding:16px 18px 20px;"><h3>The fig tree</h3><p>The yiayia who sees you admiring her figs — and insists on filling a bag for you.</p></div>
+      </div>
+      <div class="card" style="padding:0; overflow:hidden;">
+        <svg viewBox="0 0 240 120" width="100%" height="110" style="display:block"><rect width="240" height="120" fill="#F7F3EA"/><path d="M0 100 H240" stroke="#C9B99A" stroke-width="4"/><g fill="#0B3C5D"><circle cx="96" cy="44" r="10"/><rect x="88" y="56" width="16" height="40" rx="6"/></g><g fill="#C8553D"><circle cx="140" cy="48" r="9"/><rect x="133" y="59" width="14" height="37" rx="6"/></g><path d="M104 66 L132 66" stroke="#0B3C5D" stroke-width="4" stroke-linecap="round"/></svg>
+        <div style="padding:16px 18px 20px;"><h3>The detour</h3><p>The stranger who walks you five blocks out of his way to be sure you find your destination.</p></div>
+      </div>
+      <div class="card" style="padding:0; overflow:hidden;">
+        <svg viewBox="0 0 240 120" width="100%" height="110" style="display:block"><rect width="240" height="120" fill="#1C6E8C"/><text x="120" y="58" text-anchor="middle" font-family="Noto Serif Display, serif" font-size="24" fill="#fff">Καλώς ήρθατε!</text><text x="120" y="88" text-anchor="middle" font-family="Noto Serif Display, serif" font-size="16" fill="#F2C766" font-style="italic">Καλώς σας βρήκα!</text></svg>
+        <div style="padding:16px 18px 20px;"><h3>The welcome</h3><p>“Welcome!” — and the guest’s reply: “Glad to have found you!”</p></div>
+      </div>
+    </div>
+    <div class="tip" style="margin-top:26px; display:flex; gap:18px; align-items:center; padding:18px 24px;">
+      <div style="font-family:var(--serif); font-size:34px; color:var(--terra); line-height:1;">✦</div>
+      <p style="font-size:14px;"><b>Notice the pattern:</b> none of these gestures are expensive, planned or expected. They are small, spontaneous and personal. That is exactly why they are so powerful — and why <b>anyone, anywhere, can practise them</b>.</p>
+    </div>
+  </div>
+  <div class="pno"><b>06</b> · Philoxenia today</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 7. BEYOND HOSPITALITY ============ -->
+<section class="page dense">
+  <div class="split" style="grid-template-columns:1fr 540px;">
+    <div style="padding:58px 50px 60px 72px;">
+      <div class="eyebrow">V · Beyond hospitality</div>
+      <h2 style="margin-top:14px;">More than <em>“hospitality”</em></h2>
+      <div class="rule"></div>
+      <p>Philoxenia goes far beyond what we in the West typically call “hospitality.” Our hospitality is often planned, reciprocal and contained within our own social circles. We invite people we know over for dinner — and they invite us back.</p>
+      <p>Philoxenia is radically different. It is spontaneous, unconditional, and directed <b>outward</b>, towards the unknown.</p>
+      <p>It rests on the belief that being a good host is a fundamental part of being a good human — a core component of one’s honour and self-respect, captured in another untranslatable Greek word: <b><i>philótimo</i></b> (φιλότιμο), the “love of honour” that moves Greeks to do the right thing, generously, without being asked.</p>
+    </div>
+    <div style="background:var(--sand); padding:58px 48px; display:flex; flex-direction:column; justify-content:center;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div style="font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); font-weight:600; padding:0 16px 6px;">Hospitality</div>
+        <div style="font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--terra); font-weight:600; padding:0 16px 6px;">Philoxenia</div>
+        <div style="background:#fff; border-radius:12px; padding:14px 16px;"><p style="font-size:14px;">Planned in advance</p></div>
+        <div style="background:var(--aegean); border-radius:12px; padding:14px 16px;"><p style="font-size:14px; color:#fff;">Spontaneous</p></div>
+        <div style="background:#fff; border-radius:12px; padding:14px 16px;"><p style="font-size:14px;">Reciprocal — “you owe me one”</p></div>
+        <div style="background:var(--aegean); border-radius:12px; padding:14px 16px;"><p style="font-size:14px; color:#fff;">Unconditional — nothing expected</p></div>
+        <div style="background:#fff; border-radius:12px; padding:14px 16px;"><p style="font-size:14px;">For friends and family</p></div>
+        <div style="background:var(--aegean); border-radius:12px; padding:14px 16px;"><p style="font-size:14px; color:#fff;">For anyone — especially strangers</p></div>
+        <div style="background:#fff; border-radius:12px; padding:14px 16px;"><p style="font-size:14px;">An occasion</p></div>
+        <div style="background:var(--aegean); border-radius:12px; padding:14px 16px;"><p style="font-size:14px; color:#fff;">A way of life</p></div>
+        <div style="background:#fff; border-radius:12px; padding:14px 16px;"><p style="font-size:14px;">About the home</p></div>
+        <div style="background:var(--aegean); border-radius:12px; padding:14px 16px;"><p style="font-size:14px; color:#fff;">About the heart</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>07</b> · Beyond hospitality</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 8. WHY IT MATTERS ============ -->
+<section class="page dense" style="background:#fff;">
+  <div class="split" style="grid-template-columns:1fr 470px;">
+    <div style="padding:58px 60px 60px 72px;">
+      <div class="eyebrow">VI · Why it matters</div>
+      <h2 style="margin-top:14px;">Living in <em>psychic armour</em></h2>
+      <div class="rule"></div>
+      <p>Why is this simple concept so earth-shatteringly important for us now? Because many of us live our lives wrapped in a kind of psychic armour.</p>
+      <p>We navigate our cities with headphones on, avoiding eye contact. We interact with service people — baristas, cashiers, delivery drivers — as <b>functions</b>, not as fellow humans. Our interactions are increasingly transactional, optimised for speed and efficiency at the expense of connection.</p>
+      <p>We are conditioned to be wary of strangers, to protect our time and energy, to keep to ourselves. Apps let us order food, pay for shopping and travel across town without exchanging a single word with another person.</p>
+      <div style="margin-top:20px; padding:18px 24px; border-left:4px solid var(--terra); background:var(--lime); border-radius:0 12px 12px 0;">
+        <p class="quote" style="font-size:20px; line-height:1.4; color:var(--aegean);">We have never been more connected — or more alone among strangers.</p>
+      </div>
+    </div>
+    <div style="background:var(--sand); padding:58px 48px; display:flex; flex-direction:column; justify-content:center;">
+      <div class="tag" style="align-self:flex-start; background:#fff;">Sound familiar?</div>
+      <p style="margin-top:14px; color:var(--muted); font-size:13.5px;">Tick the pieces of “armour” you wear in your daily life:</p>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Headphones in, even when not listening</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Ordering on an app to avoid speaking</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Not knowing your neighbours’ names</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Looking at your phone in lifts and queues</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Saying “thanks” without looking up</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Assuming strangers want something from you</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>08</b> · Why it matters</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 9. THE LONELY CROWD ============ -->
+<section class="page dark dense" style="background:linear-gradient(135deg,#0B3C5D,#1C6E8C);">
+  <svg width="1280" height="720" style="position:absolute;inset:0" viewBox="0 0 1280 720">
+    <g fill="#082A42" opacity=".55">
+      <rect x="700" y="420" width="70" height="300"/><rect x="780" y="380" width="90" height="340"/><rect x="880" y="440" width="60" height="280"/><rect x="950" y="360" width="100" height="360"/><rect x="1060" y="410" width="80" height="310"/><rect x="1150" y="390" width="90" height="330"/>
+    </g>
+    <g fill="#F2C766" opacity=".5"><rect x="800" y="410" width="10" height="12"/><rect x="830" y="450" width="10" height="12"/><rect x="980" y="400" width="10" height="12"/><rect x="1010" y="470" width="10" height="12"/><rect x="1180" y="430" width="10" height="12"/></g>
+    <!-- figures with headphones -->
+    <g fill="#fff" opacity=".85">
+      <g transform="translate(760,600)"><circle cx="0" cy="0" r="12"/><rect x="-10" y="14" width="20" height="50" rx="8"/><path d="M-13 -2 a13 13 0 0 1 26 0" stroke="#D9A441" stroke-width="3" fill="none"/></g>
+      <g transform="translate(880,612)"><circle cx="0" cy="0" r="12"/><rect x="-10" y="14" width="20" height="50" rx="8"/><path d="M-13 -2 a13 13 0 0 1 26 0" stroke="#D9A441" stroke-width="3" fill="none"/></g>
+      <g transform="translate(1000,596)"><circle cx="0" cy="0" r="12"/><rect x="-10" y="14" width="20" height="50" rx="8"/><path d="M-13 -2 a13 13 0 0 1 26 0" stroke="#D9A441" stroke-width="3" fill="none"/></g>
+      <g transform="translate(1120,608)"><circle cx="0" cy="0" r="12"/><rect x="-10" y="14" width="20" height="50" rx="8"/><path d="M-13 -2 a13 13 0 0 1 26 0" stroke="#D9A441" stroke-width="3" fill="none"/></g>
+    </g>
+  </svg>
+  <div style="position:relative; padding:66px 72px; max-width:760px;">
+    <div class="eyebrow">VII · The lonely crowd</div>
+    <h2 style="margin-top:14px; font-size:50px;">Safe — but <em>slowly starving</em></h2>
+    <div class="rule"></div>
+    <p style="font-size:15px;">This constant state of guardedness, while perhaps feeling safe, slowly starves us. It creates a world that feels anonymous, cold and lonely — even when we are surrounded by millions of people.</p>
+    <p style="font-size:15px;">Human beings are social creatures. For most of our history we lived in villages where everyone was known. Small daily exchanges — a greeting at the bakery, a chat at the well — were not extras; they were the glue that held lives together. Remove them, and something essential goes missing, even if we can’t quite name it.</p>
+    <p style="font-size:15px;">That is the strange ache so many travellers feel when they return from Greece. It isn’t only the sun or the sea they miss. It’s the feeling of being <b style="color:var(--gold)">seen</b> — of being, everywhere they went, somebody’s guest.</p>
+  </div>
+  <div class="pno"><b>09</b> · The lonely crowd</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 10. THE ANTIDOTE ============ -->
+<section class="page dense">
+  <div class="split" style="grid-template-columns:420px 1fr;">
+    <div style="position:relative; background:#F7F3EA;">
+      <svg viewBox="0 0 200 300" width="420" height="630" style="position:absolute; left:0; top:45px;"><use href="#door"/></svg>
+    </div>
+    <div style="padding:60px 72px 60px 64px;">
+      <div class="eyebrow">VIII · The antidote</div>
+      <h2 style="margin-top:14px;">Lowering <em>the drawbridge</em></h2>
+      <div class="rule"></div>
+      <p>Philoxenia is the antidote to this isolation. It is a conscious choice to lower the drawbridge of our personal castle and see the humanity in everyone we meet. It’s a practice that shifts our default setting:</p>
+      <div style="display:flex; flex-direction:column; gap:10px; margin:16px 0;">
+        <div style="display:grid; grid-template-columns:150px 30px 1fr; align-items:center; background:var(--lime); border-radius:12px; padding:12px 18px;"><p style="color:var(--muted);">from suspicion</p><div style="color:var(--gold); font-size:20px;">→</div><p style="font-family:var(--serif); font-size:20px; color:var(--aegean);">to <em style="color:var(--sea)">openness</em></p></div>
+        <div style="display:grid; grid-template-columns:150px 30px 1fr; align-items:center; background:var(--lime); border-radius:12px; padding:12px 18px;"><p style="color:var(--muted);">from transaction</p><div style="color:var(--gold); font-size:20px;">→</div><p style="font-family:var(--serif); font-size:20px; color:var(--aegean);">to <em style="color:var(--sea)">relationship</em></p></div>
+        <div style="display:grid; grid-template-columns:150px 30px 1fr; align-items:center; background:var(--lime); border-radius:12px; padding:12px 18px;"><p style="color:var(--muted);">from function</p><div style="color:var(--gold); font-size:20px;">→</div><p style="font-family:var(--serif); font-size:20px; color:var(--aegean);">to <em style="color:var(--sea)">person</em></p></div>
+      </div>
+      <p>It teaches us that <b>generosity is a renewable resource</b> — the more you give, the more you have.</p>
+      <p class="quote" style="font-size:21px; color:var(--aegean); margin-top:14px;">The quickest way to feel at home in the world is to make others feel at home with you.</p>
+    </div>
+  </div>
+  <div class="pno"><b>10</b> · The antidote</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 11. MINDSET SHIFT ============ -->
+<section class="page dense" style="background:#fff;">
+  <div class="meander blue" style="top:0"></div>
+  <div style="padding:56px 72px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:40px;">
+      <div><div class="eyebrow">IX · The mindset shift</div><h2 style="margin-top:12px;">From stranger to <em>guest</em></h2></div>
+      <p style="max-width:380px; color:var(--muted);">Practising philoxenia doesn’t mean inviting every tourist you meet home for dinner. It is a daily mindset — a series of small, intentional gestures.</p>
+    </div>
+    <div style="margin-top:28px; display:grid; grid-template-columns:290px 40px 330px 1fr; row-gap:10px; column-gap:14px; align-items:stretch;">
+      <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); font-weight:600; padding-left:20px;">Instead of…</div><div></div>
+      <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--terra); font-weight:600; padding-left:20px;">With philoxenia…</div>
+      <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); font-weight:600;">Why it works</div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>“The barista”</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">“Maria”</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">A name turns a function back into a person — for both of you.</p></div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>Strangers as threats</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">Strangers as potential friends</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">Most people respond to warmth with warmth.</p></div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>Protecting your time</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">Enriching the time you already spend</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">A smile takes no extra minutes — it only changes their quality.</p></div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>Waiting to be welcomed</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">Offering warmth first</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">Someone has to go first. The host always does.</p></div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>Giving only when it’s returned</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">Giving freely, like a kérasma</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">Generosity without conditions is what makes it feel like grace.</p></div>
+    </div>
+  </div>
+  <div class="pno"><b>11</b> · Mindset</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 12. DAVID ============ -->
+<section class="page dense">
+  <div class="split" style="grid-template-columns:450px 1fr;">
+    <div class="dark" style="background:var(--terra); padding:64px 52px; position:relative;">
+      <div class="eyebrow" style="color:#FBE3C4;">Part two · Practise</div>
+      <h2 style="margin-top:14px; font-size:46px;">Bringing <em style="color:#FBE3C4">philoxenia</em> home</h2>
+      <div class="rule" style="background:#FBE3C4"></div>
+      <p style="color:#fff;">It is a daily mindset — a series of small, intentional gestures that re-humanise your interactions and warm the world around you, one encounter at a time.</p>
+      <p style="color:#fff;">You don’t need a home, a table or a budget. You only need to be willing to go first.</p>
+      <svg viewBox="0 0 60 100" width="60" height="100" style="position:absolute; left:52px; bottom:56px; opacity:.6"><use href="#glass"/></svg>
+      <svg viewBox="0 0 60 100" width="60" height="100" style="position:absolute; left:116px; bottom:50px; opacity:.6"><use href="#glass"/></svg>
+    </div>
+    <div style="padding:58px 72px 60px 64px;">
+      <div class="tag">X · Case study · The “Before”</div>
+      <h2 style="margin-top:16px;">Meet <em>David</em></h2>
+      <div class="rule"></div>
+      <p>David lives in a bustling city and prides himself on his efficiency. His daily routine is a well-oiled machine. He orders his morning coffee on an app to avoid the queue. He uses the self-checkout at the grocery store. When walking, he keeps his headphones on — a clear “do not disturb” sign to the world.</p>
+      <p>He isn’t unfriendly, but he is fundamentally disconnected. The people who facilitate his day — the barista, the doorman in his building, the cashier — are invisible to him, part of the machinery of his life.</p>
+      <p>On his trip to a small Greek village, he was stunned when the local baker, learning it was David’s first visit, insisted on giving him a warm pastry, saying, <b>“Welcome to our home.”</b> The gesture felt so disproportionately kind that it almost embarrassed him — but it also moved him deeply.</p>
+      <p style="color:var(--sea)"><b>Back in his city, the memory of the baker’s warmth stands in stark contrast to his own cold efficiency. He feels a pang of something he can only describe as loneliness — and decides to try an experiment.</b></p>
+    </div>
+  </div>
+  <div class="pno" style="color:rgba(255,255,255,.7)"><b style="color:#fff">12</b> · David’s story</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 13. STEP 1 ============ -->
+<section class="page dense" style="background:#fff;">
+  <div class="split" style="grid-template-columns:1fr 450px;">
+    <div style="padding:58px 56px 60px 72px;">
+      <div style="display:flex; align-items:baseline; gap:16px;"><div class="num" style="color:var(--terra); font-size:72px;">1</div><div class="eyebrow">XI · The philoxenia experiment</div></div>
+      <h2 style="margin-top:8px;">Dismantling <em>the armour</em></h2>
+      <div class="rule"></div>
+      <p>For one week, David will try to practise philoxenia in his own impersonal environment. He chooses the place where he feels most like a robot: <b>the morning coffee run</b>.</p>
+      <p>On Monday, he deliberately does not order his coffee on the app. He deletes it from his phone. He walks to the coffee shop and, before he enters, he takes off his headphones and puts them in his pocket.</p>
+      <p>This small act feels surprisingly vulnerable — like taking off a helmet in a battle zone. Without the music, he hears the street: a bus braking, two people laughing, the hiss of the espresso machine as the door opens.</p>
+      <p class="quote" style="font-size:21px; color:var(--aegean); margin-top:14px;">You can’t welcome anyone while you are still wearing your armour.</p>
+    </div>
+    <div style="background:var(--lime); padding:56px 44px; display:flex; flex-direction:column; justify-content:center; gap:14px;">
+      <div class="eyebrow">Choose your piece of armour</div>
+      <div class="chk"><span>1</span><p><b>Headphones</b> — take them out before you enter a shop, a lift or a lobby.</p></div>
+      <div class="chk"><span>2</span><p><b>The phone</b> — keep it in your pocket in queues. Look up instead.</p></div>
+      <div class="chk"><span>3</span><p><b>The app</b> — once a week, order in person instead of online.</p></div>
+      <div class="chk"><span>4</span><p><b>The hurry</b> — allow two extra minutes, so you have time to be human.</p></div>
+      <div class="tip" style="margin-top:10px;"><p><b>Start where you feel most like a robot.</b> That is where a small change will feel biggest.</p></div>
+    </div>
+  </div>
+  <div class="pno"><b>13</b> · Step one</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 14. STEP 2 ============ -->
+<section class="page dense">
+  <div style="padding:52px 72px;">
+    <div style="display:flex; align-items:baseline; gap:16px;"><div class="num" style="color:var(--terra); font-size:64px;">2</div><div class="eyebrow">XII · The human-to-human interface</div></div>
+    <div style="display:grid; grid-template-columns:420px 1fr; gap:48px; margin-top:4px;">
+      <div>
+        <h2 style="font-size:38px;">Same counter. <em>A different encounter.</em></h2>
+        <div class="rule"></div>
+        <p>He stands in line. When he gets to the counter, instead of just stating his order, he looks at the barista — a young woman whose face he vaguely recognises but whose name he’s never learned.</p>
+        <p>He makes eye contact, offers a small, genuine smile, and asks how she is. The barista, used to a blur of mumbled orders, is taken aback for a second. She blinks — then smiles back.</p>
+        <p>When she hands him his coffee, he makes a point of thanking her by name, having glanced at her name tag. It takes no more than ten extra seconds.</p>
+        <div class="tip" style="margin-top:16px;"><p><b>The three keys:</b> eye contact, a genuine question, and a name.</p></div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:22px;">
+        <div style="background:#EEF1F3; border-radius:18px; padding:20px 20px; display:flex; flex-direction:column; gap:10px;">
+          <div class="who">Before · the transaction</div>
+          <div class="bubble me mute" style="align-self:flex-end;">Flat white, please.</div>
+          <div class="bubble them mute">Next!</div>
+          <div class="bubble me mute" style="align-self:flex-end;">…thanks.</div>
+          <p style="font-size:12.5px; color:var(--muted); margin-top:auto;">No eye contact. No names. Forgotten in seconds.</p>
+        </div>
+        <div style="background:var(--lime); border-radius:18px; padding:20px 20px; display:flex; flex-direction:column; gap:10px; box-shadow:0 0 0 2px var(--gold);">
+          <div class="who" style="color:var(--terra)">After · philoxenia</div>
+          <div class="bubble me">Good morning. How are you doing today?</div>
+          <div class="bubble them">Hey. I’m good, thanks for asking! What can I get for you?</div>
+          <div class="bubble me">A flat white, please.</div>
+          <div class="bubble me">Thanks so much, Maria.</div>
+          <p style="font-size:12.5px; color:var(--muted); margin-top:auto;">Two people, briefly but truly, meeting each other.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>14</b> · Step two</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 15. STEP 3 RIPPLE ============ -->
+<section class="page dense">
+  <div class="split" style="grid-template-columns:1fr 500px;">
+    <div style="padding:58px 50px 60px 72px;">
+      <div style="display:flex; align-items:baseline; gap:16px;"><div class="num" style="color:var(--terra); font-size:72px;">3</div><div class="eyebrow">XIII · The philoxenia experiment</div></div>
+      <h2 style="margin-top:8px;">Creating <em>a ripple</em></h2>
+      <div class="rule"></div>
+      <p>The next day, he does the same thing. This time, Maria greets him first: <b>“Morning, David! The usual?”</b> A tiny thread of recognition has been woven. The transaction is no longer anonymous. It’s a micro-relationship.</p>
+      <p>Emboldened, David applies the principle to the doorman in his building. Instead of just nodding as he rushes past, he stops for a moment. “Morning, George. Looks like it’s going to be a nice day.” He learns that George is a grandfather — and a fan of the same football team.</p>
+      <p>Slowly, the architecture of David’s daily life begins to change. The faces that were once invisible wallpaper now have <b>names, stories and smiles</b>.</p>
+    </div>
+    <div class="dark" style="background:var(--aegean); position:relative; display:flex; align-items:center; justify-content:center;">
+      <svg viewBox="0 0 460 560" width="460" height="560">
+        <g fill="none" stroke="#D9A441">
+          <circle cx="230" cy="280" r="60" stroke-width="2" opacity=".9"/>
+          <circle cx="230" cy="280" r="120" stroke-width="1.6" opacity=".6"/>
+          <circle cx="230" cy="280" r="180" stroke-width="1.2" opacity=".35"/>
+          <circle cx="230" cy="280" r="225" stroke-width="1" opacity=".2"/>
+        </g>
+        <circle cx="230" cy="280" r="36" fill="#D9A441"/>
+        <text x="230" y="286" text-anchor="middle" font-family="Inter" font-size="14" font-weight="700" fill="#082A42">DAVID</text>
+        <g font-family="Inter" font-size="12.5" fill="#fff" text-anchor="middle">
+          <circle cx="230" cy="160" r="22" fill="#C8553D"/><text x="230" y="130">Maria · barista</text>
+          <circle cx="345" cy="315" r="22" fill="#C8553D"/><text x="345" y="355">George · doorman</text>
+          <circle cx="80" cy="190" r="18" fill="#1C6E8C" stroke="#fff"/><text x="80" y="160">The cashier</text>
+          <circle cx="400" cy="160" r="18" fill="#1C6E8C" stroke="#fff"/><text x="400" y="130">A neighbour</text>
+          <circle cx="110" cy="440" r="18" fill="#1C6E8C" stroke="#fff"/><text x="110" y="476">The bus driver</text>
+          <circle cx="360" cy="460" r="18" fill="#1C6E8C" stroke="#fff"/><text x="360" y="496">Their friends…</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="pno"><b>15</b> · Step three</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 16. OUTCOME ============ -->
+<section class="page dark dense" style="background:var(--deep);">
+  <div class="meander" style="top:40px; opacity:.5"></div>
+  <div style="padding:86px 72px 60px; position:relative;">
+    <div class="eyebrow">XIV · The outcome · one week later</div>
+    <h2 style="margin-top:14px; font-size:46px; max-width:1140px;">From a cold machine to <em>a neighbourhood</em></h2>
+    <p style="margin-top:18px; max-width:1000px;">By the end of the week, David’s perception of his own city has transformed. He hasn’t added any time to his schedule; he has simply changed the quality of the time he was already spending.</p>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:30px;">
+      <div style="border-top:2px solid var(--gold); padding-top:16px;"><h3 style="font-size:19px">A warmer city</h3><p style="font-size:13.5px; margin-top:8px">It no longer feels like a cold, anonymous machine. It feels like a neighbourhood.</p></div>
+      <div style="border-top:2px solid var(--gold); padding-top:16px;"><h3 style="font-size:19px">Errands with meaning</h3><p style="font-size:13.5px; margin-top:8px">Daily errands are no longer just tasks — they are small opportunities for connection.</p></div>
+      <div style="border-top:2px solid var(--gold); padding-top:16px;"><h3 style="font-size:19px">Less lonely</h3><p style="font-size:13.5px; margin-top:8px">He feels more grounded and more human — known, and knowing others.</p></div>
+      <div style="border-top:2px solid var(--gold); padding-top:16px;"><h3 style="font-size:19px">The host of his life</h3><p style="font-size:13.5px; margin-top:8px">He no longer waits for warmth to find him. He offers it first.</p></div>
+    </div>
+    <p class="quote" style="font-size:22px; line-height:1.45; margin-top:34px; max-width:1100px; color:#fff;">He realised that the warmth he felt in that Greek village wasn’t something magical that only existed there. It was something he had the power to create, right where he was — simply by choosing to see the stranger as a person, and to offer a small piece of his own warmth first. <span style="color:var(--gold)">He learned to be the host of his own life.</span></p>
+  </div>
+  <div class="pno"><b>16</b> · The outcome</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 17. TEN PRACTICES ============ -->
+<section class="page dense" style="background:#fff;">
+  <div style="padding:52px 72px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:40px;">
+      <div><div class="eyebrow">XV · Beyond David’s story</div><h2 style="margin-top:12px;">Ten everyday ways to <em>practise philoxenia</em></h2></div>
+      <p style="max-width:380px; color:var(--muted);">Small, spontaneous, unconditional. Pick one and try it today.</p>
+    </div>
+    <div class="mini" style="display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:28px;">
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">01</div><h3 style="margin-top:6px">Learn three names</h3><p>The barista, the cashier, the caretaker. Use them every time you meet.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">02</div><h3 style="margin-top:6px">Your own kérasma</h3><p>Bring biscuits for the office, fruit for a neighbour — “from me,” no reason needed.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">03</div><h3 style="margin-top:6px">Help the lost</h3><p>When you see a tourist with a map, ask if they need help — and walk them there if you can.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">04</div><h3 style="margin-top:6px">Welcome the new</h3><p>The new colleague, the new neighbour: be the first to say hello and show them around.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">05</div><h3 style="margin-top:6px">Water for the visitor</h3><p>Offer the delivery driver or tradesperson a glass of cold water, Greek-style.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">06</div><h3 style="margin-top:6px">An open table</h3><p>Once a month, invite someone outside your usual circle to share a simple meal.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">07</div><h3 style="margin-top:6px">Ask a real question</h3><p>Swap “how are you?” on autopilot for one you genuinely want answered.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">08</div><h3 style="margin-top:6px">Share your harvest</h3><p>Extra tomatoes, herbs or baking? Leave some on a neighbour’s doorstep.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">09</div><h3 style="margin-top:6px">Be a host online</h3><p>Answer a newcomer’s question in a group or forum with patience and warmth.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">10</div><h3 style="margin-top:6px">Say “Kalós írthate”</h3><p>Welcome a guest to your home in Greek — and tell them what it means.</p></div>
+    </div>
+  </div>
+  <div class="pno"><b>17</b> · Everyday practices</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 18. 7-DAY PLAN ============ -->
+<section class="page" style="background:#fff;">
+  <div class="pad" style="padding-top:56px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+      <div><div class="eyebrow">XVI · Your turn</div><h2 style="margin-top:14px;">A 7-day <em>philoxenia</em> starter plan</h2></div>
+      <p style="max-width:400px; font-size:14px; color:var(--muted); text-align:right;">Like David, give it one week. One small gesture a day — and watch your city slowly change.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:14px; margin-top:38px;">
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 1</div><h3 style="font-size:19px; margin-top:10px;">Armour off</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">No headphones or phone on one daily errand. Just look around.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 2</div><h3 style="font-size:19px; margin-top:10px;">Eye contact</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Look every service worker in the eye, smile, and ask how they are.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 3</div><h3 style="font-size:19px; margin-top:10px;">A name</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Learn one new name — and thank that person by it.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div class="dark" style="background:var(--aegean); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--gold); font-weight:700;">DAY 4</div><h3 style="font-size:19px; margin-top:10px;">A kérasma</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Give a small, unexpected treat to someone — “from me.”</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 5</div><h3 style="font-size:19px; margin-top:10px;">Two minutes</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Stop for a short chat with a neighbour or doorman. Learn one thing about them.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 6</div><h3 style="font-size:19px; margin-top:10px;">The detour</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Go out of your way for a stranger: directions, a door, a hand with a bag.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 7</div><h3 style="font-size:19px; margin-top:10px;">Open the door</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Invite someone new for coffee or a meal. Welcome them, Greek-style.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+    </div>
+  </div>
+  <div class="pno"><b>18</b> · 7-day plan</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 19. POCKET GREEK + JOURNAL ============ -->
+<section class="page">
+  <div class="split" style="grid-template-columns:1fr 1fr;">
+    <div style="padding:56px 52px 60px 72px;">
+      <div class="eyebrow">Pocket Greek</div>
+      <h2 style="margin-top:12px; font-size:40px;">Words of <em>welcome</em></h2>
+      <div style="margin-top:22px; display:flex; flex-direction:column; gap:10px;">
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Philoxenía</h3><span class="gr" style="color:var(--sea); font-size:17px">φιλοξενία</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">Love of strangers — treating everyone as a cherished guest.</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Xénos</h3><span class="gr" style="color:var(--sea); font-size:17px">ξένος</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">Stranger, foreigner — and guest. One word for all three.</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Kérasma</h3><span class="gr" style="color:var(--sea); font-size:17px">κέρασμα</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">A treat “on the house” — given freely, from the heart.</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Philótimo</h3><span class="gr" style="color:var(--sea); font-size:17px">φιλότιμο</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">Love of honour — doing right by others, generously.</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Kalós írthate</h3><span class="gr" style="color:var(--sea); font-size:17px">καλώς ήρθατε</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">“Welcome!” — literally, “it is good that you came.”</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Kalós sas vríka</h3><span class="gr" style="color:var(--sea); font-size:17px">καλώς σας βρήκα</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">The guest’s reply: “It is good that I found you.”</p></div>
+      </div>
+    </div>
+    <div style="background:var(--sand); padding:56px 64px;">
+      <div class="eyebrow">Reflect</div>
+      <h2 style="margin-top:12px; font-size:40px;">Questions for <em>your journal</em></h2>
+      <div style="margin-top:22px; display:flex; flex-direction:column; gap:16px;">
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">1. When did a Greek stranger make me feel welcome?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">2. Whose faces do I see daily, but not know their names?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">3. What “armour” do I wear, and why?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">4. Who around me might feel like a stranger right now?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">5. What could my own “kérasma” be?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">6. How did it feel to offer warmth first?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>19</b> · Pocket Greek</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 20. BACK COVER ============ -->
+<section class="page dark" style="background:linear-gradient(180deg,#082A42,#0B3C5D);">
+  <svg width="1280" height="720" style="position:absolute;inset:0" viewBox="0 0 1280 720">
+    <ellipse cx="640" cy="660" rx="170" ry="22" fill="#06263C"/>
+    <use href="#glass" x="580" y="560" width="54" height="90"/>
+    <use href="#glass" x="646" y="566" width="54" height="90"/>
+  </svg>
+  <div class="meander" style="top:40px; left:60px; right:60px; width:auto;"></div>
+  <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; text-align:center; padding-top:105px;">
+    <div class="eyebrow">Remember</div>
+    <p class="quote" style="font-size:40px; line-height:1.3; color:#fff; margin-top:24px; max-width:1040px;">The quickest way to feel at home in the world<br>is to make others feel <span style="color:var(--gold)">at home with you.</span></p>
+    <div style="font-family:var(--serif); font-size:24px; color:var(--gold); margin-top:20px; font-style:italic;">Καλώς ήρθατε.</div>
+    <p style="margin-top:30px; font-size:13px; letter-spacing:.3em; text-transform:uppercase; color:rgba(255,255,255,.75)">Discover more Greek life lessons at</p>
+    <p style="font-family:var(--serif); font-size:28px; color:#fff; margin-top:8px;">www.GoGreekForADay.com</p>
+  </div>
+  <div class="site">www.GoGreekForADay.com</div>
+</section>
+
+</body>
+</html>
