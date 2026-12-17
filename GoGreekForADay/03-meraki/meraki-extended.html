@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Infuse Your Life with Meraki (Extended Edition) — Go Greek For A Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,500;0,700;1,300;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="../shared/extended.css">
+<style>
+  .mail{ background:#fff; border-radius:14px; box-shadow:0 6px 24px rgba(11,60,93,.10); overflow:hidden; }
+  .mail .bar{ display:flex; gap:6px; padding:10px 14px; background:#EEF3F6; align-items:center; }
+  .mail .bar i{ width:9px; height:9px; border-radius:50%; background:#C9D3DA; display:block; }
+  .mail .bar span{ margin-left:10px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+  .mail .body{ padding:20px 24px; }
+  .mail .body p{ font-size:14.5px; line-height:1.62; }
+  .mail .meta{ font-size:12.5px; color:var(--muted); border-bottom:1px solid #E6ECEF; padding-bottom:8px; margin-bottom:10px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- Hand-painted Cretan cup: viewBox 0 0 200 200 -->
+    <symbol id="cup" viewBox="0 0 200 200">
+      <path d="M150 80 q40 0 36 34 q-4 30 -42 28" fill="none" stroke="#E9DFCB" stroke-width="12"/>
+      <path d="M30 50 H160 L150 170 Q148 186 130 186 H60 Q42 186 40 170 Z" fill="#F7F3EA"/>
+      <path d="M30 50 H160 L158 70 H32 Z" fill="#1C6E8C"/>
+      <path d="M44 150 H146 L144 166 H46 Z" fill="#1C6E8C"/>
+      <g fill="none" stroke="#C8553D" stroke-width="3" stroke-linecap="round">
+        <path d="M60 110 q10 -22 20 0 q10 22 20 0 q10 -22 20 0 q10 22 20 0"/>
+      </g>
+      <g fill="#6B7F3A"><ellipse cx="70" cy="90" rx="8" ry="3.5" transform="rotate(-25 70 90)"/><ellipse cx="96" cy="86" rx="8" ry="3.5" transform="rotate(20 96 86)"/><ellipse cx="122" cy="90" rx="8" ry="3.5" transform="rotate(-20 122 90)"/>
+        <ellipse cx="74" cy="132" rx="8" ry="3.5" transform="rotate(25 74 132)"/><ellipse cx="100" cy="136" rx="8" ry="3.5" transform="rotate(-15 100 136)"/><ellipse cx="126" cy="132" rx="8" ry="3.5" transform="rotate(20 126 132)"/></g>
+      <g fill="#D9A441"><circle cx="58" cy="60" r="3"/><circle cx="82" cy="60" r="3"/><circle cx="106" cy="60" r="3"/><circle cx="130" cy="60" r="3"/><circle cx="150" cy="60" r="3"/></g>
+      <ellipse cx="95" cy="50" rx="65" ry="7" fill="#8A5A3B"/>
+    </symbol>
+    <!-- Olive branch: viewBox 0 0 300 80 -->
+    <symbol id="olive" viewBox="0 0 300 80">
+      <path d="M10 60 Q150 0 290 30" fill="none" stroke="currentColor" stroke-width="3"/>
+      <g fill="currentColor">
+        <ellipse cx="50" cy="40" rx="18" ry="6" transform="rotate(-35 50 40)"/><ellipse cx="70" cy="52" rx="18" ry="6" transform="rotate(25 70 52)"/>
+        <ellipse cx="110" cy="24" rx="18" ry="6" transform="rotate(-30 110 24)"/><ellipse cx="128" cy="40" rx="18" ry="6" transform="rotate(30 128 40)"/>
+        <ellipse cx="172" cy="14" rx="18" ry="6" transform="rotate(-15 172 14)"/><ellipse cx="190" cy="32" rx="18" ry="6" transform="rotate(35 190 32)"/>
+        <ellipse cx="234" cy="16" rx="18" ry="6" transform="rotate(-5 234 16)"/><ellipse cx="250" cy="36" rx="18" ry="6" transform="rotate(30 250 36)"/>
+      </g>
+      <g fill="#082A42"><ellipse cx="92" cy="44" rx="6" ry="8"/><ellipse cx="210" cy="30" rx="6" ry="8"/></g>
+    </symbol>
+    <!-- Olive wood bowl: viewBox 0 0 240 120 -->
+    <symbol id="bowl" viewBox="0 0 240 120">
+      <path d="M10 30 H230 Q226 110 120 112 Q14 110 10 30 Z" fill="#B98A57"/>
+      <ellipse cx="120" cy="30" rx="110" ry="16" fill="#D4A874"/>
+      <ellipse cx="120" cy="32" rx="92" ry="10" fill="#A4743F"/>
+      <g fill="none" stroke="#8A5A2E" stroke-width="2" opacity=".7">
+        <path d="M30 50 Q80 66 120 56 T210 52"/><path d="M40 70 Q90 86 130 74 T200 72"/><path d="M60 90 Q110 100 150 92"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ 1. COVER ============ -->
+<section class="page dark" style="background:linear-gradient(180deg,#0E4A70 0%,#0B3C5D 55%,#082A42 100%);">
+  <svg width="1280" height="720" viewBox="0 0 1280 720" style="position:absolute;inset:0">
+    <defs><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F6D27A" stop-opacity=".9"/><stop offset="1" stop-color="#D9A441" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="940" cy="360" r="300" fill="url(#glow)" opacity=".35"/>
+    <ellipse cx="940" cy="560" rx="260" ry="34" fill="#06263C"/>
+    <use href="#cup" x="800" y="250" width="300" height="300"/>
+    <g fill="none" stroke="#F2C766" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M900 240 q-14 -26 0 -52 q14 -26 0 -52"/><path d="M944 236 q-14 -26 0 -52 q14 -26 0 -52"/></g>
+    <use href="#olive" x="650" y="580" width="300" height="80" style="color:#6B7F3A"/>
+  </svg>
+  <div class="meander" style="top:28px; left:60px; right:60px; width:auto;"></div>
+  <div style="position:absolute; left:80px; top:110px; width:640px;">
+    <div class="eyebrow">Go Greek For A Day · Life Lesson Nº 3 · Extended Edition</div>
+    <h1 style="font-size:104px; margin-top:26px; letter-spacing:-.02em;">Meraki</h1>
+    <div style="font-family:var(--serif); font-size:30px; color:var(--gold); margin-top:8px; font-style:italic; font-weight:300;">μεράκι · “doing with soul”</div>
+    <div class="rule" style="margin-top:30px"></div>
+    <p style="font-size:21px; font-family:var(--serif); font-weight:300; line-height:1.45; color:#fff; max-width:540px;">The soul-fulfilling act of doing with love — and how to turn the ordinary tasks of your day into quiet works of art.</p>
+  </div>
+  <div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 2. CONTENTS ============ -->
+<section class="page">
+  <div class="split" style="grid-template-columns:430px 1fr;">
+    <div class="dark" style="background:var(--aegean); padding:72px 56px; position:relative;">
+      <div class="eyebrow">Inside this guide</div>
+      <h2 style="margin-top:16px; font-size:50px;">Not <em>what</em> you do, but <em>how</em></h2>
+      <div class="rule"></div>
+      <p style="font-size:15px;">Meraki is the Greek art of putting a piece of your soul into everything you do. Part One explores where it lives in Greece, and why our modern way of working has made us forget it.</p>
+      <p style="font-size:15px;">Part Two follows one woman who rediscovers it — in the least likely place of all: her inbox.</p>
+      <svg viewBox="0 0 300 80" width="300" height="80" style="position:absolute; left:56px; bottom:70px; color:rgba(255,255,255,.14)"><use href="#olive"/></svg>
+    </div>
+    <div style="padding:64px 76px 60px 64px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; column-gap:48px;">
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px;">Part one · Understand</div>
+          <div class="toc-row"><div class="n">I</div><div class="t">You’re holding it in your hand</div><div class="pg">03</div></div>
+          <div class="toc-row"><div class="n">II</div><div class="t">The word: μεράκι</div><div class="pg">04</div></div>
+          <div class="toc-row"><div class="n">III</div><div class="t">More than passion</div><div class="pg">05</div></div>
+          <div class="toc-row"><div class="n">IV</div><div class="t">Where meraki lives in Greece</div><div class="pg">06</div></div>
+          <div class="toc-row"><div class="n">V</div><div class="t">Why it matters</div><div class="pg">07</div></div>
+          <div class="toc-row"><div class="n">VI</div><div class="t">The psychic split</div><div class="pg">08</div></div>
+          <div class="toc-row"><div class="n">VII</div><div class="t">The radical cure</div><div class="pg">09</div></div>
+          <div class="toc-row"><div class="n">VIII</div><div class="t">A lesson in phyllo</div><div class="pg">10</div></div>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px;">Part two · Practise</div>
+          <div class="toc-row"><div class="n">IX</div><div class="t">The mindset shift</div><div class="pg">11</div></div>
+          <div class="toc-row"><div class="n">X</div><div class="t">Sarah’s story</div><div class="pg">12</div></div>
+          <div class="toc-row"><div class="n">XI</div><div class="t">Creating the space</div><div class="pg">13</div></div>
+          <div class="toc-row"><div class="n">XII</div><div class="t">The action, transformed</div><div class="pg">14</div></div>
+          <div class="toc-row"><div class="n">XIII</div><div class="t">Noticing the effect</div><div class="pg">15</div></div>
+          <div class="toc-row"><div class="n">XIV</div><div class="t">The outcome</div><div class="pg">16</div></div>
+          <div class="toc-row"><div class="n">XV</div><div class="t">Ten everyday practices</div><div class="pg">17</div></div>
+          <div class="toc-row"><div class="n">XVI</div><div class="t">7-day plan · Greek · journal</div><div class="pg">18</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pno" style="color:rgba(255,255,255,.6)"><b style="color:var(--gold)">02</b> · Contents</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 3. PROLOGUE ============ -->
+<section class="page dense">
+  <div class="split" style="grid-template-columns:460px 1fr;">
+    <div style="position:relative;">
+      <svg viewBox="0 0 460 720" width="460" height="720" style="position:absolute;inset:0">
+        <rect width="460" height="720" fill="#F1E9DA"/>
+        <rect y="430" width="460" height="290" fill="#C9B99A"/>
+        <rect y="430" width="460" height="10" fill="#B8A27D"/>
+        <!-- woven cloth -->
+        <g transform="translate(40,470)">
+          <rect width="380" height="170" fill="#C8553D"/>
+          <g fill="#D9A441"><rect y="20" width="380" height="8"/><rect y="142" width="380" height="8"/></g>
+          <g fill="#0B3C5D"><rect y="40" width="380" height="6"/><rect y="124" width="380" height="6"/></g>
+          <g fill="#F7F3EA" opacity=".9"><path d="M40 85 l16 -16 l16 16 l-16 16z"/><path d="M110 85 l16 -16 l16 16 l-16 16z"/><path d="M180 85 l16 -16 l16 16 l-16 16z"/><path d="M250 85 l16 -16 l16 16 l-16 16z"/><path d="M320 85 l16 -16 l16 16 l-16 16z"/></g>
+        </g>
+        <use href="#bowl" x="70" y="330" width="320" height="160"/>
+        <circle cx="360" cy="110" r="42" fill="#F2C766"/>
+        <use href="#olive" x="30" y="150" width="300" height="80" style="color:#6B7F3A"/>
+      </svg>
+    </div>
+    <div style="padding:62px 76px 60px 64px;">
+      <div class="eyebrow">I · Prologue</div>
+      <h2 style="margin-top:14px;">You’re holding it <em>in your hand</em></h2>
+      <div class="rule"></div>
+      <p>Maybe it’s a small, intricately carved olive-wood bowl, its grain swirling like a fingerprint. Maybe it’s a piece of hand-woven fabric, the threads dense and vibrant. Or perhaps you’re simply remembering the taste of a truly perfect slice of <b>spanakopita</b>, the phyllo impossibly flaky, the filling rich and flavourful.</p>
+      <p>As you experienced these things, you sensed something beyond mere skill or quality. You sensed a <b>presence</b>. You felt the care, the attention, the soul of the person who made it.</p>
+      <p>It is the same feeling you get from a handwritten letter rather than a printed one, from a meal cooked for you rather than one bought for you. Somehow, without being told, you can tell that a human being cared — and the object carries that care inside it like warmth stored in a stone.</p>
+      <p class="lead" style="margin-top:18px; color:var(--aegean); font-size:22px;">That feeling has a name. It is <i>meraki</i>.</p>
+    </div>
+  </div>
+  <div class="pno"><b>03</b> · Prologue</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 4. THE WORD ============ -->
+<section class="page dark dense" style="background:var(--aegean);">
+  <div class="meander" style="top:40px"></div>
+  <div style="position:absolute; inset:0; padding:90px 80px 70px; display:grid; grid-template-columns:1fr 1fr; gap:70px;">
+    <div>
+      <div class="eyebrow">II · The word</div>
+      <div style="font-family:var(--serif); font-size:120px; color:#fff; font-weight:300; line-height:1; margin-top:22px;">μεράκι</div>
+      <div style="margin-top:30px; font-size:13px; letter-spacing:.28em; text-transform:uppercase; color:var(--gold);">may-RAH-kee · noun</div>
+      <p style="margin-top:28px;">Meraki is a word with no direct equivalent in English — and that in itself tells a story. We have words like “passion” or “dedication,” but they don’t quite capture it.</p>
+      <p>Meraki means to do something — <i>anything</i> — with all of your heart, with your entire being. It is the act of putting a piece of your soul, your creativity and your love into your work, until the work is no longer just a task to be completed, but a pure expression of yourself.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; justify-content:center; gap:20px;">
+      <div style="border:1px solid rgba(217,164,65,.45); border-radius:18px; padding:26px 30px;">
+        <div class="eyebrow" style="font-size:11px;">How Greeks say it</div>
+        <div style="font-family:var(--serif); font-size:28px; color:#fff; margin-top:12px;">Το κάνει με μεράκι.</div>
+        <p class="quote" style="font-size:18px; color:var(--gold); margin-top:8px;">“She does it with meraki.”</p>
+        <p style="margin-top:10px;">It is one of the highest compliments you can give in Greece — said of a cook, a carpenter, a gardener, a teacher, even a waiter who makes your coffee just right.</p>
+      </div>
+      <div style="background:rgba(255,255,255,.07); border-radius:18px; padding:22px 30px;">
+        <p><b style="color:var(--gold)">A meraklís (μερακλής)</b> is a person who lives this way: someone who savours life, takes pleasure in doing things properly, and won’t settle for “that’ll do.” The word arrived in Greek from the Turkish <i>merak</i> — curiosity, longing, devoted interest — and in Greece it grew into something more: love made visible through work.</p>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>04</b> · The word</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 5. MORE THAN PASSION ============ -->
+<section class="page dense">
+  <div style="padding:56px 72px;">
+    <div style="display:grid; grid-template-columns:420px 1fr; gap:56px;">
+      <div>
+        <div class="eyebrow">III · What it is</div>
+        <h2 style="margin-top:14px;">More than passion, <em>more than skill</em></h2>
+        <div class="rule"></div>
+        <p>When you cook with meraki, you are not just following a recipe; you are putting your love for your family into the food. When you garden with meraki, you are not just pulling weeds; you are co-creating a small pocket of beauty with the earth.</p>
+        <p>Skill is about <i>how well</i> something is done. Passion is about <i>how much</i> you want to do it. Meraki is something else: it is about <b>how much of yourself</b> you are willing to put into it — even when nobody is watching, and even when the task is small.</p>
+        <p class="quote" style="font-size:20px; color:var(--aegean); margin-top:16px;">The task becomes a mirror: it reflects the person who did it.</p>
+      </div>
+      <div class="mini" style="display:grid; grid-template-columns:1fr 1fr; gap:18px; align-content:start; margin-top:6px;">
+        <div class="card" style="padding:24px;"><div class="num" style="font-size:44px">01</div><h3 style="margin-top:8px">Heart</h3><p>You care about the outcome — not because you have to, but because you care about the people who will receive it.</p></div>
+        <div class="card" style="padding:24px;"><div class="num" style="font-size:44px">02</div><h3 style="margin-top:8px">Presence</h3><p>Your whole attention is on what is in front of you. Your hands and your mind are in the same place.</p></div>
+        <div class="card" style="padding:24px;"><div class="num" style="font-size:44px">03</div><h3 style="margin-top:8px">Creativity</h3><p>You add a small personal touch — the extra pinch of oregano, the hand-drawn smile, the thoughtful word.</p></div>
+        <div class="card" style="padding:24px;"><div class="num" style="font-size:44px">04</div><h3 style="margin-top:8px">Love</h3><p>The work becomes a gift. Whoever receives it can feel, somehow, that it was made for them.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>05</b> · What it is</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 6. WHERE MERAKI LIVES ============ -->
+<section class="page dense" style="background:#fff;">
+  <div class="meander blue" style="top:0"></div>
+  <div style="padding:52px 72px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:40px;">
+      <div><div class="eyebrow">IV · Meraki in Greece</div><h2 style="margin-top:12px;">Where meraki <em>lives</em></h2></div>
+      <p style="max-width:520px; color:var(--muted);">Once you know the word, you will see it everywhere in Greece — in workshops, kitchens, gardens and cafés. Here are a few places you may already have felt it.</p>
+    </div>
+    <div class="mini" style="display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:30px;">
+      <div class="card" style="padding:0; overflow:hidden;">
+        <svg viewBox="0 0 240 120" width="100%" height="110" style="display:block; background:#F1E9DA"><use href="#bowl" x="40" y="20" width="160" height="80"/></svg>
+        <div style="padding:16px 18px 20px;"><h3>The woodcarver</h3><p>Each olive-wood bowl is shaped around the grain of one particular tree. No two are ever alike.</p></div>
+      </div>
+      <div class="card" style="padding:0; overflow:hidden;">
+        <svg viewBox="0 0 240 120" width="100%" height="110" style="display:block"><rect width="240" height="120" fill="#C8553D"/><g fill="#D9A441"><rect y="20" width="240" height="6"/><rect y="94" width="240" height="6"/></g><g fill="#F7F3EA"><path d="M30 60 l14 -14 l14 14 l-14 14z"/><path d="M90 60 l14 -14 l14 14 l-14 14z"/><path d="M150 60 l14 -14 l14 14 l-14 14z"/><path d="M210 60 l14 -14 l14 14 l-14 14z"/></g></svg>
+        <div style="padding:16px 18px 20px;"><h3>The weaver</h3><p>On traditional looms, a single blanket can take weeks — every thread placed by hand, every pattern passed down.</p></div>
+      </div>
+      <div class="card" style="padding:0; overflow:hidden;">
+        <svg viewBox="0 0 240 120" width="100%" height="110" style="display:block; background:#DCEBF2"><use href="#cup" x="80" y="10" width="100" height="100"/></svg>
+        <div style="padding:16px 18px 20px;"><h3>The potter</h3><p>In Cretan villages known for ceramics, cups and jugs are thrown and painted by hand, one by one.</p></div>
+      </div>
+      <div class="card" style="padding:0; overflow:hidden;">
+        <svg viewBox="0 0 240 120" width="100%" height="110" style="display:block"><rect width="240" height="120" fill="#F1E9DA"/><rect x="40" y="54" width="160" height="44" rx="6" fill="#D9A441"/><g stroke="#B8862E" stroke-width="2" fill="none"><path d="M44 66 H196 M44 76 H196 M44 86 H196"/></g><path d="M40 54 l20 -12 h120 l20 12z" fill="#E9C27A"/></svg>
+        <div style="padding:16px 18px 20px;"><h3>The pie maker</h3><p>Phyllo rolled out by hand with a long thin rod, until it is almost transparent — the heart of a great <i>pita</i>.</p></div>
+      </div>
+      <div class="card" style="padding:0; overflow:hidden;">
+        <svg viewBox="0 0 240 120" width="100%" height="110" style="display:block"><rect width="240" height="120" fill="#0B3C5D"/><path d="M96 50 h48 l-6 46 h-36z" fill="#D9A441"/><rect x="140" y="56" width="46" height="5" rx="2" fill="#D9A441"/><g stroke="#F7F3EA" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"><path d="M110 40 q-6 -10 0 -20"/><path d="M128 40 q-6 -10 0 -20"/></g></svg>
+        <div style="padding:16px 18px 20px;"><h3>The coffee maker</h3><p>A Greek coffee is brewed slowly in a small <i>bríki</i> and watched over until the foam rises just right.</p></div>
+      </div>
+    </div>
+    <div class="tip" style="margin-top:26px; display:flex; gap:18px; align-items:center; padding:18px 24px;">
+      <div style="font-family:var(--serif); font-size:34px; color:var(--terra); line-height:1;">✦</div>
+      <p style="font-size:14px;"><b>Notice:</b> meraki isn’t reserved for artists. In Greece you’ll hear it about a mechanic who fixes your car with care, a grandmother who tends her basil pots, or a taverna owner who greets every table personally. <b>Meraki is not a profession — it is an attitude.</b></p>
+    </div>
+  </div>
+  <div class="pno"><b>06</b> · Meraki in Greece</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 7. WHY IT MATTERS ============ -->
+<section class="page dense" style="background:#fff;">
+  <div class="split" style="grid-template-columns:1fr 470px;">
+    <div style="padding:58px 60px 60px 72px;">
+      <div class="eyebrow">V · Why it matters</div>
+      <h2 style="margin-top:14px;">Alienated from <em>our own actions</em></h2>
+      <div class="rule"></div>
+      <p>This concept is profoundly important because so many of us feel deeply alienated from our own actions.</p>
+      <p>In our highly specialised and efficient world, our work is often fragmented. We complete our small part of a larger process without ever seeing or feeling the final result. The carpenter once saw the table he built in someone’s home; today, many of us never see where our work ends up, or who it helps.</p>
+      <p>We answer emails, fill out spreadsheets and attend meetings, often on <b>autopilot</b> — our minds and hearts disengaged from the task at hand. Even at home, we rush through cooking, cleaning and caring as if they were obstacles between us and “real life.”</p>
+      <div style="margin-top:20px; padding:18px 24px; border-left:4px solid var(--terra); background:var(--lime); border-radius:0 12px 12px 0;">
+        <p class="quote" style="font-size:20px; line-height:1.4; color:var(--aegean);">We spend most of our waking hours doing things we are not really present for.</p>
+      </div>
+    </div>
+    <div style="background:var(--sand); padding:58px 48px; display:flex; flex-direction:column; justify-content:center;">
+      <div class="tag" style="align-self:flex-start; background:#fff;">Sound familiar?</div>
+      <p style="margin-top:14px; color:var(--muted); font-size:13.5px;">Tick the “autopilot” moments you recognise in your own day:</p>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Firing off replies just to clear the queue</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Cooking dinner while scrolling your phone</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Arriving home with no memory of the journey</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Nodding in meetings without really listening</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Feeling that chores “steal” your life</p></div>
+        <div class="card" style="padding:13px 18px; display:flex; gap:14px; align-items:center;"><span style="width:16px;height:16px;border:1.5px solid var(--terra);border-radius:4px;flex:none"></span><p style="font-size:13.5px">Living for the weekend</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>07</b> · Why it matters</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 8. THE PSYCHIC SPLIT ============ -->
+<section class="page dark dense" style="background:linear-gradient(135deg,#0B3C5D,#1C6E8C);">
+  <div style="position:relative; padding:64px 72px;">
+    <div class="eyebrow">VI · The psychic split</div>
+    <h2 style="margin-top:14px; font-size:50px; max-width:1000px;">When “real life” happens <em>somewhere else</em></h2>
+    <div class="rule"></div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:56px;">
+      <div>
+        <p>All this autopilot creates a psychic split — a feeling that our “real life” is something that happens <i>outside</i> of the hours we spend working or doing chores.</p>
+        <p>It leaves us feeling drained and unfulfilled, searching for meaning in grand gestures or weekend hobbies, while the majority of our life feels like a joyless obligation. We wait for holidays to feel alive — and then, like you in Greece, we suddenly notice how good it feels to be fully present.</p>
+        <p>The problem isn’t that work and chores exist. It’s that we have learned to <b>leave ourselves out of them</b>.</p>
+      </div>
+      <div>
+        <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:rgba(255,255,255,.7); font-weight:600;">An ordinary week, felt from the inside</div>
+        <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:8px; margin-top:16px;">
+          <div style="height:190px; border-radius:10px; background:rgba(255,255,255,.08); display:flex; align-items:flex-end; justify-content:center; padding-bottom:10px; font-size:11px; letter-spacing:.14em; color:rgba(255,255,255,.6);">MON</div>
+          <div style="height:190px; border-radius:10px; background:rgba(255,255,255,.08); display:flex; align-items:flex-end; justify-content:center; padding-bottom:10px; font-size:11px; letter-spacing:.14em; color:rgba(255,255,255,.6);">TUE</div>
+          <div style="height:190px; border-radius:10px; background:rgba(255,255,255,.08); display:flex; align-items:flex-end; justify-content:center; padding-bottom:10px; font-size:11px; letter-spacing:.14em; color:rgba(255,255,255,.6);">WED</div>
+          <div style="height:190px; border-radius:10px; background:rgba(255,255,255,.08); display:flex; align-items:flex-end; justify-content:center; padding-bottom:10px; font-size:11px; letter-spacing:.14em; color:rgba(255,255,255,.6);">THU</div>
+          <div style="height:190px; border-radius:10px; background:rgba(255,255,255,.08); display:flex; align-items:flex-end; justify-content:center; padding-bottom:10px; font-size:11px; letter-spacing:.14em; color:rgba(255,255,255,.6);">FRI</div>
+          <div style="height:190px; border-radius:10px; background:var(--gold); display:flex; align-items:flex-end; justify-content:center; padding-bottom:10px; font-size:11px; letter-spacing:.14em; color:var(--deep); font-weight:700;">SAT</div>
+          <div style="height:190px; border-radius:10px; background:var(--gold); display:flex; align-items:flex-end; justify-content:center; padding-bottom:10px; font-size:11px; letter-spacing:.14em; color:var(--deep); font-weight:700;">SUN</div>
+        </div>
+        <p style="margin-top:16px; font-size:13.5px;">If only the weekend feels “golden,” then five-sevenths of life is being spent waiting. Meraki’s promise is simple: <b style="color:var(--gold)">bring a little of that gold into every day.</b></p>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>08</b> · The psychic split</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 9. THE RADICAL CURE ============ -->
+<section class="page dense">
+  <div class="split" style="grid-template-columns:1fr 500px;">
+    <div style="padding:58px 56px 60px 72px;">
+      <div class="eyebrow">VII · The radical cure</div>
+      <h2 style="margin-top:14px;">Any task can become <em>a source of meaning</em></h2>
+      <div class="rule"></div>
+      <p>Meraki is the radical cure for this modern ailment. It is a declaration that any task, no matter how humble, can become a source of meaning and fulfilment if we approach it with the right spirit.</p>
+      <p>It closes the gap between who we are and what we do. It’s not about changing <i>what</i> you do, but <i>how</i> you do it. It is a quiet revolution against the culture of haste and disconnection.</p>
+      <p>By infusing an action with your full presence and care, you reclaim that moment of your life as your own. Meraki is the ultimate form of mindfulness — not practised on a cushion for ten minutes, but <b>woven into the very fabric of your day</b>.</p>
+    </div>
+    <div class="dark" style="background:var(--aegean); padding:56px 46px; display:flex; flex-direction:column; justify-content:center;">
+      <div class="eyebrow">Three transformations</div>
+      <div style="margin-top:20px; display:flex; flex-direction:column; gap:16px;">
+        <div style="display:grid; grid-template-columns:1fr 34px 1fr; align-items:center; gap:8px; background:rgba(255,255,255,.07); border-radius:14px; padding:18px 20px;"><p style="text-align:right; color:rgba(255,255,255,.65);">a chore</p><div style="color:var(--gold); font-size:22px; text-align:center;">→</div><p style="font-family:var(--serif); font-size:22px; color:#fff;">a <em style="color:var(--gold)">craft</em></p></div>
+        <div style="display:grid; grid-template-columns:1fr 34px 1fr; align-items:center; gap:8px; background:rgba(255,255,255,.07); border-radius:14px; padding:18px 20px;"><p style="text-align:right; color:rgba(255,255,255,.65);">a transaction</p><div style="color:var(--gold); font-size:22px; text-align:center;">→</div><p style="font-family:var(--serif); font-size:22px; color:#fff;">a <em style="color:var(--gold)">creation</em></p></div>
+        <div style="display:grid; grid-template-columns:1fr 34px 1fr; align-items:center; gap:8px; background:rgba(255,255,255,.07); border-radius:14px; padding:18px 20px;"><p style="text-align:right; color:rgba(255,255,255,.65);">lost time</p><div style="color:var(--gold); font-size:22px; text-align:center;">→</div><p style="font-family:var(--serif); font-size:22px; color:#fff;"><em style="color:var(--gold)">reclaimed</em> life</p></div>
+      </div>
+      <p style="margin-top:22px; font-size:13.5px;">The task stays the same. The difference is <b style="color:var(--gold)">you</b> — and how much of yourself you bring to it.</p>
+    </div>
+  </div>
+  <div class="pno"><b>09</b> · The radical cure</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 10. A LESSON IN PHYLLO ============ -->
+<section class="page dense marble" style="background:linear-gradient(135deg,#F7F3EA 0%,#EDE6D8 100%);">
+  <div class="split" style="grid-template-columns:500px 1fr;">
+    <div style="position:relative;">
+      <svg viewBox="0 0 500 720" width="500" height="720" style="position:absolute;inset:0">
+        <rect width="500" height="720" fill="#EADFCB"/>
+        <rect y="380" width="500" height="340" fill="#C9B99A"/>
+        <!-- round tray -->
+        <ellipse cx="250" cy="470" rx="200" ry="58" fill="#8A6E4B"/>
+        <ellipse cx="250" cy="458" rx="186" ry="50" fill="#D9A441"/>
+        <g stroke="#B8862E" stroke-width="2" fill="none"><path d="M100 452 Q250 420 400 452"/><path d="M90 466 Q250 434 410 466"/><path d="M120 440 Q250 412 380 440"/><path d="M250 410 V506 M170 418 L190 500 M330 418 L310 500"/></g>
+        <!-- rolling pin (plasti) -->
+        <rect x="40" y="300" width="420" height="10" rx="5" fill="#B98A57" transform="rotate(-8 250 305)"/>
+        <!-- thin sheet -->
+        <path d="M80 260 Q250 220 420 262 L430 290 Q250 250 70 292 Z" fill="#F7F3EA" opacity=".85"/>
+        <g fill="#6B7F3A"><ellipse cx="90" cy="610" rx="22" ry="8" transform="rotate(-20 90 610)"/><ellipse cx="120" cy="630" rx="22" ry="8" transform="rotate(15 120 630)"/><ellipse cx="400" cy="620" rx="22" ry="8" transform="rotate(25 400 620)"/></g>
+        <circle cx="400" cy="110" r="40" fill="#F2C766"/>
+      </svg>
+    </div>
+    <div style="padding:58px 72px 60px 60px;">
+      <div class="eyebrow">VIII · A lesson in phyllo</div>
+      <h2 style="margin-top:14px;">What a Greek pie <em>can teach you</em></h2>
+      <div class="rule"></div>
+      <p>Remember that perfect slice of spanakopita? In many Greek homes, especially in the villages, the phyllo is still made by hand. Flour, water, a little oil and salt are kneaded into a dough, rested, then rolled out with a long, thin rolling pin — again and again — until each sheet is so thin you could read through it.</p>
+      <p>It takes time. It takes patience. And it cannot be done well while thinking about something else. Each layer is brushed with oil, laid gently in the tray, and filled with greens picked that morning. Often it is made together: one person rolls, another fills, a child sneaks a taste.</p>
+      <p>Could the same pie be made faster with frozen pastry? Of course. But everyone at the table can taste the difference — and the difference is not only in the pastry. It is the hours of attention, folded in layer after layer.</p>
+      <p class="quote" style="font-size:21px; color:var(--aegean); margin-top:14px;">Meraki is the ingredient you can’t buy.</p>
+    </div>
+  </div>
+  <div class="pno"><b>10</b> · A lesson in phyllo</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 11. MINDSET SHIFT ============ -->
+<section class="page dense" style="background:#fff;">
+  <div class="meander blue" style="top:0"></div>
+  <div style="padding:56px 72px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:40px;">
+      <div><div class="eyebrow">IX · The mindset shift</div><h2 style="margin-top:12px;">From autopilot to <em>meraki</em></h2></div>
+      <p style="max-width:380px; color:var(--muted);">Bringing meraki into your life doesn’t require you to become an artisan or a chef. It is an internal posture — a conscious choice to find the sacred in the mundane.</p>
+    </div>
+    <div style="margin-top:28px; display:grid; grid-template-columns:290px 40px 330px 1fr; row-gap:10px; column-gap:14px; align-items:stretch;">
+      <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); font-weight:600; padding-left:20px;">Instead of…</div><div></div>
+      <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--terra); font-weight:600; padding-left:20px;">With meraki…</div>
+      <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); font-weight:600;">Why it works</div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>Getting it over with</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">Doing it as if it matters</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">Your attitude, not the task, decides whether time feels wasted or lived.</p></div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>A ticket to close</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">A person to help</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">Seeing the human behind the task brings warmth and purpose back.</p></div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>Hands here, mind elsewhere</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">Hands and mind together</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">Full attention is calming — and it improves the work itself.</p></div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>Searching for a grand passion</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">Bringing passion to small things</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">Meaning is built from many small moments, not one big change.</p></div>
+
+      <div style="background:var(--lime); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p>“That’ll do”</p></div><div style="color:var(--gold); font-size:24px; display:flex; align-items:center; justify-content:center;">→</div>
+      <div style="background:var(--aegean); border-radius:12px; padding:14px 20px; display:flex; align-items:center;"><p style="color:#fff">“This carries a piece of me”</p></div>
+      <div style="display:flex; align-items:center;"><p style="font-size:13px; color:var(--muted)">Pride in small work quietly rebuilds self-respect.</p></div>
+    </div>
+  </div>
+  <div class="pno"><b>11</b> · Mindset</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 12. SARAH ============ -->
+<section class="page dense">
+  <div class="split" style="grid-template-columns:450px 1fr;">
+    <div class="dark" style="background:var(--terra); padding:64px 52px; position:relative;">
+      <div class="eyebrow" style="color:#FBE3C4;">Part two · Practise</div>
+      <h2 style="margin-top:14px; font-size:46px;">Bringing <em style="color:#FBE3C4">meraki</em> home</h2>
+      <div class="rule" style="background:#FBE3C4"></div>
+      <p style="color:#fff;">You don’t need to become an artisan, a chef or a painter. Meraki is not found in a new hobby, but in a new way of doing what you already do.</p>
+      <p style="color:#fff;">And the best place to start may be the task you like the least.</p>
+      <svg viewBox="0 0 200 200" width="170" height="170" style="position:absolute; left:52px; bottom:50px; opacity:.9"><use href="#cup"/></svg>
+    </div>
+    <div style="padding:58px 72px 60px 64px;">
+      <div class="tag">X · Case study · The “Before”</div>
+      <h2 style="margin-top:16px;">Meet <em>Sarah</em></h2>
+      <div class="rule"></div>
+      <p>Sarah works in human resources, and a large part of her job involves responding to dozens of emails a day about benefits, policies and payroll. She dreads it. It feels repetitive, impersonal and draining.</p>
+      <p>She approaches her inbox with a sense of battle, firing off quick, efficient, almost robotic replies just to clear the queue. Her goal is “inbox zero” — a state she rarely achieves and which brings no real satisfaction. She feels like a cog in a machine, and this feeling of disengagement spills over into the rest of her day.</p>
+      <p>On her holiday in <b>Crete</b>, she bought a small, hand-painted ceramic cup. She remembers the shop owner telling her how his wife, Maria, painted each one — and that you could feel her mood in the brushstrokes. Sarah loved holding something that contained a piece of someone’s spirit.</p>
+      <p style="color:var(--sea)"><b>Back at her desk, facing the familiar wall of emails, she looks at the little Cretan cup — and decides to try a radical experiment: could she answer five emails with meraki?</b></p>
+    </div>
+  </div>
+  <div class="pno" style="color:rgba(255,255,255,.7)"><b style="color:#fff">12</b> · Sarah’s story</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 13. STEP 1 ============ -->
+<section class="page dense" style="background:#fff;">
+  <div class="split" style="grid-template-columns:1fr 450px;">
+    <div style="padding:58px 56px 60px 72px;">
+      <div style="display:flex; align-items:baseline; gap:16px;"><div class="num" style="color:var(--terra); font-size:72px;">1</div><div class="eyebrow">XI · The meraki experiment</div></div>
+      <h2 style="margin-top:8px;">Creating <em>the space</em></h2>
+      <div class="rule"></div>
+      <p>Instead of just diving in, Sarah takes a full minute to prepare. She closes the 15 other tabs on her browser. She turns her phone over. She takes a deliberate sip of tea from her Cretan cup and one deep, cleansing breath.</p>
+      <p>Then she sets a single intention:</p>
+      <p class="quote" style="font-size:21px; color:var(--aegean); margin:12px 0; line-height:1.45;">“I will approach these next five emails not as a problem to be solved, but as an opportunity to be helpful. I will put a piece of my better self into my reply.”</p>
+      <p>Every craftsperson prepares their workbench before beginning. The potter centres the clay; the cook lays out the ingredients. Sarah is doing the same: clearing her bench, so that her attention has somewhere to land.</p>
+    </div>
+    <div style="background:var(--lime); padding:56px 44px; display:flex; flex-direction:column; justify-content:center; gap:14px;">
+      <div class="eyebrow">Your one-minute workbench</div>
+      <div class="chk"><span>1</span><p><b>Clear</b> — close what you don’t need: tabs, apps, clutter on the desk.</p></div>
+      <div class="chk"><span>2</span><p><b>Silence</b> — turn the phone face-down or put it in a drawer.</p></div>
+      <div class="chk"><span>3</span><p><b>Ground</b> — a sip of something warm, one slow breath.</p></div>
+      <div class="chk"><span>4</span><p><b>Intend</b> — say, quietly, who this task is for and what you want to give them.</p></div>
+      <div class="tip" style="margin-top:10px;"><p><b>Anchor object:</b> like Sarah’s cup, keep a souvenir from Greece where you work. Let it remind you to begin with care.</p></div>
+    </div>
+  </div>
+  <div class="pno"><b>13</b> · Step one</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 14. STEP 2 ============ -->
+<section class="page dense">
+  <div style="padding:52px 72px;">
+    <div style="display:flex; align-items:baseline; gap:16px;"><div class="num" style="color:var(--terra); font-size:64px;">2</div><div class="eyebrow">XII · The action, transformed</div></div>
+    <div style="display:grid; grid-template-columns:400px 1fr; gap:44px; margin-top:4px;">
+      <div>
+        <h2 style="font-size:38px;">Same email. <em>A different soul.</em></h2>
+        <div class="rule"></div>
+        <p>The first email is a standard, slightly confused query from a new employee about his health-insurance plan. Normally, Sarah would have attached a generic PDF and written, “See attached.”</p>
+        <p>Today, she reads the email twice, trying to feel the anxiety and confusion behind the words. She still attaches the PDF — but her reply is different.</p>
+        <p>She hasn’t spent hours on it — perhaps an extra <b>90 seconds</b>. But she has infused the email with empathy, clarity and a genuine offer of help. She has treated James not as a ticket to be closed, but as a human being. She has put a small piece of her soul — her kindness, her professionalism — into the email.</p>
+        <div class="tip" style="margin-top:18px;"><p><b>The 90-second upgrade:</b> a warm greeting, one sentence that shows you understood, one clear pointer, and an offer of help.</p></div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1.5fr; gap:20px; align-items:start;">
+        <div>
+          <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:10px;">Before · autopilot</div>
+          <div class="mail" style="opacity:.85;">
+            <div class="bar"><i></i><i></i><i></i><span>Reply</span></div>
+            <div class="body">
+              <div class="meta">To: James · Re: Health insurance?</div>
+              <p>See attached.</p>
+              <p style="margin-top:14px; font-size:12px; color:var(--muted);">📎 Benefits_Guide.pdf</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--terra); font-weight:600; margin-bottom:10px;">After · with meraki</div>
+          <div class="mail" style="box-shadow:0 0 0 2px var(--gold), 0 10px 30px rgba(11,60,93,.14);">
+            <div class="bar"><i></i><i></i><i></i><span>Reply</span></div>
+            <div class="body">
+              <div class="meta">To: James · Re: Health insurance?</div>
+              <p>Hi James,</p>
+              <p style="margin-top:6px;">Welcome to the team! It’s a great question — the insurance options can be a bit confusing at first. I’ve attached the main guide, and the most relevant section for you is likely page 4. The key difference between the two plans is X.</p>
+              <p style="margin-top:6px;">Let me know if you’d like to hop on a quick 10-minute call to walk through it.</p>
+              <p style="margin-top:6px;">Best,<br>Sarah</p>
+              <p style="margin-top:10px; font-size:12px; color:var(--muted);">📎 Benefits_Guide.pdf</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>14</b> · Step two</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 15. STEP 3 ============ -->
+<section class="page dense">
+  <div class="split" style="grid-template-columns:1fr 470px;">
+    <div style="padding:58px 56px 60px 72px;">
+      <div style="display:flex; align-items:baseline; gap:16px;"><div class="num" style="color:var(--terra); font-size:72px;">3</div><div class="eyebrow">XIII · The meraki experiment</div></div>
+      <h2 style="margin-top:8px;">Noticing <em>the effect</em></h2>
+      <div class="rule"></div>
+      <p>As Sarah continues with the next few emails in the same manner, something surprising happens. The feeling of dread begins to lift.</p>
+      <p>She feels less like a robot and more like a skilled practitioner of a craft — <b>the craft of clear, kind communication</b>. The work isn’t just draining her; it’s generating a small, quiet current of positive energy.</p>
+      <p>She feels a sense of pride in her work that she hasn’t felt in years. And she notices something else: the replies she receives are warmer too. Kindness, it turns out, travels in both directions.</p>
+      <p class="quote" style="font-size:21px; color:var(--aegean); margin-top:14px;">Meraki doesn’t only change the work. It changes the worker.</p>
+    </div>
+    <div class="dark" style="background:var(--aegean); padding:54px 46px; display:flex; flex-direction:column; justify-content:center;">
+      <div class="eyebrow">Signs you’re working with meraki</div>
+      <div style="margin-top:14px; display:flex; flex-direction:column;">
+        <div style="display:flex; gap:18px; padding:13px 0; border-bottom:1px solid rgba(255,255,255,.15)"><div style="font-family:var(--serif); color:var(--gold); font-size:26px; width:30px;">i</div><p>Time passes differently — absorbed, not dragging.</p></div>
+        <div style="display:flex; gap:18px; padding:13px 0; border-bottom:1px solid rgba(255,255,255,.15)"><div style="font-family:var(--serif); color:var(--gold); font-size:26px; width:30px;">ii</div><p>You think about the person who will receive the work.</p></div>
+        <div style="display:flex; gap:18px; padding:13px 0; border-bottom:1px solid rgba(255,255,255,.15)"><div style="font-family:var(--serif); color:var(--gold); font-size:26px; width:30px;">iii</div><p>You add a small touch nobody asked for.</p></div>
+        <div style="display:flex; gap:18px; padding:13px 0; border-bottom:1px solid rgba(255,255,255,.15)"><div style="font-family:var(--serif); color:var(--gold); font-size:26px; width:30px;">iv</div><p>You finish with energy, not exhaustion.</p></div>
+        <div style="display:flex; gap:18px; padding:13px 0;"><div style="font-family:var(--serif); color:var(--gold); font-size:26px; width:30px;">v</div><p>You would happily sign your name to it.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>15</b> · Step three</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 16. OUTCOME ============ -->
+<section class="page dark dense" style="background:var(--deep);">
+  <div class="meander" style="top:40px; opacity:.5"></div>
+  <svg viewBox="0 0 300 80" width="420" height="112" style="position:absolute; right:60px; bottom:60px; color:rgba(255,255,255,.07)"><use href="#olive"/></svg>
+  <div style="padding:86px 72px 60px; position:relative;">
+    <div class="eyebrow">XIV · The outcome</div>
+    <h2 style="margin-top:14px; font-size:44px; max-width:1140px;">Not a grand passion — <em>passion for the small things</em></h2>
+    <p style="margin-top:18px; max-width:1000px;">Sarah begins to apply the meraki principle to other “chores.” She didn’t need to quit her job or make a dramatic life change. Instead, the small experiment slowly spread through her whole day.</p>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:30px;">
+      <div style="border-top:2px solid var(--gold); padding-top:16px;"><h3 style="font-size:19px">A made bed</h3><p style="font-size:13.5px; margin-top:8px">She smooths the sheets with intention each morning, creating a small sanctuary to return to at night.</p></div>
+      <div style="border-top:2px solid var(--gold); padding-top:16px;"><h3 style="font-size:19px">A listening ear</h3><p style="font-size:13.5px; margin-top:8px">In meetings, she gives colleagues her full, undivided attention, trying to truly understand them.</p></div>
+      <div style="border-top:2px solid var(--gold); padding-top:16px;"><h3 style="font-size:19px">Pride restored</h3><p style="font-size:13.5px; margin-top:8px">Her work feels like a craft again — something she is quietly proud to put her name to.</p></div>
+      <div style="border-top:2px solid var(--gold); padding-top:16px;"><h3 style="font-size:19px">More energy</h3><p style="font-size:13.5px; margin-top:8px">Tasks that once drained her now give a little back: a current of meaning running through the day.</p></div>
+    </div>
+    <p class="quote" style="font-size:22px; line-height:1.45; margin-top:34px; max-width:1080px; color:#fff;">She discovered that a fulfilling life wasn’t about finding some grand passion; it was about learning to bring passion to the small, everyday things. By infusing her life with meraki, she didn’t just change how she worked — <span style="color:var(--gold)">she changed how she felt about being alive.</span></p>
+  </div>
+  <div class="pno"><b>16</b> · The outcome</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 17. TEN PRACTICES ============ -->
+<section class="page dense" style="background:#fff;">
+  <div style="padding:52px 72px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:40px;">
+      <div><div class="eyebrow">XV · Beyond Sarah’s story</div><h2 style="margin-top:12px;">Ten everyday ways to <em>add meraki</em></h2></div>
+      <p style="max-width:400px; color:var(--muted);">Choose one humble task this week and give it your whole heart. Then choose another.</p>
+    </div>
+    <div class="mini" style="display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:28px;">
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">01</div><h3 style="margin-top:6px">Cook one dish slowly</h3><p>From scratch, with music on and no screen. Taste as you go, like a Greek yiayia.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">02</div><h3 style="margin-top:6px">Set the table</h3><p>Even for one. A cloth, a proper plate, a sprig of herbs in a glass.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">03</div><h3 style="margin-top:6px">Write by hand</h3><p>A card or a note for someone. Handwriting carries a presence typing never will.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">04</div><h3 style="margin-top:6px">The 90-second upgrade</h3><p>Before sending any message, add one human, helpful sentence.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">05</div><h3 style="margin-top:6px">Tend something living</h3><p>A pot of basil on the windowsill, watered with attention every morning.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">06</div><h3 style="margin-top:6px">Wrap a gift beautifully</h3><p>Take time over the paper, the ribbon, the note. The care is part of the present.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">07</div><h3 style="margin-top:6px">Make your coffee a ritual</h3><p>Brew it the slow way — perhaps in a bríki — and watch the foam rise.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">08</div><h3 style="margin-top:6px">Mend, don’t replace</h3><p>Sew on a button, fix a chair, oil a hinge. Repair is a quiet act of respect.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">09</div><h3 style="margin-top:6px">Listen fully</h3><p>In one conversation a day, give your undivided attention. No phone, no planning your reply.</p></div>
+      <div style="background:var(--lime); border-radius:14px; padding:22px 20px; min-height:228px;"><div class="num" style="font-size:32px; color:var(--terra)">10</div><h3 style="margin-top:6px">Sign it in your heart</h3><p>Before finishing any task, ask: “Would I be proud to put my name on this?”</p></div>
+    </div>
+  </div>
+  <div class="pno"><b>17</b> · Everyday practices</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 18. 7-DAY PLAN ============ -->
+<section class="page" style="background:#fff;">
+  <div class="pad" style="padding-top:56px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+      <div><div class="eyebrow">XVI · Your turn</div><h2 style="margin-top:14px;">A 7-day <em>meraki</em> starter plan</h2></div>
+      <p style="max-width:400px; font-size:14px; color:var(--muted); text-align:right;">One ordinary task a day, done with your whole heart. Notice how each one feels afterwards.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:14px; margin-top:38px;">
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 1</div><h3 style="font-size:19px; margin-top:10px;">Your anchor</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Place a handmade object — ideally from Greece — where you work.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 2</div><h3 style="font-size:19px; margin-top:10px;">The workbench</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Before your first task, take one minute to clear, silence, ground and intend.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 3</div><h3 style="font-size:19px; margin-top:10px;">Five with soul</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Answer five messages with meraki — like Sarah. Add one human sentence to each.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div class="dark" style="background:var(--aegean); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--gold); font-weight:700;">DAY 4</div><h3 style="font-size:19px; margin-top:10px;">Cook with love</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Make one meal from scratch for someone you care about — even yourself.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 5</div><h3 style="font-size:19px; margin-top:10px;">A sanctuary</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Make your bed and tidy one room slowly, as if preparing it for a guest.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 6</div><h3 style="font-size:19px; margin-top:10px;">Full attention</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Give one conversation your complete, undivided presence.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+      <div style="background:var(--lime); border-radius:16px; padding:22px 18px; height:380px; display:flex; flex-direction:column;"><div style="font-size:11px; letter-spacing:.2em; color:var(--terra); font-weight:700;">DAY 7</div><h3 style="font-size:19px; margin-top:10px;">Make something</h3><p style="font-size:13px; margin-top:10px; line-height:1.55">Create one small thing by hand — a card, a loaf, a drawing — and give it away.</p><div style="margin-top:auto; display:flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.7;"><span style="width:18px;height:18px;border:1.5px solid currentColor;border-radius:5px;display:inline-block"></span>Done</div></div>
+    </div>
+  </div>
+  <div class="pno"><b>18</b> · 7-day plan</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 19. POCKET GREEK + JOURNAL ============ -->
+<section class="page">
+  <div class="split" style="grid-template-columns:1fr 1fr;">
+    <div style="padding:56px 52px 60px 72px;">
+      <div class="eyebrow">Pocket Greek</div>
+      <h2 style="margin-top:12px; font-size:40px;">Words for <em>doing with soul</em></h2>
+      <div style="margin-top:22px; display:flex; flex-direction:column; gap:10px;">
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Meraki</h3><span class="gr" style="color:var(--sea); font-size:17px">μεράκι</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">Putting your soul, love and creativity into what you do.</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Meraklís</h3><span class="gr" style="color:var(--sea); font-size:17px">μερακλής</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">A person who does everything with meraki — and savours life.</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Me agápi</h3><span class="gr" style="color:var(--sea); font-size:17px">με αγάπη</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">“With love” — how Greeks often sign a gift or a dish.</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Chiropíito</h3><span class="gr" style="color:var(--sea); font-size:17px">χειροποίητο</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">Handmade — look for it on labels in Greek shops.</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Téchni</h3><span class="gr" style="color:var(--sea); font-size:17px">τέχνη</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">Art and craft — one word for both, as it should be.</p></div>
+        <div class="card" style="padding:14px 22px;"><div style="display:flex; justify-content:space-between; align-items:baseline;"><h3 style="font-size:20px">Kalí órexi</h3><span class="gr" style="color:var(--sea); font-size:17px">καλή όρεξη</span></div><p style="font-size:13px; margin-top:2px; color:var(--muted)">“Enjoy your meal” — said when serving food made with care.</p></div>
+      </div>
+    </div>
+    <div style="background:var(--sand); padding:56px 64px;">
+      <div class="eyebrow">Reflect</div>
+      <h2 style="margin-top:12px; font-size:40px;">Questions for <em>your journal</em></h2>
+      <div style="margin-top:22px; display:flex; flex-direction:column; gap:16px;">
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">1. Which object from Greece still holds someone’s meraki?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">2. Which daily task do I resent the most?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">3. Who does that task ultimately serve?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">4. What small touch could make it a craft?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">5. When did I last lose track of time doing something?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+        <div><p style="font-weight:600; color:var(--aegean); font-size:14.5px">6. What would my day feel like with more meraki?</p><div style="border-bottom:1px dashed #B9A988; height:24px"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pno"><b>19</b> · Pocket Greek</div><div class="site">www.GoGreekForADay.com</div>
+</section>
+
+<!-- ============ 20. BACK COVER ============ -->
+<section class="page dark" style="background:linear-gradient(180deg,#082A42,#0B3C5D);">
+  <svg width="1280" height="720" style="position:absolute;inset:0" viewBox="0 0 1280 720">
+    <ellipse cx="640" cy="650" rx="140" ry="16" fill="#06263C"/>
+    <use href="#cup" x="575" y="520" width="130" height="130"/>
+  </svg>
+  <div class="meander" style="top:40px; left:60px; right:60px; width:auto;"></div>
+  <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; text-align:center; padding-top:105px;">
+    <div class="eyebrow">Remember</div>
+    <p class="quote" style="font-size:42px; line-height:1.3; color:#fff; margin-top:24px; max-width:1000px;">It’s not about changing what you do,<br>but <span style="color:var(--gold)">how</span> you do it.</p>
+    <div style="font-family:var(--serif); font-size:24px; color:var(--gold); margin-top:20px; font-style:italic;">Με μεράκι.</div>
+    <p style="margin-top:30px; font-size:13px; letter-spacing:.3em; text-transform:uppercase; color:rgba(255,255,255,.75)">Discover more Greek life lessons at</p>
+    <p style="font-family:var(--serif); font-size:28px; color:#fff; margin-top:8px;">www.GoGreekForADay.com</p>
+  </div>
+  <div class="site">www.GoGreekForADay.com</div>
+</section>
+
+</body>
+</html>
