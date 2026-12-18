@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<title>AI Voice Agent – 1:1 scene</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fff; }
+  #stage { position: relative; width: 1080px; height: 1080px; overflow: hidden; font-family: "Inter", "DejaVu Sans", sans-serif; }
+  svg { position: absolute; left: 0; top: 0; }
+  .bubble {
+    position: absolute; box-sizing: border-box; border-radius: 30px; padding: 22px 28px 26px;
+    font-size: 31px; line-height: 1.32; font-weight: 600; letter-spacing: -0.2px;
+    transform-origin: 50% 100%; opacity: 0;
+  }
+  .bubble .tag { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 10px; }
+  .bubble .tag i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+  .bubble .w { opacity: 0; display: inline-block; }
+  #bubbleW {
+    left: 34px; top: 52px; width: 470px; background: #fff; color: #1d2340;
+    box-shadow: 0 18px 40px rgba(255,120,80,.28), 0 4px 10px rgba(0,0,0,.08);
+    transform-origin: 62% 100%;
+  }
+  #bubbleW .tag { color: #ff6b4a; }
+  #bubbleW .tag i { background: #ff6b4a; }
+  #bubbleW:after {
+    content: ""; position: absolute; left: 215px; bottom: -26px; width: 0; height: 0;
+    border-left: 18px solid transparent; border-right: 26px solid transparent; border-top: 28px solid #fff;
+  }
+  #bubbleA {
+    left: 566px; top: 52px; width: 492px; color: #fff; padding-left: 26px; padding-right: 22px;
+    background: linear-gradient(135deg, #6c5ce7 0%, #4f7cff 55%, #19c3ff 100%);
+    box-shadow: 0 18px 40px rgba(80,100,255,.38), 0 4px 10px rgba(0,0,0,.08);
+    transform-origin: 40% 100%;
+  }
+  #bubbleA .tag { color: #dff6ff; }
+  #bubbleA .tag i { background: #7dffcf; box-shadow: 0 0 10px #7dffcf; }
+  #bubbleA:after {
+    content: ""; position: absolute; left: 200px; bottom: -26px; width: 0; height: 0;
+    border-left: 26px solid transparent; border-right: 18px solid transparent; border-top: 28px solid #4f86ff;
+  }
+  #check { display: inline-flex; vertical-align: -3px; margin-left: 8px; }
+  .nw { white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+<svg id="scene" width="1080" height="1080" viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="clipL"><rect x="0" y="0" width="539" height="1080"/></clipPath>
+    <clipPath id="clipR"><rect x="541" y="0" width="539" height="1080"/></clipPath>
+    <linearGradient id="wallL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3e6"/><stop offset="1" stop-color="#ffd9c2"/>
+    </linearGradient>
+    <linearGradient id="floorL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6c79b"/><stop offset="1" stop-color="#e8a979"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6fc8ff"/><stop offset="1" stop-color="#c9ecff"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.25" cy="0.2" r="0.9">
+      <stop offset="0" stop-color="#fff7c2" stop-opacity=".85"/><stop offset="1" stop-color="#fff7c2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sofa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2fd1c0"/><stop offset="1" stop-color="#17a89c"/>
+    </linearGradient>
+    <linearGradient id="blouse" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff8a5c"/><stop offset="1" stop-color="#ff5f6d"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b3b22"/><stop offset="1" stop-color="#4a2614"/>
+    </linearGradient>
+    <linearGradient id="jeans" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4b6fd6"/><stop offset="1" stop-color="#3553b0"/>
+    </linearGradient>
+    <linearGradient id="wallR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eaf3ff"/><stop offset="1" stop-color="#d7e6ff"/>
+    </linearGradient>
+    <linearGradient id="floorR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfd8ea"/><stop offset="1" stop-color="#b7c3dc"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7b5cff"/><stop offset=".55" stop-color="#4c7dff"/><stop offset="1" stop-color="#1fd1ff"/>
+    </linearGradient>
+    <linearGradient id="robotHead" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe7ff"/>
+    </linearGradient>
+    <linearGradient id="visor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2150"/><stop offset="1" stop-color="#0e1233"/>
+    </linearGradient>
+    <filter id="blurBg" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="3.2"/></filter>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="phoneShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="26" stdDeviation="22" flood-color="#2a2f7a" flood-opacity=".35"/>
+    </filter>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity=".15"/>
+    </filter>
+    <clipPath id="screenClip"><rect x="0" y="0" width="300" height="610" rx="40"/></clipPath>
+  </defs>
+
+  <!-- ================= LEFT: HOME ================= -->
+  <g id="left" clip-path="url(#clipL)">
+    <g id="leftInner">
+      <rect x="0" y="0" width="540" height="1080" fill="url(#wallL)"/>
+      <!-- window -->
+      <g transform="translate(40,150)">
+        <rect x="-10" y="-10" width="250" height="330" rx="14" fill="#fff"/>
+        <rect x="0" y="0" width="230" height="310" rx="8" fill="url(#sky)"/>
+        <circle id="sun" cx="170" cy="70" r="34" fill="#ffd84d"/>
+        <circle cx="170" cy="70" r="52" fill="#ffe680" opacity=".35"/>
+        <g id="cloud1" fill="#fff" opacity=".95">
+          <ellipse cx="60" cy="120" rx="38" ry="16"/><ellipse cx="80" cy="108" rx="24" ry="18"/><ellipse cx="45" cy="112" rx="18" ry="13"/>
+        </g>
+        <path d="M0 250 Q60 215 120 245 T230 235 L230 310 L0 310Z" fill="#8fe39a"/>
+        <path d="M0 275 Q80 250 150 278 T230 270 L230 310 L0 310Z" fill="#5fcf78"/>
+        <rect x="111" y="0" width="8" height="310" fill="#fff"/>
+        <rect x="0" y="150" width="230" height="8" fill="#fff"/>
+        <rect x="-18" y="316" width="266" height="16" rx="6" fill="#fff"/>
+      </g>
+      <rect x="0" y="0" width="540" height="700" fill="url(#sunGlow)"/>
+      <!-- picture frames -->
+      <g transform="translate(330,190)" filter="url(#softShadow)">
+        <rect x="0" y="0" width="120" height="150" rx="8" fill="#fff"/>
+        <rect x="12" y="12" width="96" height="126" rx="4" fill="#ffd166"/>
+        <circle cx="60" cy="62" r="26" fill="#ff8fab"/>
+        <path d="M12 138 L50 96 L80 120 L108 92 L108 138Z" fill="#ef6f6c"/>
+      </g>
+      <g transform="translate(470,250)" filter="url(#softShadow)">
+        <rect x="0" y="0" width="62" height="80" rx="6" fill="#fff"/>
+        <rect x="8" y="8" width="46" height="64" rx="3" fill="#9bf6ff"/>
+        <circle cx="31" cy="40" r="14" fill="#4cc9f0"/>
+      </g>
+      <!-- floor -->
+      <rect x="0" y="905" width="540" height="175" fill="url(#floorL)"/>
+      <g stroke="#e2a273" stroke-width="3" opacity=".6">
+        <line x1="0" y1="960" x2="540" y2="960"/><line x1="0" y1="1025" x2="540" y2="1025"/>
+      </g>
+      <!-- rug -->
+      <ellipse cx="270" cy="1010" rx="250" ry="48" fill="#ffd166" opacity=".9"/>
+      <ellipse cx="270" cy="1010" rx="210" ry="36" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="10 10" opacity=".7"/>
+      <!-- floor lamp -->
+      <g transform="translate(38,560)">
+        <rect x="16" y="60" width="6" height="320" fill="#3d405b"/>
+        <ellipse cx="19" cy="382" rx="30" ry="8" fill="#3d405b"/>
+        <path d="M-22 70 L60 70 L44 0 L-6 0Z" fill="#ffe8a3"/>
+        <ellipse cx="19" cy="70" rx="60" ry="14" fill="#fff4c4" opacity=".6"/>
+      </g>
+      <!-- plant -->
+      <g transform="translate(470,760)">
+        <path d="M-6 150 L46 150 L40 70 L0 70Z" fill="#ff7b54"/>
+        <g fill="#38b000">
+          <path d="M20 72 C-30 40 -40 0 -20 -30 C0 10 15 40 20 72Z"/>
+          <path d="M20 72 C60 30 70 -10 55 -40 C35 0 22 40 20 72Z" fill="#2d9d00"/>
+          <path d="M20 72 C10 20 15 -30 30 -60 C40 -20 34 30 20 72Z" fill="#55c742"/>
+          <path d="M20 72 C-10 60 -45 55 -60 30 C-25 30 0 50 20 72Z" fill="#2d9d00"/>
+        </g>
+      </g>
+      <!-- sofa back -->
+      <g id="sofaG">
+        <rect x="60" y="680" width="420" height="190" rx="40" fill="url(#sofa)"/>
+        <rect x="80" y="700" width="180" height="140" rx="30" fill="#3fe0cf" opacity=".55"/>
+        <rect x="280" y="700" width="180" height="140" rx="30" fill="#3fe0cf" opacity=".55"/>
+        <!-- cushion -->
+        <g transform="translate(92,740) rotate(-10)">
+          <rect x="0" y="0" width="84" height="84" rx="20" fill="#ffd166"/>
+          <circle cx="42" cy="42" r="10" fill="#ffb703"/>
+        </g>
+      </g>
+
+      <!-- ===== WOMAN ===== -->
+      <g id="woman">
+        <g id="womanBody">
+          <!-- legs -->
+          <path d="M205 845 C200 880 196 900 200 915 L330 915 C334 900 330 880 318 845Z" fill="url(#jeans)"/>
+          <path d="M200 905 L196 1005 L238 1005 L250 905Z" fill="#3553b0"/>
+          <path d="M270 905 L282 1005 L324 1005 L330 905Z" fill="#3553b0"/>
+          <path d="M188 1000 Q186 1030 214 1032 L250 1032 Q256 1012 238 1000Z" fill="#fff"/>
+          <path d="M280 1000 Q274 1032 300 1032 L338 1032 Q346 1012 326 1000Z" fill="#fff"/>
+          <rect x="188" y="1026" width="64" height="7" rx="3" fill="#ff6b4a"/>
+          <rect x="276" y="1026" width="64" height="7" rx="3" fill="#ff6b4a"/>
+          <!-- sofa seat in front of body -->
+          <rect x="40" y="840" width="460" height="70" rx="26" fill="#14988d"/>
+          <rect x="40" y="836" width="460" height="40" rx="20" fill="#20b8aa"/>
+          <rect x="30" y="760" width="70" height="150" rx="30" fill="#1cb3a5"/>
+          <rect x="440" y="760" width="70" height="150" rx="30" fill="#1cb3a5"/>
+          <rect x="70" y="905" width="14" height="22" rx="4" fill="#7a4a2a"/>
+          <rect x="456" y="905" width="14" height="22" rx="4" fill="#7a4a2a"/>
+          <!-- lap / thighs on seat -->
+          <path d="M196 820 C190 850 192 868 205 880 L330 880 C342 866 342 848 330 820Z" fill="url(#jeans)"/>
+          <!-- torso -->
+          <g id="torso">
+            <path d="M190 712 C192 690 220 678 260 678 C300 678 330 690 334 712 L338 790 C338 812 330 830 326 840 L198 840 C192 830 186 812 186 790Z" fill="url(#blouse)"/>
+            <path d="M236 680 L260 722 L284 680Z" fill="#ffd8c2"/>
+            <path d="M232 679 L260 730 L288 679" fill="none" stroke="#e8484f" stroke-width="4" stroke-linejoin="round"/>
+            <!-- necklace -->
+            <path d="M240 684 Q260 716 280 684" fill="none" stroke="#ffd166" stroke-width="3"/>
+            <circle cx="260" cy="702" r="5" fill="#ffd166"/>
+          </g>
+          <!-- left arm (viewer's left) resting with mug -->
+          <path d="M198 712 C176 750 172 800 190 830 L250 846" fill="none" stroke="#ff7a5f" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="252" cy="844" r="17" fill="#f3b894"/>
+          <g transform="translate(250,800)">
+            <rect x="0" y="0" width="44" height="52" rx="8" fill="#fff"/>
+            <path d="M44 12 Q62 14 60 28 Q58 40 44 40" fill="none" stroke="#fff" stroke-width="7"/>
+            <rect x="0" y="16" width="44" height="10" fill="#4cc9f0"/>
+            <g id="steam" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8">
+              <path d="M14 -6 q-6 -10 0 -20 q6 -10 0 -20"/>
+              <path d="M30 -6 q-6 -10 0 -20 q6 -10 0 -20"/>
+            </g>
+          </g>
+          <circle cx="250" cy="846" r="15" fill="#f3b894"/>
+        </g>
+
+        <!-- neck -->
+        <rect x="244" y="620" width="34" height="68" rx="14" fill="#efae88"/>
+        <!-- head group (rotates when talking) -->
+        <g id="head">
+          <!-- back hair -->
+          <path d="M188 560 C180 490 220 470 262 470 C316 470 344 500 342 560 C340 610 350 640 336 668 C320 680 296 676 290 660 L232 660 C224 678 196 680 186 664 C176 640 190 610 188 560Z" fill="url(#hair)"/>
+          <!-- ears -->
+          <ellipse cx="203" cy="572" rx="12" ry="18" fill="#efae88"/>
+          <ellipse cx="327" cy="572" rx="12" ry="18" fill="#efae88"/>
+          <!-- earring -->
+          <circle cx="203" cy="596" r="5" fill="#ffd166"/>
+          <!-- face -->
+          <path d="M206 548 C206 500 230 482 266 482 C302 482 324 504 324 550 C324 610 300 640 266 642 C232 642 206 612 206 548Z" fill="#f6c19c"/>
+          <!-- blush -->
+          <ellipse cx="231" cy="595" rx="15" ry="9" fill="#ff8f8f" opacity=".45"/>
+          <ellipse cx="303" cy="595" rx="15" ry="9" fill="#ff8f8f" opacity=".45"/>
+          <!-- brows -->
+          <path id="browL" d="M226 545 Q240 535 254 543" fill="none" stroke="#4a2614" stroke-width="5" stroke-linecap="round"/>
+          <path id="browR" d="M280 543 Q294 535 308 545" fill="none" stroke="#4a2614" stroke-width="5" stroke-linecap="round"/>
+          <!-- eyes -->
+          <g id="eyesOpen">
+            <ellipse cx="241" cy="566" rx="8" ry="10" fill="#2b1a12"/>
+            <ellipse cx="293" cy="566" rx="8" ry="10" fill="#2b1a12"/>
+            <circle cx="244" cy="562" r="3" fill="#fff"/>
+            <circle cx="296" cy="562" r="3" fill="#fff"/>
+            <path d="M229 558 L224 553 M232 555 L229 549" stroke="#2b1a12" stroke-width="3" stroke-linecap="round"/>
+            <path d="M305 558 L310 553 M302 555 L305 549" stroke="#2b1a12" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g id="eyesClosed" opacity="0">
+            <path d="M231 568 Q241 576 251 568" fill="none" stroke="#2b1a12" stroke-width="4" stroke-linecap="round"/>
+            <path d="M283 568 Q293 576 303 568" fill="none" stroke="#2b1a12" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <g id="eyesHappy" opacity="0">
+            <path d="M231 570 Q241 556 251 570" fill="none" stroke="#2b1a12" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M283 570 Q293 556 303 570" fill="none" stroke="#2b1a12" stroke-width="4.5" stroke-linecap="round"/>
+          </g>
+          <!-- nose -->
+          <path d="M266 572 Q262 590 268 594" fill="none" stroke="#d98c66" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- mouth -->
+          <path id="mouth" d="M246 610 Q267 628 288 610 Q267 616 246 610Z" fill="#b8323f"/>
+          <path id="teeth" d="M250 611 Q267 616 284 611 L284 613 Q267 619 250 613Z" fill="#fff"/>
+          <!-- smile lines (age, subtle) -->
+          <path d="M236 604 Q238 612 242 616" fill="none" stroke="#e39c76" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+          <path d="M298 616 Q302 612 304 604" fill="none" stroke="#e39c76" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+          <!-- front hair / fringe with side part -->
+          <path d="M204 556 C196 498 232 470 270 472 C312 474 336 500 330 556 C322 530 306 512 284 506 C268 530 236 536 214 538 C210 544 206 550 204 556Z" fill="url(#hair)"/>
+          <path d="M282 506 C296 520 318 532 330 556" fill="none" stroke="#7d4a2b" stroke-width="3" opacity=".7"/>
+          <path d="M240 486 C258 480 276 482 290 490" fill="none" stroke="#8a5434" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+        </g>
+
+        <!-- right arm raised, phone at ear -->
+        <g id="phoneArm">
+          <path d="M326 716 C360 740 372 790 360 800 C344 812 320 690 330 618" fill="none" stroke="#ff7a5f" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M346 780 C352 720 346 660 334 628" fill="none" stroke="#f3b894" stroke-width="30" stroke-linecap="round"/>
+          <g transform="translate(322,540) rotate(12)">
+            <rect x="0" y="0" width="34" height="74" rx="9" fill="#1d2340"/>
+            <rect x="3" y="5" width="28" height="64" rx="6" fill="#5a6cff"/>
+          </g>
+          <ellipse cx="338" cy="600" rx="20" ry="26" fill="#f3b894"/>
+          <path d="M322 590 Q318 600 324 610" fill="none" stroke="#e29a72" stroke-width="3" stroke-linecap="round"/>
+          <!-- sound waves -->
+          <g id="waves" fill="none" stroke="#ff6b4a" stroke-width="5" stroke-linecap="round">
+            <path id="wv1" d="M378 552 Q392 572 378 592"/>
+            <path id="wv2" d="M392 538 Q414 572 392 606"/>
+            <path id="wv3" d="M406 524 Q436 572 406 620"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= RIGHT: STORE ================= -->
+  <g id="right" clip-path="url(#clipR)">
+    <g id="rightInner">
+      <g filter="url(#blurBg)">
+        <rect x="540" y="0" width="540" height="1080" fill="url(#wallR)"/>
+        <!-- store sign band -->
+        <rect x="540" y="0" width="540" height="70" fill="#ff6b9a"/>
+        <g fill="#ffffff" opacity=".35">
+          <rect x="560" y="0" width="40" height="70"/><rect x="640" y="0" width="40" height="70"/><rect x="720" y="0" width="40" height="70"/>
+          <rect x="800" y="0" width="40" height="70"/><rect x="880" y="0" width="40" height="70"/><rect x="960" y="0" width="40" height="70"/><rect x="1040" y="0" width="40" height="70"/>
+        </g>
+        <!-- pendant lamps -->
+        <g>
+          <line x1="640" y1="70" x2="640" y2="150" stroke="#3d405b" stroke-width="3"/>
+          <path d="M610 150 L670 150 L656 120 L624 120Z" fill="#ffd166"/>
+          <ellipse cx="640" cy="152" rx="40" ry="10" fill="#fff7c2" opacity=".9"/>
+          <line x1="1000" y1="70" x2="1000" y2="150" stroke="#3d405b" stroke-width="3"/>
+          <path d="M970 150 L1030 150 L1016 120 L984 120Z" fill="#ffd166"/>
+          <ellipse cx="1000" cy="152" rx="40" ry="10" fill="#fff7c2" opacity=".9"/>
+        </g>
+        <!-- shelves left -->
+        <g id="shelves">
+          <rect x="560" y="230" width="190" height="520" rx="10" fill="#ffffff"/>
+          <rect x="890" y="230" width="190" height="520" rx="10" fill="#ffffff"/>
+        </g>
+        <g id="products"></g>
+        <!-- big mirror / arch -->
+        <path d="M770 760 L770 330 C770 260 870 260 870 330 L870 760Z" fill="#c9f2ff"/>
+        <path d="M790 740 L790 340 C790 290 850 290 850 340 L850 740Z" fill="#e8fbff"/>
+        <path d="M800 400 L840 340 M800 440 L845 380" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+        <!-- floor + counter -->
+        <rect x="540" y="760" width="540" height="320" fill="url(#floorR)"/>
+        <rect x="560" y="700" width="520" height="190" rx="18" fill="#7b5cff"/>
+        <rect x="560" y="700" width="520" height="30" rx="12" fill="#a08bff"/>
+        <rect x="590" y="760" width="460" height="10" rx="5" fill="#ffffff" opacity=".35"/>
+        <!-- plants on counter -->
+        <g transform="translate(1010,620)">
+          <rect x="0" y="40" width="50" height="44" rx="8" fill="#ffd166"/>
+          <ellipse cx="25" cy="30" rx="34" ry="36" fill="#43c463"/>
+          <ellipse cx="10" cy="20" rx="18" ry="22" fill="#5ad97a"/>
+        </g>
+        <g transform="translate(580,640)">
+          <rect x="0" y="0" width="70" height="60" rx="8" fill="#ffffff"/>
+          <rect x="8" y="8" width="54" height="30" rx="4" fill="#4cc9f0"/>
+        </g>
+      </g>
+      <!-- soft light overlay -->
+      <rect x="540" y="0" width="540" height="1080" fill="#ffffff" opacity=".12"/>
+
+      <!-- ===== PHONE (foreground) ===== -->
+      <g id="phoneWrap">
+        <g id="phone" filter="url(#phoneShadow)">
+          <rect x="-14" y="-14" width="328" height="638" rx="52" fill="#151935"/>
+          <rect x="-10" y="-10" width="320" height="630" rx="48" fill="#232848"/>
+          <g clip-path="url(#screenClip)">
+            <rect x="0" y="0" width="300" height="610" fill="url(#screen)"/>
+            <circle cx="40" cy="90" r="120" fill="#ffffff" opacity=".07"/>
+            <circle cx="280" cy="520" r="150" fill="#ffffff" opacity=".07"/>
+            <!-- status bar -->
+            <text x="28" y="36" font-size="15" font-weight="700" fill="#fff">15:42</text>
+            <g fill="#fff">
+              <rect x="236" y="25" width="4" height="9" rx="1"/><rect x="242" y="22" width="4" height="12" rx="1"/><rect x="248" y="19" width="4" height="15" rx="1"/>
+              <rect x="258" y="22" width="24" height="12" rx="3" fill="none" stroke="#fff" stroke-width="2"/><rect x="261" y="25" width="16" height="6" rx="1"/>
+            </g>
+            <rect x="110" y="14" width="80" height="24" rx="12" fill="#0c0f24"/>
+            <!-- header -->
+            <rect x="70" y="58" width="160" height="34" rx="17" fill="#ffffff" opacity=".2"/>
+            <circle cx="90" cy="75" r="6" fill="#7dffcf" filter="url(#glow)"/>
+            <text x="104" y="81" font-size="15" font-weight="700" fill="#fff" letter-spacing=".5">AI Voice Agent</text>
+            <text id="callStatus" x="150" y="118" font-size="15" font-weight="600" fill="#e6f0ff" text-anchor="middle">Σε κλήση · 00:00</text>
+
+            <!-- listening rings -->
+            <g id="rings" fill="none" stroke="#ffffff">
+              <circle id="ring1" cx="150" cy="275" r="100" stroke-width="3"/>
+              <circle id="ring2" cx="150" cy="275" r="100" stroke-width="3"/>
+            </g>
+            <circle cx="150" cy="275" r="112" fill="#ffffff" opacity=".1"/>
+
+            <!-- ROBOT -->
+            <g id="robot" transform="translate(150,275)">
+              <!-- antenna -->
+              <line x1="0" y1="-78" x2="0" y2="-104" stroke="#dfe7ff" stroke-width="6" stroke-linecap="round"/>
+              <circle id="antBall" cx="0" cy="-110" r="10" fill="#7dffcf" filter="url(#glow)"/>
+              <!-- ears -->
+              <rect x="-96" y="-30" width="20" height="52" rx="10" fill="#c7d3ff"/>
+              <rect x="76" y="-30" width="20" height="52" rx="10" fill="#c7d3ff"/>
+              <circle cx="-86" cy="-4" r="6" fill="#19e3ff" filter="url(#glow)"/>
+              <circle cx="86" cy="-4" r="6" fill="#19e3ff" filter="url(#glow)"/>
+              <!-- body peek -->
+              <path d="M-52 70 Q0 58 52 70 L62 120 L-62 120Z" fill="#eef2ff"/>
+              <circle id="chestLight" cx="0" cy="96" r="9" fill="#ff7bd5" filter="url(#glow)"/>
+              <!-- head -->
+              <rect x="-80" y="-80" width="160" height="150" rx="56" fill="url(#robotHead)"/>
+              <path d="M-60 -70 Q-20 -84 30 -76" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+              <!-- visor -->
+              <rect x="-62" y="-46" width="124" height="90" rx="40" fill="url(#visor)"/>
+              <!-- eyes -->
+              <g id="rEyes" fill="#19e3ff" filter="url(#glow)">
+                <rect id="rEyeL" x="-38" y="-24" width="22" height="30" rx="11"/>
+                <rect id="rEyeR" x="16" y="-24" width="22" height="30" rx="11"/>
+              </g>
+              <g id="rEyesHappy" fill="none" stroke="#19e3ff" stroke-width="7" stroke-linecap="round" filter="url(#glow)" opacity="0">
+                <path d="M-38 -2 Q-27 -20 -16 -2"/>
+                <path d="M16 -2 Q27 -20 38 -2"/>
+              </g>
+              <!-- mouth -->
+              <path id="rMouth" d="M-20 18 Q0 32 20 18" fill="none" stroke="#7dffcf" stroke-width="6" stroke-linecap="round" filter="url(#glow)"/>
+              <!-- cheeks -->
+              <ellipse cx="-50" cy="22" rx="10" ry="6" fill="#ff7bd5" opacity=".7"/>
+              <ellipse cx="50" cy="22" rx="10" ry="6" fill="#ff7bd5" opacity=".7"/>
+            </g>
+
+            <!-- waveform -->
+            <g id="wave" transform="translate(0,438)"></g>
+            <text id="agentState" x="150" y="490" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1">ΣΥΝΔΕΣΗ…</text>
+
+            <!-- confirmation chip -->
+            <g id="chip" opacity="0">
+              <rect x="22" y="418" width="256" height="40" rx="20" fill="#ffffff"/>
+              <circle cx="46" cy="438" r="12" fill="#22c55e"/>
+              <path d="M40 438 L45 443 L53 433" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="66" y="443" font-size="15" font-weight="700" fill="#1d2340">Ραντεβού: Τετάρτη · 15:00</text>
+            </g>
+
+            <!-- call buttons -->
+            <g transform="translate(0,530)">
+              <circle cx="80" cy="34" r="26" fill="#ffffff" opacity=".22"/>
+              <path d="M74 22 a6 6 0 0 1 12 0 v12 a6 6 0 0 1 -12 0z M68 32 a12 12 0 0 0 24 0 M80 44 v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="150" cy="34" r="30" fill="#ff4d6d"/>
+              <path d="M134 38 q16 -14 32 0 l-4 6 l-6 -3 v-5 q-6 -3 -12 0 v5 l-6 3z" fill="#fff"/>
+              <circle cx="220" cy="34" r="26" fill="#ffffff" opacity=".22"/>
+              <path d="M210 28 h6 l8 -7 v26 l-8 -7 h-6z M228 26 q6 8 0 16" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+            </g>
+            <!-- screen glare -->
+            <path d="M0 0 L120 0 L0 200Z" fill="#ffffff" opacity=".06"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= DIVIDER ================= -->
+  <rect id="divider" x="538.5" y="0" width="3" height="1080" fill="#ffffff"/>
+</svg>
+
+<div id="bubbleW" class="bubble">
+  <div class="tag"><i></i>Πελάτισσα</div>
+  <div class="txt" data-text="Γεια σας. Μπορώ να κλείσω ραντεβού για την ερχόμενη Τετάρτη στις τρεις το απόγευμα;"></div>
+</div>
+<div id="bubbleA" class="bubble">
+  <div class="tag"><i></i>AI Voice Agent</div>
+  <div class="txt" data-text="Βεβαίως! Το ραντεβού σας έχει ήδη καταχωρηθεί"></div>
+</div>
+</div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+
+// ---------- build products on shelves ----------
+(function(){
+  const g = $("products");
+  const cols = ["#ff6b9a","#ffd166","#4cc9f0","#7b5cff","#06d6a0","#ff8a5c","#f72585","#3a86ff"];
+  const shelves = [[560,750],[890,1080]];
+  let k = 0;
+  shelves.forEach(([x0,x1]) => {
+    for (let r = 0; r < 4; r++) {
+      const y = 340 + r*120;
+      const plank = document.createElementNS(NS,"rect");
+      Object.entries({x:x0+8,y:y,width:x1-x0-16,height:10,rx:4,fill:"#d9c3ff"}).forEach(([a,v])=>plank.setAttribute(a,v));
+      g.appendChild(plank);
+      let x = x0 + 18;
+      while (x < x1 - 40) {
+        const w = 22 + ((k*37)%20), h = 40 + ((k*53)%45);
+        const b = document.createElementNS(NS,"rect");
+        Object.entries({x:x,y:y-h,width:w,height:h,rx:(k%3===0?w/2.4:5),fill:cols[k%cols.length]}).forEach(([a,v])=>b.setAttribute(a,v));
+        g.appendChild(b);
+        if (k%2===0){
+          const c = document.createElementNS(NS,"rect");
+          Object.entries({x:x+4,y:y-h-10,width:w-8,height:12,rx:3,fill:"#3d405b"}).forEach(([a,v])=>c.setAttribute(a,v));
+          g.appendChild(c);
+        }
+        x += w + 10; k++;
+      }
+    }
+  });
+})();
+
+// ---------- waveform bars ----------
+const BARS = 23;
+const barEls = [];
+(function(){
+  const g = $("wave");
+  for (let i = 0; i < BARS; i++) {
+    const r = document.createElementNS(NS,"rect");
+    r.setAttribute("x", 40 + i*10);
+    r.setAttribute("width", 6);
+    r.setAttribute("rx", 3);
+    r.setAttribute("fill", "#ffffff");
+    g.appendChild(r); barEls.push(r);
+  }
+})();
+
+// ---------- bubble words ----------
+function splitWords(bub){
+  const t = bub.querySelector(".txt");
+  const words = t.dataset.text.split(" ");
+  t.innerHTML = words.map(w=>`<span class="w">${w}</span>`).join(" ");
+  return [...t.querySelectorAll(".w")];
+}
+const wordsW = splitWords($("bubbleW"));
+const wordsA = splitWords($("bubbleA"));
+// check icon after agent text
+$("bubbleA").querySelector(".txt").insertAdjacentHTML("beforeend",
+  `<span id="check" class="w"><svg width="30" height="30" viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#22c55e"/><path d="M9 17.5 L15 23 L25 11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`);
+wordsA.push($("check"));
+(function(){ const last = wordsA[wordsA.length-2], nw = document.createElement("span"); nw.className="nw";
+  last.parentNode.insertBefore(nw, last); nw.appendChild(last); nw.appendChild($("check")); })();
+
+// ---------- helpers ----------
+const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lin = (t,a,b)=>clamp((t-a)/(b-a));
+const easeOut = x=>1-Math.pow(1-x,3);
+const easeInOut = x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+function backOut(x){ const c1=1.70158,c3=c1+1; return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2); }
+function noise(x){ return (Math.sin(x*1.7)+Math.sin(x*3.1+1.3)*.6+Math.sin(x*5.3+2.1)*.4)/2; }
+
+// timeline (seconds)
+const T = {
+  wBubble: 1.0, wTalk0: 1.25, wTalk1: 4.35,
+  aBubble: 4.9, aTalk0: 5.15, aTalk1: 7.35,
+  chip: 7.6
+};
+
+function talkAmount(t, a, b){
+  if (t < a || t > b) return 0;
+  const env = Math.min(1, (t-a)/0.15, (b-t)/0.15);
+  // syllable-like open/close
+  const s = Math.abs(Math.sin(t*15.5)) * (0.55 + 0.45*Math.abs(Math.sin(t*4.3+0.7)));
+  return s * env;
+}
+
+function renderAt(t){
+  // ---- intro ----
+  const inL = easeOut(lin(t,0,0.7)), inR = easeOut(lin(t,0.1,0.8));
+  $("leftInner").setAttribute("transform", `translate(${(-60*(1-inL)).toFixed(2)},0)`);
+  $("left").setAttribute("opacity", inL.toFixed(3));
+  $("rightInner").setAttribute("transform", `translate(${(60*(1-inR)).toFixed(2)},0)`);
+  $("right").setAttribute("opacity", inR.toFixed(3));
+  const dv = easeInOut(lin(t,0,0.8));
+  $("divider").setAttribute("y", (540 - 540*dv).toFixed(2));
+  $("divider").setAttribute("height", (1080*dv).toFixed(2));
+
+  // ---- ambient ----
+  $("cloud1").setAttribute("transform", `translate(${(t*6).toFixed(2)},0)`);
+  $("steam").setAttribute("opacity", (0.45+0.35*Math.sin(t*3)).toFixed(3));
+  $("steam").setAttribute("transform", `translate(0,${(-((t*12)%10)).toFixed(2)})`);
+
+  // ---- woman ----
+  const wTalk = talkAmount(t, T.wTalk0, T.wTalk1);
+  const breathe = Math.sin(t*2.2);
+  $("torso").setAttribute("transform", `translate(260,840) scale(1,${(1+0.008*breathe).toFixed(4)}) translate(-260,-840)`);
+  const talking = t>T.wTalk0 && t<T.wTalk1;
+  const listenNod = (t>T.aTalk0 && t<T.aTalk1+0.6) ? Math.sin((t-T.aTalk0)*5)*2.2 : 0;
+  const headRot = (talking ? Math.sin(t*3.2)*2.8 : Math.sin(t*1.3)*1.2) + listenNod + 3;
+  const headY = breathe*1.2 + (talking? Math.sin(t*6.4)*1.2:0);
+  $("head").setAttribute("transform", `translate(0,${headY.toFixed(2)}) rotate(${headRot.toFixed(2)} 262 640)`);
+  $("phoneArm").setAttribute("transform", `translate(0,${(headY*0.8).toFixed(2)}) rotate(${(headRot*0.5).toFixed(2)} 262 640)`);
+
+  // mouth
+  const happy = lin(t, T.aTalk1-0.3, T.aTalk1+0.3);
+  const open = wTalk*14;
+  const wide = 21 + happy*4;
+  const top = 610 - (happy*2);
+  $("mouth").setAttribute("d",
+    `M${267-wide} ${top} Q267 ${top+18+open*1.4+happy*4} ${267+wide} ${top} Q267 ${top+6-open*0.3} ${267-wide} ${top}Z`);
+  $("teeth").setAttribute("d",
+    `M${267-wide+4} ${top+1} Q267 ${top+6} ${267+wide-4} ${top+1} L${267+wide-5} ${top+3} Q267 ${top+9+open*0.2} ${267-wide+5} ${top+3}Z`);
+
+  // eyes: blink + happy at end
+  const blinks = [0.9, 3.3, 6.1, 8.3];
+  let blink = blinks.some(b => t>b && t<b+0.12);
+  const happyEyes = t > T.aTalk1 + 0.2 || (t>T.wTalk0+0.1 && t<T.wTalk0+0.6);
+  $("eyesOpen").setAttribute("opacity", (blink||happyEyes)?0:1);
+  $("eyesClosed").setAttribute("opacity", (blink && !happyEyes)?1:0);
+  $("eyesHappy").setAttribute("opacity", happyEyes?1:0);
+  const browLift = happyEyes ? -4 : (talking ? -Math.abs(Math.sin(t*2.5))*3 : 0);
+  $("browL").setAttribute("transform", `translate(0,${browLift.toFixed(2)})`);
+  $("browR").setAttribute("transform", `translate(0,${browLift.toFixed(2)})`);
+
+  // woman sound waves
+  const waveVis = talking ? 1 : 0;
+  ["wv1","wv2","wv3"].forEach((id,i)=>{
+    const ph = ((t*2.2) - i*0.33) % 1;
+    const a = waveVis * Math.max(0, Math.sin(Math.PI*((ph+1)%1)));
+    $(id).setAttribute("opacity", a.toFixed(3));
+  });
+
+  // ---- woman bubble ----
+  const bw = $("bubbleW");
+  const pw = lin(t, T.wBubble, T.wBubble+0.45);
+  bw.style.opacity = clamp(pw*3).toFixed(3);
+  bw.style.transform = `scale(${(0.4+0.6*backOut(pw)).toFixed(4)})`;
+  revealWords(wordsW, t, T.wTalk0+0.05, T.wTalk1-0.15);
+
+  // ---- agent bubble ----
+  const ba = $("bubbleA");
+  const pa = lin(t, T.aBubble, T.aBubble+0.45);
+  ba.style.opacity = clamp(pa*3).toFixed(3);
+  ba.style.transform = `scale(${(0.4+0.6*backOut(pa)).toFixed(4)})`;
+  revealWords(wordsA, t, T.aTalk0+0.05, T.aTalk1-0.1);
+
+  // ---- phone ----
+  const pIn = easeOut(lin(t,0.2,1.0));
+  const floatY = Math.sin(t*1.8)*6;
+  const px = 660, py = 398 + 80*(1-pIn) + floatY;
+  $("phoneWrap").setAttribute("transform", `translate(${px},${py.toFixed(2)}) rotate(${(-2+Math.sin(t*1.1)*0.8).toFixed(2)} 150 300)`);
+  $("phoneWrap").setAttribute("opacity", pIn.toFixed(3));
+
+  const secs = Math.max(0, Math.floor(t-0.6));
+  $("callStatus").textContent = t < 0.9 ? "Κλήση…" : `Σε κλήση · 00:${String(secs).padStart(2,"0")}`;
+
+  const aTalk = talkAmount(t, T.aTalk0, T.aTalk1);
+  const agentSpeaking = t>T.aTalk0 && t<T.aTalk1;
+  const listening = t>=0.9 && t<T.aTalk0;
+  $("agentState").textContent = agentSpeaking ? "ΜΙΛΑΕΙ…" : (listening ? "ΑΚΟΥΕΙ…" : (t<0.9 ? "ΣΥΝΔΕΣΗ…" : "ΟΛΟΚΛΗΡΩΘΗΚΕ"));
+
+  // robot float & expression
+  const rf = Math.sin(t*2.4)*5;
+  const tilt = listening ? Math.sin(t*1.6)*4 : (agentSpeaking ? Math.sin(t*3)*2.5 : 0);
+  $("robot").setAttribute("transform", `translate(150,${(275+rf).toFixed(2)}) rotate(${tilt.toFixed(2)})`);
+  $("antBall").setAttribute("r", (9 + (agentSpeaking? aTalk*5 : Math.abs(Math.sin(t*3))*2)).toFixed(2));
+  $("chestLight").setAttribute("opacity", (0.6+0.4*Math.abs(Math.sin(t*4))).toFixed(3));
+
+  const robotHappy = t > T.aTalk1 + 0.1 || (t > T.aBubble-0.2 && t < T.aTalk0+0.4);
+  const rBlinks = [2.2, 4.4, 8.9];
+  const rBlink = rBlinks.some(b => t>b && t<b+0.12);
+  $("rEyes").setAttribute("opacity", robotHappy ? 0 : 1);
+  $("rEyesHappy").setAttribute("opacity", robotHappy ? 1 : 0);
+  const eyeH = rBlink ? 4 : 30;
+  ["rEyeL","rEyeR"].forEach(id=>{ $(id).setAttribute("height", eyeH); $(id).setAttribute("y", -24 + (30-eyeH)/2); });
+  // look toward left (the customer) while listening
+  const look = listening ? -4 : 0;
+  $("rEyes").setAttribute("transform", `translate(${look},0)`);
+  const mo = aTalk*12;
+  const mw = 20 + (robotHappy?4:0);
+  if (agentSpeaking) {
+    $("rMouth").setAttribute("d", `M${-mw} 16 Q0 ${30+mo} ${mw} 16 Q0 ${20+mo*0.25} ${-mw} 16Z`);
+    $("rMouth").setAttribute("fill", "#7dffcf");
+  } else {
+    $("rMouth").setAttribute("d", `M${-mw} 18 Q0 ${robotHappy?36:32} ${mw} 18`);
+    $("rMouth").setAttribute("fill", "none");
+  }
+
+  // listening rings
+  const ringOn = listening ? 1 : (agentSpeaking ? 0.6 : 0.25);
+  [0,1].forEach(i=>{
+    const ph = ((t*0.8) + i*0.5) % 1;
+    const r = 100 + ph*60;
+    $("ring"+(i+1)).setAttribute("r", r.toFixed(2));
+    $("ring"+(i+1)).setAttribute("opacity", ((1-ph)*0.55*ringOn).toFixed(3));
+  });
+
+  // waveform
+  barEls.forEach((b,i)=>{
+    const center = 1 - Math.abs(i-(BARS-1)/2)/((BARS-1)/2)*0.65;
+    let h;
+    if (agentSpeaking) h = 6 + Math.abs(noise(t*9 + i*0.9))*44*center*(0.35+0.65*aTalk/1);
+    else if (listening && talking) h = 5 + Math.abs(noise(t*7 + i*1.3))*18*center;
+    else h = 5 + Math.abs(Math.sin(t*2 + i*0.5))*3;
+    b.setAttribute("height", h.toFixed(2));
+    b.setAttribute("y", (-h/2).toFixed(2));
+    b.setAttribute("opacity", agentSpeaking ? 1 : 0.75);
+  });
+
+  // chip
+  const pc = lin(t, T.chip, T.chip+0.45);
+  $("chip").setAttribute("opacity", pc.toFixed(3));
+  $("chip").setAttribute("transform", `translate(150,438) scale(${(0.6+0.4*backOut(pc)).toFixed(4)}) translate(-150,-438)`);
+  $("wave").setAttribute("opacity", (1 - pc).toFixed(3));
+}
+
+function revealWords(words, t, a, b){
+  const n = words.length;
+  words.forEach((w,i)=>{
+    const st = a + (b-a)*i/n;
+    const p = easeOut(lin(t, st, st+0.22));
+    w.style.opacity = p.toFixed(3);
+    w.style.transform = `translateY(${((1-p)*10).toFixed(2)}px)`;
+  });
+}
+
+window.renderAt = renderAt;
+renderAt(parseFloat(new URLSearchParams(location.search).get("t") || "9.5"));
+</script>
+</body>
+</html>
