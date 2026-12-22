@@ -213,7 +213,7 @@ def build(out: Path) -> dict:
         return s.replace("</script", "<\\/script")
 
     html = f"""<!DOCTYPE html>
-<html lang="el">
+<html lang="el" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
