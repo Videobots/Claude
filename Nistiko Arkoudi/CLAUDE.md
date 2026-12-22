@@ -40,7 +40,7 @@ Nistiko Arkoudi/
 │   ├── analysis/YYYY-MM.md         ← το κείμενο κάθε μήνα του Doc Analysis
 │   └── pending/                    ← προσωρινές γραμμές προς το Sheet (καθαρίζεται)
 ├── chatbot/                  ← σχέδιο chatbot Retell → Make (prompt Agent, εργαλεία, scenarios)
-├── dashboard/                ← αντίγραφα των αρχείων της σελίδας eikona
+├── dashboard/                ← αρχεία της σελίδας eikona + build_html.py → eikona.html (αυτόνομο HTML)
 └── setup/                    ← εφάπαξ αρχική δημιουργία (μην το ξανατρέξεις)
 ```
 

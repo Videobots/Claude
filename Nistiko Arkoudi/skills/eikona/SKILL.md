@@ -32,10 +32,11 @@ description: Συντηρεί το live interactive dashboard "eikona" του «
    - Expenses: C μήνας, F προμηθευτής, G κατηγορία, H υποκατηγορία, J καθαρή αξία.
    - Το Doc έχει `# Μήνας Έτος` και `## Ενότητα`, και ο loader `analysis` τα αναγνωρίζει από το markdown του `read_file_content`.
 3. Αν άλλαξε δομή (π.χ. νέα στήλη στο Performance), διόρθωσε τον loader ή τα σχέδια.
+4. Ξαναφτιάξε το αυτόνομο HTML με τα νέα δεδομένα: `python3 dashboard/build_html.py`. Γράφει το `dashboard/eikona.html`, ένα αρχείο που ανοίγει σε οποιονδήποτε browser χωρίς σύνδεση και περιέχει στιγμιότυπο των CSV, του Performance και της ανάλυσης. Μπαίνει στο ίδιο commit.
 
 ## Αλλαγή σε αρχείο της σελίδας
 
-Τα αρχεία της σελίδας είναι documents `files/<όνομα>` με `{text}`: `index.html`, `na-data.js` (loaders και calc `totals`), `na-kpi.js` (κοινά, KPI, gauges, επιλογή μήνα), `na-charts.js` (μηνιαίο, ημερήσιο, ημέρες εβδομάδας, κανάλια), `na-more.js` (κόστη και drilldown, προσομοιωτής, ανάλυση, πίνακας). Αντίγραφα υπάρχουν στο `dashboard/` του repo.
+Τα αρχεία της σελίδας είναι documents `files/<όνομα>` με `{text}`: `index.html`, `na-data.js` (loaders και calc `totals`), `na-kpi.js` (κοινά, KPI, gauges, επιλογή μήνα), `na-charts.js` (μηνιαίο, ημερήσιο, ημέρες εβδομάδας, κανάλια), `na-more.js` (κόστη και drilldown, προσομοιωτής, ανάλυση, πίνακας). Αντίγραφα υπάρχουν στο `dashboard/` του repo. Κάθε αλλαγή εδώ περνά και στο αυτόνομο HTML με `python3 dashboard/build_html.py`, που χρησιμοποιεί τα ίδια αρχεία.
 
 1. Διάβασε **πρώτα** τα `artifact-type/reference/one-writer.md` και `design-defaults.md` του artifact. Η σελίδα έχει `<meta name="dash-one-writer">`: τα δεδομένα μπαίνουν στη σελίδα μόνο μέσα σε `dash.draw(...)`.
 2. Άλλαξε το αρχείο στο `dashboard/` και κάνε `db_get` του `files/<όνομα>` για να πάρεις το version.
